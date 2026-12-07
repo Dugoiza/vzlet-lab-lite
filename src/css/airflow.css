@@ -1,0 +1,103 @@
+#scr-lab .labmain{grid-template-rows:auto minmax(0,1fr) auto auto;background:#f8f9f5}
+#scr-lab .airflow-tools{grid-row:1;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;background:#f8f9f5;border-bottom:1px solid #c6cecd;color:#1b2a30}
+.airflow-tools button,.airflow-tools select{color:inherit;font:550 13px var(--sans,Arial,sans-serif);background:#fff;border:1px solid #bdc7c7;min-height:34px;padding:5px 11px;cursor:pointer}
+.airflow-tools label{display:flex;gap:6px;align-items:center;font-size:12px}.airflow-scope,#airflow-zoom{display:flex}
+#airflow-seed-label{white-space:nowrap}
+.airflow-scope button+button,#airflow-zoom button+button{border-left:0}.airflow-scope button[aria-pressed=true]{background:#1c2c33;color:white}
+#airflow-zoom button{font-size:17px;min-width:34px;padding-inline:6px}
+#airflow-play{margin-left:auto;min-width:91px}.airflow-tools button:disabled{opacity:.45;cursor:default}
+#scr-lab .cvfill{grid-row:2;min-height:0}#scr-lab #lab-hud{grid-row:4}#lab-canvas{touch-action:pan-y}
+#scr-lab[data-mode=airplane] #lab-canvas{touch-action:none;cursor:grab}
+#scr-lab[data-mode=airplane] #lab-canvas:active{cursor:grabbing}
+#scr-lab[data-mode=airplane][data-display=slice] #lab-canvas{touch-action:pan-y;cursor:crosshair}
+#scr-lab[data-mode=airplane][data-display=cfd] #lab-canvas{touch-action:none;cursor:crosshair}
+#airflow-section-pane[data-section-mode=cfd] #airflow-section-canvas{touch-action:none;cursor:crosshair}
+#airflow-cfd-tools:not([hidden]){display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.airflow-pane h2{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.airflow-pane-toggle{display:inline-flex;border:1px solid #bdc7c7;background:#fff}
+.airflow-pane-toggle button{border:0;background:transparent;color:#1b2a30;font:550 12px var(--sans,Arial,sans-serif);padding:3px 9px;min-height:26px;cursor:pointer}
+.airflow-pane-toggle button+button{border-left:1px solid #bdc7c7}
+.airflow-pane-toggle button[aria-pressed=true]{background:#1c2c33;color:#fff}
+#airflow-unavailable{position:absolute;inset:auto 16px 16px;max-width:430px;padding:12px 15px;border:1px solid #b88b63;background:#fff6e9;color:#583518;font:550 13px/1.5 var(--sans)}
+.airflow-caption{grid-row:3;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px 16px;background:#fff;border-top:1px solid #c6cecd}
+.airflow-caption strong,.airflow-caption small{display:block}.airflow-caption strong{font-size:14px}.airflow-caption small{font-size:12px;color:#4c5c60;margin-top:2px}
+#airflow-colorbar{width:min(48%,320px);font:11px var(--mono,monospace);color:#273740}#airflow-colorbar i{display:block;height:5px;margin:5px 0;background:var(--speed-gradient)}
+.airflow-tools select{appearance:auto}
+#airflow-scale{display:flex;justify-content:space-between}
+.airflow-task{border-bottom:1px solid #cad0cc;margin-bottom:14px;padding-bottom:12px}
+.airflow-task h2{margin:0 0 7px;font:600 clamp(20px,1.6vw,26px)/1.12 var(--font,var(--sans,Arial,sans-serif));letter-spacing:-.03em}
+.airflow-task p{margin:0;color:#42535c;font-size:13px;line-height:1.45}
+#airflow-options label{display:block;margin:10px 0 4px}#airflow-options select{width:100%}
+#airflow-probe{color:#233d43;font-variant-numeric:tabular-nums}
+#scr-lab[data-mode=airplane] #lab-trim label:has(input:not(#lab-beta)){display:none}
+@media(max-width:740px){#scr-lab .airflow-tools{gap:6px;padding:6px 8px}.airflow-tools button,.airflow-tools select{padding-inline:7px}.airflow-tools label{font-size:0;gap:0}#airflow-play{min-width:76px}.airflow-caption{gap:6px;padding:8px}#scr-lab .labmain{height:68vh;min-height:380px}#scr-lab[data-display=cfd] .labmain{height:auto;min-height:0}#scr-lab[data-display=cfd] #airflow-stage{min-height:270px;height:290px}.airflow-caption strong,.airflow-caption small{font-size:11px}#airflow-colorbar{font-size:10px}}
+@media(max-width:740px){
+  #scr-lab #airflow-display{order:0;display:flex;flex-wrap:wrap}
+  #scr-lab .airflow-more{order:0}
+  #lab-balance-method,.airflow-more [data-flow-scope="balance"]{min-height:44px}
+  #scr-lab #airflow-play,#scr-lab #lattice-step{order:1}
+  #scr-lab :is(#airflow-seed-label,#airflow-camera-label,#airflow-zoom,#airflow-cfd-tools){order:2}
+}
+#airflow-station-field:not([hidden]){
+  display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:14px;
+  flex:0 1 265px;min-width:195px;padding-inline:5px
+}
+#scr-lab #airflow-station-field label{font:600 12px var(--sans)}
+#airflow-station-value{font:550 12px var(--mono);white-space:nowrap}
+#airflow-station-field input{grid-column:1/-1;width:100%;margin:0;min-height:24px}
+#airflow-station-help{grid-column:1/-1;color:#4c5c60;font:11px var(--sans)}
+#scr-lab #pressure-colorbar i{height:8px}
+#scr-lab #airflow-probe:not([hidden]){color:var(--instrument);font:600 12px/1.4 var(--mono);margin-top:4px}
+#scr-lab #airflow-stage{display:grid;grid-template-columns:minmax(0,1fr);touch-action:pan-y}
+.airflow-pane{min-width:0;min-height:0;display:flex;flex-direction:column}
+.airflow-viewport{position:relative;flex:1;min-height:0}
+.airflow-pane h2{padding:8px 15px;margin:0;background:var(--sheet);color:var(--instrument);border-bottom:1px solid var(--rule);font:600 14px/1.35 var(--sans);letter-spacing:normal}
+#airflow-section-canvas{touch-action:pan-y;cursor:crosshair}
+#airflow-stage canvas:focus-visible{outline:2px solid var(--action);outline-offset:-3px}
+#scr-lab[data-mode=airplane][data-display=combined] #airflow-stage{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+#airflow-section-pane{border-left:1px solid var(--rule)}
+#scr-lab[data-mode=airplane][data-display=combined] .airflow-caption{display:grid;align-items:start;grid-template-columns:minmax(150px,1fr) repeat(2,minmax(0,.95fr));gap:15px}
+#scr-lab[data-mode=airplane][data-display=combined] .airflow-caption>div:first-child{display:grid;grid-template-rows:auto minmax(54px,auto);align-items:start}
+#scr-lab[data-mode=airplane][data-display=combined] :is(#airflow-probe,#airflow-orbit-hint){grid-area:2/1;margin-top:2px}
+#scr-lab[data-mode=airplane][data-display=combined] .airflow-caption:has(#airflow-probe:not([hidden])) #airflow-orbit-hint{visibility:hidden}
+@media(min-width:1280px){#scr-lab[data-mode=airplane][data-display=combined] .airflow-caption>div:first-child{grid-template-rows:auto minmax(38px,auto)}}
+#scr-lab[data-mode=airplane][data-display=combined] :is(#pressure-colorbar,#airflow-colorbar):not([hidden]){width:100%;max-width:none}
+#scr-lab[data-mode=airplane][data-display=combined] :is(#airflow-colorbar,#pressure-colorbar) i{height:7px}
+#scr-lab[data-mode=airplane][data-display=combined] #airflow-unavailable{inset:42px auto auto 15px;max-width:min(430px,calc(100% - 30px))}
+@media(max-width:740px){
+  #airflow-station-field:not([hidden]){order:2;flex:1 0 100%;padding:4px 6px 0;box-sizing:border-box}
+  #airflow-station-field input{min-height:44px}
+  #scr-lab[data-display=slice][data-mode=airplane] .labmain{height:calc(74vh + 20px)}
+  body:has(#scr-lab.on[data-mode=airplane][data-display=combined]){height:auto;overflow-y:auto}
+  .app:has(#scr-lab.on[data-mode=airplane][data-display=combined]){height:auto;min-height:100dvh;grid-template-rows:auto auto}
+  #scr-lab.on[data-mode=airplane][data-display=combined]{height:auto;overflow:visible}
+  #scr-lab[data-mode=airplane][data-display=combined] .labmain{height:auto;min-height:0;grid-template-rows:auto auto auto auto auto}
+  #scr-lab[data-mode=airplane][data-display=combined] #airflow-stage{grid-template-columns:minmax(0,1fr);grid-template-rows:clamp(265px,76vw,390px) clamp(235px,66vw,340px)}
+  #airflow-section-pane{border-left:0;border-top:1px solid var(--rule)}
+  #scr-lab[data-mode=airplane][data-display=combined] .airflow-caption{grid-template-columns:minmax(0,1fr);gap:10px;padding:10px 12px}
+  #scr-lab #airflow-display button{min-height:44px}
+  #scr-lab[data-mode=airplane][data-display=combined] .airflow-tools :is(button,select,summary){min-height:44px}
+  #scr-lab[data-mode=airplane][data-display=combined] #airflow-zoom button{min-width:44px}
+  #scr-lab[data-mode=airplane][data-display=combined] #airflow-station-field{order:3}
+}
+@media(max-width:510px){
+  #scr-lab[data-mode=airplane][data-display=combined] .airflow-tools{
+    display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;align-items:center;
+    grid-template-areas:"modes modes methods" "seed camera zoom" "station station play";
+    gap:5px
+  }
+  #airflow-display{grid-area:modes}
+  .airflow-more{grid-area:methods}#airflow-seed-label{grid-area:seed}#airflow-camera-label{grid-area:camera}
+  #airflow-zoom{grid-area:zoom}#airflow-play{grid-area:play}#airflow-station-field{grid-area:station}
+  #scr-lab[data-mode=airplane][data-display=combined] #airflow-display button{flex:1;padding-inline:3px;white-space:nowrap}
+  #scr-lab[data-mode=airplane][data-display=combined] .airflow-tools select{width:100%;min-width:0}
+  #scr-lab[data-mode=airplane][data-display=combined] .airflow-more{justify-self:end}
+  #scr-lab[data-mode=airplane][data-display=combined] #airflow-play{margin:0;min-width:0}
+  #scr-lab[data-mode=airplane][data-display=combined] #airflow-station-field{min-width:0}
+}
+@media(max-width:365px){
+  #scr-lab[data-mode=airplane][data-display=combined] .airflow-tools{
+    grid-template-columns:minmax(0,1fr) auto 76px;
+    grid-template-areas:"modes modes modes" "seed seed methods" "camera zoom play" "station station station"
+  }
+}

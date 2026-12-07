@@ -1,0 +1,972 @@
+/* ============================================================
+   ВЗЛЁТ LAB · БУМАЖНЫЕ САМОЛЁТЫ
+   ============================================================ */
+
+#scr-paper-planes.on {
+  display: block;
+  overflow: hidden;
+  background: var(--paper);
+  height: 100%;
+  min-height: 0;
+}
+
+.pp-page {
+  height: 100%;
+  max-width: 1420px;
+  margin: 0 auto;
+  padding: clamp(16px, 2.4vw, 32px);
+  color: var(--ink);
+}
+
+.pp-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ink);
+  margin-bottom: 20px;
+}
+
+.pp-header-title h1 {
+  font-size: clamp(24px, 2.8vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  margin: 0 0 6px;
+}
+
+.pp-header-title p {
+  font-size: 14px;
+  color: var(--ink-2);
+  max-width: 65ch;
+}
+
+.pp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border: 1px solid var(--rule-2);
+  background: var(--sheet);
+  padding: 3px;
+  border-radius: var(--r);
+}
+
+.pp-tab {
+  min-height: 38px;
+  padding: 0 13px;
+  border: 0;
+  border-radius: var(--r);
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 540;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+
+.pp-tab:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.pp-tab[aria-selected="true"] {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+/* ---------------- ВКЛАДКА 1: ВЫБОР И СКЛАДКА ---------------- */
+.pp-fold-layout {
+  display: grid;
+  grid-template-columns: 310px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.pp-catalog {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.pp-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 10px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.pp-cat-btn {
+  min-height: 32px;
+  padding: 0 9px;
+  border: 1px solid var(--rule-2);
+  border-radius: 99px;
+  background: var(--sheet);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 520;
+  cursor: pointer;
+}
+
+.pp-cat-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.pp-cat-btn[aria-pressed="true"] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+}
+
+.pp-model-list {
+  max-height: min(68vh, 660px);
+  overflow: auto;
+}
+
+.pp-model-row {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 11px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: var(--sheet);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.pp-model-row:last-child {
+  border-bottom: 0;
+}
+
+.pp-model-row:hover {
+  background: var(--paper);
+}
+
+.pp-model-row[aria-pressed="true"] {
+  background: var(--blue-t);
+  color: var(--ink);
+}
+
+.pp-model-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pp-model-top strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.pp-model-meta {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--ink-2);
+}
+
+.pp-diff {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--blue);
+  flex: none;
+}
+
+.pp-stage-col {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  padding: 18px 20px;
+}
+
+.pp-plane-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.pp-plane-head h2 {
+  font-size: clamp(20px, 2vw, 28px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  margin-bottom: 4px;
+}
+
+.pp-plane-sub {
+  font-size: 13.5px;
+  color: var(--ink-2);
+  max-width: 68ch;
+  line-height: 1.5;
+}
+
+.pp-source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pp-fold-player {
+  margin-top: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.pp-fold-canvas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(11, 11, 12, 0.08) 1px, transparent 1.1px);
+  background-size: 16px 16px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r);
+  padding: 14px;
+  min-height: 300px;
+}
+
+.pp-step-svg {
+  width: 100%;
+  max-width: 460px;
+  max-height: 360px;
+  height: auto;
+  display: block;
+}
+
+.pp-fold-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  font-size: 12px;
+  color: var(--ink-2);
+  padding: 8px 12px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--r);
+}
+
+.pp-fold-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.pp-leg-valley,
+.pp-leg-mountain,
+.pp-leg-arrow {
+  display: inline-block;
+  width: 24px;
+  height: 0;
+}
+
+.pp-leg-valley {
+  border-top: 2px dashed #1652D8;
+}
+
+.pp-leg-mountain {
+  border-top: 2px dotted #E8590C;
+}
+
+.pp-leg-arrow {
+  border-top: 2px solid #0B0B0C;
+  position: relative;
+}
+
+.pp-step-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pp-step-bar .btn {
+  min-height: 42px;
+  min-width: 112px;
+}
+
+.pp-step-center {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  text-align: center;
+  flex: 1;
+}
+
+.pp-step-count {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.pp-step-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: center;
+}
+
+.pp-step-dot {
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  border: 1px solid var(--rule-2);
+  border-radius: var(--r);
+  background: var(--sheet);
+  font-family: var(--mono);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.pp-step-dot[aria-pressed="true"] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.pp-step-text {
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--ink);
+  max-width: 68ch;
+  padding: 12px 14px;
+  background: var(--blue-t);
+  border: 1px solid #C4D6F6;
+  border-radius: var(--r);
+}
+
+.pp-key-hint {
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.pp-passport {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  gap: 12px;
+}
+
+.pp-passport-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 8px;
+}
+
+.pp-passport-grid > div {
+  padding: 9px 11px;
+  border: 1px solid var(--rule);
+  border-radius: var(--r);
+  background: var(--paper);
+}
+
+.pp-passport-grid span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ink-2);
+  margin-bottom: 2px;
+}
+
+.pp-passport-grid strong {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 14.5px;
+  font-weight: 650;
+}
+
+.pp-aero-note {
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.55;
+  max-width: 74ch;
+}
+
+.pp-aero-note strong {
+  color: var(--ink);
+}
+
+.pp-passport-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Режим доски */
+.pp-stage-col.pp-board-active {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  overflow: auto;
+  border: 0;
+  border-radius: 0;
+  padding: clamp(20px, 3vw, 48px);
+  background: #ffffff;
+}
+
+.pp-board-active .pp-fold-canvas {
+  min-height: 430px;
+}
+
+.pp-board-active .pp-step-svg {
+  max-width: 620px;
+  max-height: 460px;
+}
+
+.pp-board-active .pp-step-text {
+  font-size: 21px;
+  max-width: 72ch;
+}
+
+.pp-board-active .pp-step-count {
+  font-size: 16px;
+}
+
+/* ---------------- ВКЛАДКА 2: ПРОВЕРКА ПОЛЁТА И A/B ---------------- */
+.pp-flight-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 20px;
+  align-items: start;
+}
+
+.pp-flight-main {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.pp-hud {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 8px;
+}
+
+.pp-hud-cell {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: var(--r);
+  padding: 10px 12px;
+}
+
+.pp-hud-cell span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--ink-2);
+  margin-bottom: 3px;
+}
+
+.pp-hud-cell strong {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.pp-tone-ok { color: #0B6B44; }
+.pp-tone-warn { color: #9A5B00; }
+.pp-tone-bad { color: #B3261E; }
+
+.pp-chart-card {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.pp-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 13px;
+}
+
+.pp-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pp-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pp-legend i,
+.pp-swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.pp-chart-wrap {
+  padding: 8px;
+}
+
+.pp-traj-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.pp-compare-wrap {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  overflow-x: auto;
+  padding: 12px 14px;
+}
+
+.pp-compare-table {
+  width: 100%;
+  min-width: 580px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.pp-compare-table caption {
+  text-align: left;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  margin-bottom: 8px;
+}
+
+.pp-compare-table th,
+.pp-compare-table td {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--rule);
+  text-align: right;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pp-compare-table th:first-child,
+.pp-compare-table td:first-child {
+  text-align: left;
+  font-family: var(--font);
+}
+
+.pp-compare-table th {
+  font-size: 11.5px;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+
+.pp-formulas {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  padding: 12px 14px;
+}
+
+.pp-formulas summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13.5px;
+}
+
+.pp-formulas-body {
+  margin-top: 10px;
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+
+.pp-formulas-body code {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink);
+  background: var(--paper);
+  padding: 1px 5px;
+  border-radius: 2px;
+}
+
+.pp-flight-controls {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  padding: 14px 16px;
+  display: grid;
+  gap: 16px;
+}
+
+.pp-ctrl-group {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.pp-ctrl-group:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.pp-ctrl-group h3 {
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.pp-ctrl-group label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+.pp-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.pp-presets .btn[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+}
+
+/* ---------------- ВКЛАДКА 3: ШАБЛОН А4 1:1 ---------------- */
+.pp-template-layout {
+  display: grid;
+  gap: 14px;
+}
+
+.pp-template-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  padding: 12px 14px;
+}
+
+.pp-template-bar label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--ink-2);
+  min-width: min(320px, 100%);
+}
+
+.pp-template-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pp-template-notice {
+  padding: 10px 14px;
+  background: #FCEDE3;
+  border: 1px solid #F2D6BE;
+  border-radius: var(--r);
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.pp-template-sheet-wrap {
+  padding: 16px;
+  background: var(--paper-2, #E9E9E2);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  display: flex;
+  justify-content: center;
+}
+
+.pp-template-sheet {
+  width: min(100%, 720px);
+  aspect-ratio: 210 / 297;
+  background: #ffffff;
+  border: 1px solid var(--rule-2);
+}
+
+.pp-template-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------------- ВКЛАДКА 4: ЖУРНАЛ БРОСКОВ ---------------- */
+.pp-log-layout {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+.pp-log-form,
+.pp-log-list-col {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-lg);
+  padding: 16px;
+}
+
+.pp-log-form {
+  display: grid;
+  gap: 12px;
+}
+
+.pp-log-form h2,
+.pp-log-list-head h2 {
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.pp-log-form label:not(.pp-check-inline) {
+  display: grid;
+  gap: 4px;
+  font-size: 12.5px;
+  color: var(--ink-2);
+}
+
+.pp-log-form textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--rule-2);
+  border-radius: var(--r);
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  background: #ffffff;
+  resize: vertical;
+}
+
+.pp-log-grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.pp-check-inline {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.pp-check-inline input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blue);
+}
+
+.pp-log-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 12px;
+}
+
+.pp-log-items {
+  display: grid;
+  gap: 12px;
+}
+
+.pp-log-item {
+  border: 1px solid var(--rule);
+  border-radius: var(--r);
+  padding: 12px 14px;
+  background: var(--paper);
+  display: grid;
+  gap: 8px;
+}
+
+.pp-log-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pp-log-top strong {
+  display: block;
+  font-size: 14.5px;
+}
+
+.pp-log-meta {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+
+.pp-log-compare {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: var(--r);
+  padding: 8px 10px;
+}
+
+.pp-log-compare span {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-2);
+}
+
+.pp-log-compare strong {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+
+.pp-log-compare small {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-2);
+}
+
+.pp-log-verdict,
+.pp-log-note {
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.5;
+}
+
+.pp-log-verdict strong {
+  color: var(--ink);
+}
+
+.pp-empty {
+  padding: 18px;
+  border: 1px dashed var(--rule-2);
+  border-radius: var(--r);
+  font-size: 13.5px;
+  color: var(--ink-2);
+  line-height: 1.55;
+}
+
+/* ---------------- ПЕЧАТЬ А4 1:1 ---------------- */
+#pp-print-holder {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  body.pp-printing .app,
+  body.pp-printing .toast,
+  body.pp-printing dialog {
+    display: none !important;
+  }
+
+  body.pp-printing #pp-print-holder {
+    display: block !important;
+    width: 210mm;
+    height: 297mm;
+    margin: 0;
+    padding: 0;
+  }
+
+  body.pp-printing #pp-print-holder svg {
+    width: 210mm;
+    height: 297mm;
+    display: block;
+  }
+}
+
+/* ---------------- АДАПТИВ (390px и 768px) ---------------- */
+@media (max-width: 980px) {
+  .pp-fold-layout,
+  .pp-flight-layout,
+  .pp-log-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pp-model-list {
+    display: flex;
+    overflow-x: auto;
+    max-height: none;
+  }
+
+  .pp-model-row {
+    flex: 0 0 230px;
+    border-bottom: 0;
+    border-right: 1px solid var(--rule);
+  }
+}
+
+@media (max-width: 640px) {
+  .pp-page {
+    padding: 14px 12px 36px;
+  }
+
+  .pp-tabs {
+    width: 100%;
+  }
+
+  .pp-tab {
+    flex: 1 1 45%;
+    min-height: 44px;
+    font-size: 12.5px;
+  }
+
+  .pp-stage-col {
+    padding: 14px 12px;
+  }
+
+  .pp-fold-canvas {
+    min-height: 230px;
+  }
+
+  .pp-step-bar .btn,
+  .pp-passport-actions .btn,
+  .pp-template-actions .btn,
+  .pp-log-form button,
+  .pp-cat-btn {
+    min-height: 44px;
+  }
+
+  .pp-log-grid2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

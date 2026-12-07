@@ -1,0 +1,792 @@
+/* ============================================================
+   ВЗЛЁТ LAB · 1-BIT MONO RETRO WEB × CODROPS PARTICLES
+   Культовая монохромная дизайн-система для темы halftone:
+   - Ранний веб (1px системные рамки, 1-битный дизеринг Байера, инверсия на hover)
+   - Скульптурная 3D-поверхность частиц Codrops / Modular® / MONOLOG
+   - Полная починка тёмного контраста в Ангаре, Разборе 3D, Трубе и Диалогах
+   - На ПК: минимум текста и максимум живого визуала на карточках
+   ============================================================ */
+
+/* Выделение, каретка и скроллбары в духе монохромной графики */
+html[data-theme="halftone"] ::selection {
+  background: #f5f7fa;
+  color: #050608;
+}
+html[data-theme="halftone"] * {
+  scrollbar-color: #2f3542 #090b0f;
+}
+
+/* ---------- 1. ШАПКА, ПОТОК СЛОЁВ И КНОПКИ ---------- */
+html[data-theme="halftone"] .topbar,
+html[data-theme="halftone"] body:has(#scr-builder.on) .topbar,
+html[data-theme="halftone"] body:has(#scr-lab.on) .topbar {
+  background: rgba(5, 6, 8, 0.94) !important;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid #22262f !important;
+  color: #f5f7fa;
+}
+html[data-theme="halftone"] .topbar .tabs .tab[aria-selected="true"] {
+  color: #f5f7fa !important;
+  background: transparent !important;
+  border-bottom-color: transparent !important;
+  box-shadow: inset 0 -2px 0 #f5f7fa !important;
+}
+html[data-theme="halftone"] .topbar .tabs .tab[aria-selected="true"]::after {
+  display: none !important;
+}
+html[data-theme="halftone"] #levels button#unlock-all-btn[aria-pressed="true"] {
+  background: #141821 !important;
+  color: #f5f7fa !important;
+  border: 1px solid #f5f7fa !important;
+  box-shadow: inset 0 0 0 1px rgba(245, 247, 250, 0.2);
+}
+html[data-theme="halftone"] .savechip .d,
+html[data-theme="halftone"] .savechip[data-state="saved"] .d,
+html[data-theme="halftone"] body:has(#scr-builder.on, #scr-lab.on) .savechip[data-state="saved"] .d {
+  background: #cbd5e1 !important;
+  opacity: 0.72;
+}
+html[data-theme="halftone"] .savechip[data-state="dirty"] .d {
+  background: #f5f7fa !important;
+  opacity: 1;
+}
+html[data-theme="halftone"] .sf-workflow-pill {
+  background: #0d0f14 !important;
+  border: 1px solid #2c313d !important;
+  border-radius: 3px !important;
+  padding: 2px;
+}
+html[data-theme="halftone"] .sf-workflow-pill button {
+  border-radius: 2px !important;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #9ba4b5 !important;
+}
+html[data-theme="halftone"] .sf-workflow-pill button[aria-pressed="true"] {
+  background: #f5f7fa !important;
+  color: #050608 !important;
+  font-weight: 700;
+}
+html[data-theme="halftone"] .sf-layer-bar {
+  border-radius: 3px !important;
+  background: rgba(8, 10, 14, 0.92) !important;
+  border: 1px solid #303644 !important;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65) !important;
+  padding: 3px 6px !important;
+}
+html[data-theme="halftone"] .sf-layer-bar button {
+  border-radius: 2px !important;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: #cbd5e1 !important;
+}
+html[data-theme="halftone"] .sf-layer-bar button:hover:not([aria-pressed="true"]) {
+  background: rgba(245, 247, 250, 0.12) !important;
+  color: #ffffff !important;
+}
+html[data-theme="halftone"] .sf-layer-bar button[aria-pressed="true"] {
+  background: #f5f7fa !important;
+  color: #050608 !important;
+  font-weight: 700;
+}
+
+/* ---------- 2. ГЛАВНАЯ СТРАНИЦА: CODROPS 3D ЧАСТИЦЫ + 1-BIT RETRO WEB ---------- */
+html[data-theme="halftone"] .home-surface.on {
+  background: #050608 !important;
+  color: #f5f7fa !important;
+}
+html[data-theme="halftone"] .home-hero {
+  position: relative;
+  grid-template-columns: minmax(0, 1.05fr) minmax(240px, 0.95fr);
+  min-height: min(62vh, 550px);
+  padding-bottom: 58px;
+  background: #050608;
+  border-bottom: 1px solid #262b36 !important;
+  overflow: hidden;
+  align-items: end;
+}
+html[data-theme="halftone"] .mono-hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+html[data-theme="halftone"] .home-intro {
+  position: relative;
+  z-index: 2;
+  padding: clamp(28px, 4vw, 56px) clamp(22px, 4vw, 64px) 18px;
+}
+html[data-theme="halftone"] .home-context {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #cbd5e1;
+}
+html[data-theme="halftone"] .home-context::before {
+  width: 7px;
+  height: 7px;
+  background: #f5f7fa !important;
+}
+html[data-theme="halftone"] .home-intro h1 {
+  color: #f5f7fa;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.75);
+}
+html[data-theme="halftone"] #home-detail {
+  color: #cbd5e1 !important;
+  font-family: var(--mono);
+  font-size: 13.5px;
+}
+html[data-theme="halftone"] #home-main {
+  background: #f5f7fa !important;
+  color: #050608 !important;
+  border: 1px solid #f5f7fa !important;
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+html[data-theme="halftone"] #home-main:hover {
+  background: #ffffff !important;
+  outline: 1px solid #ffffff !important;
+  outline-offset: 2px;
+}
+html[data-theme="halftone"] #home-second {
+  background: rgba(10, 12, 16, 0.78) !important;
+  color: #f5f7fa !important;
+  border: 1px solid #404859 !important;
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: 12.5px;
+}
+html[data-theme="halftone"] #home-second:hover {
+  background: #f5f7fa !important;
+  color: #050608 !important;
+  border-color: #f5f7fa !important;
+  outline: none !important;
+}
+
+/* Карточка 1-битного фото справа аккуратно в углу без наезда на wordmark */
+html[data-theme="halftone"] .home-photo {
+  position: relative;
+  z-index: 2;
+  justify-self: end;
+  align-self: end;
+  width: min(300px, 90%);
+  height: 176px;
+  min-height: 168px !important;
+  margin: 0 clamp(20px, 4vw, 56px) 16px 0 !important;
+  border: 1px solid #323947;
+  background: #07090c;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72);
+}
+html[data-theme="halftone"] .home-photo::before {
+  content: "FIG.01 // PIK-20E · NASA 1991";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 22px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  background: #0d1016;
+  border-bottom: 1px solid #2b313e;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #d6dde8;
+  z-index: 4;
+}
+html[data-theme="halftone"] .home-photo img {
+  opacity: 0;
+}
+html[data-theme="halftone"] .mono-dither-cv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  z-index: 2;
+}
+html[data-theme="halftone"] .home-photo figcaption {
+  background: #050608 !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #3a4150;
+  font-size: 10.5px;
+  bottom: 8px;
+  left: 8px;
+  padding: 3px 7px;
+  z-index: 5;
+}
+
+/* Монументальная фоновая надпись MONOLOG и вращающийся штамп Modular в выделенном нижнем поле */
+html[data-theme="halftone"] .mono-wordmark-bg {
+  position: absolute;
+  left: clamp(22px, 4vw, 64px);
+  bottom: 4px;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  font-weight: 850;
+  font-size: clamp(44px, 5.4vw, 70px);
+  line-height: 0.84;
+  letter-spacing: -0.05em;
+  color: rgba(245, 247, 250, 0.11);
+  pointer-events: none;
+  user-select: none;
+}
+html[data-theme="halftone"] .mono-pixel-o {
+  width: 0.64em;
+  height: 0.78em;
+  overflow: visible;
+  display: block;
+  transform: translateY(-0.02em);
+}
+html[data-theme="halftone"] .mono-seal {
+  position: absolute;
+  top: 22px;
+  right: clamp(22px, 4vw, 56px);
+  z-index: 2;
+  color: #cbd5e1;
+  pointer-events: none;
+  animation: monoSpin 28s linear infinite;
+}
+@keyframes monoSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 4 карточки рабочих мест — 1-бит ретро окна + минимум текста */
+html[data-theme="halftone"] .home-path {
+  padding: 22px clamp(20px, 4vw, 64px) 18px !important;
+  background: #050608;
+}
+html[data-theme="halftone"] .home-path h2 {
+  font-family: var(--mono);
+  font-size: 12px !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase;
+  color: #9aa3b2;
+  margin-bottom: 14px !important;
+}
+html[data-theme="halftone"] .home-path > div {
+  gap: 12px !important;
+  border: 0 !important;
+}
+html[data-theme="halftone"] .home-path button,
+html[data-theme="halftone"] .home-path button:first-child {
+  display: flex;
+  flex-direction: column;
+  padding: 0 !important;
+  border: 1px solid #262b36 !important;
+  border-radius: 3px;
+  background: #0a0c10 !important;
+  color: #f5f7fa !important;
+  overflow: hidden;
+  transition: border-color 0.16s, background 0.16s, color 0.16s, transform 0.16s;
+}
+html[data-theme="halftone"] .mono-card-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 10px;
+  background: #10131a;
+  border-bottom: 1px solid #232833;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: #9aa3b2;
+}
+html[data-theme="halftone"] .mono-card-bar i {
+  font-style: normal;
+  font-weight: 700;
+}
+html[data-theme="halftone"] .mono-thumb-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(112px, 12.5vw, 158px);
+  background: #07090c;
+  border-bottom: 1px solid #232833;
+  overflow: hidden;
+}
+html[data-theme="halftone"] .mono-thumb-wrap img {
+  opacity: 0;
+  margin: 0 !important;
+  border: 0 !important;
+}
+html[data-theme="halftone"] .home-path button {
+  font-size: clamp(15px, 1.35vw, 19px) !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.025em;
+  padding: 0 0 12px 0 !important;
+}
+html[data-theme="halftone"] .mono-card-title {
+  display: block;
+  padding: 0 12px;
+  font-size: clamp(15px, 1.3vw, 18px);
+  font-weight: 650;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+html[data-theme="halftone"] .home-path button .mono-thumb-wrap {
+  margin-bottom: 11px;
+}
+html[data-theme="halftone"] .home-path button > span {
+  padding: 4px 12px 0;
+  color: #9aa3b2 !important;
+  font-size: 12px !important;
+}
+/* Поле под карточкой: при наведении классическая инверсия раннего веба */
+html[data-theme="halftone"] .home-path button:hover,
+html[data-theme="halftone"] .home-path button:focus-visible {
+  background: #f5f7fa !important;
+  color: #050608 !important;
+  border-color: #f5f7fa !important;
+  outline: none !important;
+  transform: translateY(-2px);
+}
+html[data-theme="halftone"] .home-path button:hover .mono-card-bar {
+  background: #e2e7ef;
+  color: #050608;
+  border-bottom-color: #cbd5e1;
+}
+html[data-theme="halftone"] .home-path button:hover > span {
+  color: #272d38 !important;
+}
+html[data-theme="halftone"] .home-path button:hover .mono-dither-cv {
+  filter: invert(1) contrast(1.06);
+}
+
+/* Падлинг текстового лейбла внутри кнопок home-path */
+html[data-theme="halftone"] .home-path > div > button {
+  align-items: stretch !important;
+  text-align: left !important;
+}
+html[data-theme="halftone"] .home-path > div > button > .mono-thumb-wrap + * {
+  margin-top: 0;
+}
+/* Небольшой отступ слева для голого текстового узла через :after / padding нельзя дать отдельно тексту,
+   поэтому дадим внутреннее обрамление: 10px сверху/сбоку карточки не ломает border */
+html[data-theme="halftone"] .home-path > div > button {
+  padding: 0 0 12px 0 !important;
+}
+html[data-theme="halftone"] .home-path > div > button::after {
+  content: "";
+  display: none;
+}
+
+html[data-theme="halftone"] .home-foot {
+  padding: 6px clamp(20px, 4vw, 64px) 28px !important;
+  background: #050608;
+}
+html[data-theme="halftone"] .home-foot button {
+  background: #0b0d11 !important;
+  color: #cbd5e1 !important;
+  border: 1px solid #282e3a !important;
+  border-radius: 2px;
+  font-family: var(--mono);
+  font-size: 11.5px !important;
+  padding: 9px 14px !important;
+}
+html[data-theme="halftone"] .home-foot button:hover,
+html[data-theme="halftone"] .home-foot button[aria-pressed="true"] {
+  background: #f5f7fa !important;
+  color: #050608 !important;
+  border-color: #f5f7fa !important;
+  outline: none !important;
+}
+
+/* ---------- 3. ПОЧИНКА #scr-hangar (УБИРАЕМ БЕЛОЕ НА БЕЛОМ) ---------- */
+html[data-theme="halftone"] #scr-hangar.on {
+  background: #050608 !important;
+  color: #f5f7fa !important;
+}
+html[data-theme="halftone"] #scr-hangar .hangar-main,
+html[data-theme="halftone"] #scr-hangar .hangar-side {
+  background: transparent !important;
+  color: #f5f7fa !important;
+  border-color: #22262f !important;
+}
+html[data-theme="halftone"] #scr-hangar .hangar-side {
+  background: #090b0f !important;
+}
+html[data-theme="halftone"] #scr-hangar :is(.panel, .hero-card, .qcard, .air-collection button, #presets-list button, .version-item, .mtile, .task-item, #hangar-side-stats .stat) {
+  background: #0b0d12 !important;
+  background-image: none !important;
+  color: #f5f7fa !important;
+  border-color: #272c38 !important;
+  border-radius: 4px;
+}
+html[data-theme="halftone"] #scr-hangar .hero-meta,
+html[data-theme="halftone"] #scr-hangar .hero-meta > div,
+html[data-theme="halftone"] #scr-hangar .panel-h {
+  background: #0d1016 !important;
+  border-color: #242934 !important;
+  color: #f5f7fa !important;
+}
+html[data-theme="halftone"] #scr-hangar :is(.panel-h b, .qcard b, .air-collection b, #presets-list b, .hero-meta b, #hangar-title, #civil-exhibits h2) {
+  color: #f5f7fa !important;
+}
+html[data-theme="halftone"] #scr-hangar :is(.hero-meta span, .qcard span, .air-collection small, .air-collection i, #presets-list span, #presets-list small, .panel-h span, #hangar-sub) {
+  color: #9ca5b5 !important;
+}
+html[data-theme="halftone"] #scr-hangar .air-collection canvas {
+  background-color: #0e1118 !important;
+  background-image: radial-gradient(circle, rgba(245, 247, 250, 0.16) 0.9px, transparent 1px) !important;
+  background-size: 16px 16px !important;
+  border-bottom: 1px solid #242934;
+  filter: grayscale(0.9) contrast(1.1);
+}
+html[data-theme="halftone"] #scr-hangar .hangar-side :has(> #btn-save-variant) {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px !important;
+}
+html[data-theme="halftone"] #scr-hangar .qcard .qi {
+  background: #171b24 !important;
+  color: #f5f7fa !important;
+  border: 1px solid #2e3442;
+}
+html[data-theme="halftone"] #scr-hangar .btn-ghost,
+html[data-theme="halftone"] #scr-hangar .evo-btn-ghost {
+  background: #0f1219 !important;
+  color: #f5f7fa !important;
+  border-color: #323947 !important;
+}
+html[data-theme="halftone"] #scr-hangar .btn-ghost:hover,
+html[data-theme="halftone"] #scr-hangar .qcard:hover,
+html[data-theme="halftone"] #scr-hangar .air-collection button:hover,
+html[data-theme="halftone"] #scr-hangar #presets-list button:hover {
+  border-color: #f5f7fa !important;
+  background: #141821 !important;
+}
+html[data-theme="halftone"] #scr-hangar .btn-primary,
+html[data-theme="halftone"] #scr-hangar .evo-btn-primary {
+  background: #f5f7fa !important;
+  color: #050608 !important;
+  border-color: #f5f7fa !important;
+  font-weight: 700;
+}
+
+/* Гармонизация 3D PBR оверлея внутри Halftone (строгий чёрно-белый вместо сине-оранжевого) */
+html[data-theme="halftone"] .vz-pbr-root {
+  background: #07090d !important;
+  border: 1px solid #262b36;
+}
+html[data-theme="halftone"] .vz-pbr-canvas {
+  filter: grayscale(0.84) contrast(1.08) brightness(0.9);
+}
+html[data-theme="halftone"] .vz-pbr-topbar {
+  padding: 12px 14px 0 26px !important;
+}
+html[data-theme="halftone"] .vz-pbr-chip,
+html[data-theme="halftone"] .vz-pbr-chip[data-shell-only="1"] {
+  background: #12161f !important;
+  color: #e2e8f0 !important;
+  border-color: #384050 !important;
+}
+html[data-theme="halftone"] .vz-pbr-dock {
+  left: 10px !important;
+  bottom: 10px !important;
+  width: min(334px, calc(100% - 20px)) !important;
+  max-height: calc(100% - 118px) !important;
+  background: rgba(8, 10, 14, 0.90) !important;
+  border-color: #2c3342 !important;
+  padding: 9px 11px !important;
+}
+html[data-theme="halftone"] .vz-pbr-dock-head {
+  align-items: center;
+  gap: 8px;
+}
+html[data-theme="halftone"] .vz-pbr-dock-head h3 {
+  font-size: 12.5px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+html[data-theme="halftone"] .vz-pbr-dock-head span {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+@media (min-width: 1024px) {
+  html[data-theme="halftone"] #scr-hangar .vz-pbr-dock p.vz-pbr-desc {
+    display: none;
+  }
+}
+html[data-theme="halftone"] .vz-pbr-chap {
+  background: #11151d !important;
+  border-color: #2d3444 !important;
+  color: #cbd5e1 !important;
+}
+html[data-theme="halftone"] .vz-pbr-chap[aria-current="true"],
+html[data-theme="halftone"] .vz-pbr-scenebtn[aria-pressed="true"],
+html[data-theme="halftone"] .vz-pbr-stepbtn[aria-pressed="true"],
+html[data-theme="halftone"] .vz-pbr-card[aria-pressed="true"],
+html[data-theme="halftone"] .vz-pbr-btn.primary,
+html[data-theme="halftone"] .vz-pbr-btn[aria-pressed="true"] {
+  background: #f5f7fa !important;
+  color: #050608 !important;
+  border-color: #f5f7fa !important;
+  font-weight: 700;
+}
+
+/* ---------- 4. ЕДИНЫЙ МОНОХРОМ НА ЭКРАНЕ «РАЗБОР 3D», ДИАЛОГАХ И КАРТОЧКАХ GLB ---------- */
+html[data-theme="halftone"] #scr-aircraft {
+  background: #050608 !important;
+  color: #f5f7fa !important;
+}
+html[data-theme="halftone"] #aircraft-explorer {
+  color: #f5f7fa !important;
+}
+html[data-theme="halftone"] #scr-aircraft :is(.evo-timeline, .air-layout, .air-aside, .air-facts, .evo-dossier, .sf-glb-shelf) {
+  background: #0a0c10 !important;
+  background-image: none !important;
+  border-color: #252a35 !important;
+  color: #f5f7fa !important;
+  border-radius: 4px !important;
+}
+html[data-theme="halftone"] #scr-aircraft .sf-glb-shelf {
+  background-image: radial-gradient(circle, rgba(245, 247, 250, 0.08) 1px, transparent 1.1px) !important;
+  background-size: 14px 14px !important;
+}
+html[data-theme="halftone"] #scr-aircraft :is(.evo-year-pill, .evo-step-btn, .air-views button, .evo-toggles button, .air-range, .evo-part-block, .evo-btn-ghost, .sf-glb-cats button, .sf-glb-card) {
+  background: #0f1218 !important;
+  border-color: #2c3240 !important;
+  color: #e5e9f0 !important;
+  border-radius: 3px !important;
+}
+html[data-theme="halftone"] #scr-aircraft .sf-glb-visual {
+  background-color: #06080b !important;
+  background-image: radial-gradient(circle, rgba(245, 247, 250, 0.22) 0.9px, transparent 1px) !important;
+  background-size: 12px 12px !important;
+  border-color: #272d39 !important;
+  color: #f5f7fa !important;
+}
+html[data-theme="halftone"] #scr-aircraft .sf-glb-card:hover {
+  border-color: #f5f7fa !important;
+}
+html[data-theme="halftone"] #scr-aircraft .sf-glb-corner {
+  color: #cbd5e1 !important;
+}
+html[data-theme="halftone"] #scr-aircraft :is(.evo-year-pill b, .air-aside h2, .air-facts dd, .air-info h3, .sf-glb-top strong, .air-head h1) {
+  color: #f5f7fa !important;
+}
+html[data-theme="halftone"] #scr-aircraft :is(.evo-year-pill span, .air-facts dt, .air-info p, .air-head p, .sf-glb-head p, .sf-glb-desc, .sf-glb-meta) {
+  color: #9ba4b4 !important;
+}
+html[data-theme="halftone"] #scr-aircraft :is(.evo-year-pill[aria-selected="true"], .air-views button[aria-pressed="true"], .evo-play-btn[aria-pressed="true"], #evo-xray-btn[aria-pressed="true"], .sf-glb-cats button[aria-pressed="true"], .sf-btn-explode, .sf-open-all-btn, .evo-btn-primary) {
+  background: #f5f7fa !important;
+  color: #050608 !important;
+  border-color: #f5f7fa !important;
+  font-weight: 700;
+}
+html[data-theme="halftone"] #scr-aircraft .sf-node-pill {
+  background: #171b24 !important;
+  color: #cbd5e1 !important;
+  border: 1px solid #2e3442;
+}
+html[data-theme="halftone"] #scr-aircraft .sf-btn-xray {
+  background: #0a0c10 !important;
+  color: #f5f7fa !important;
+  border-color: #363d4d !important;
+}
+html[data-theme="halftone"] #scr-aircraft .sf-btn-xray:hover {
+  border-color: #f5f7fa !important;
+}
+html[data-theme="halftone"] #scr-aircraft .air-scene {
+  background-color: #07090c !important;
+  background-image: radial-gradient(rgba(245, 247, 250, 0.14) 0.9px, transparent 1px) !important;
+  background-size: 18px 18px !important;
+}
+
+/* Остальные экраны и диалоги в едином монохроме (кроме печатного листа чертежа) */
+html[data-theme="halftone"] :is(#scr-lessons, #scr-workshop, #scr-paper-planes, #scr-class, #scr-breakdown, #scr-draw) {
+  background: #050608 !important;
+  color: #f5f7fa !important;
+}
+html[data-theme="halftone"] :is(#scr-lessons .lesson-list, #scr-lessons .lesson-view, #scr-lessons .edu-practice-bar, #scr-workshop .panel, #scr-breakdown .bd-list, #section-dialog, #cad-dialog, #span-dialog) {
+  background: #0b0d12 !important;
+  color: #f5f7fa !important;
+  border-color: #282e3a !important;
+}
+html[data-theme="halftone"] #section-dialog button {
+  background: #12151d !important;
+  color: #f5f7fa !important;
+  border-color: #2f3644 !important;
+}
+html[data-theme="halftone"] #section-dialog button[aria-current="true"] {
+  background: #f5f7fa !important;
+  color: #050608 !important;
+}
+
+/* ---------- 4B. МОНОХРОМНАЯ ДИСЦИПЛИНА В КОНСТРУКТОРЕ, ТРУБЕ И ТОСТАХ (P0-3 / P0-6) ---------- */
+html[data-theme="halftone"] .toast {
+  background: rgba(10, 12, 16, 0.94) !important;
+  color: #f5f7fa !important;
+  border: 1px solid #3c4456 !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.68) !important;
+}
+html[data-theme="halftone"] #scr-builder .studio-create span {
+  color: #f5f7fa !important;
+}
+html[data-theme="halftone"] #scr-builder .sn-dots i {
+  background: #272d3a !important;
+}
+html[data-theme="halftone"] #scr-builder .sn-dots i.on {
+  background: #f5f7fa !important;
+}
+html[data-theme="halftone"] #scr-builder .studio-next[data-state="done"] .sn-icon {
+  background: #141821 !important;
+  color: #f5f7fa !important;
+  border: 1px solid #303746;
+}
+html[data-theme="halftone"] #scr-builder .tree-item[aria-current="true"] .ti {
+  color: #f5f7fa !important;
+}
+html[data-theme="halftone"] #scr-builder .tree-item[aria-current="true"] .st {
+  background: #f5f7fa !important;
+  color: #050608 !important;
+}
+html[data-theme="halftone"] #scr-builder .ws-canvas-wrap {
+  filter: grayscale(0.88) contrast(1.1);
+}
+html[data-theme="halftone"] #scr-builder .studio-tools button[aria-pressed="true"],
+html[data-theme="halftone"] #scr-builder .studio-tools #viewseg [aria-pressed="true"] {
+  background: #f5f7fa !important;
+  color: #050608 !important;
+  border-color: #f5f7fa !important;
+}
+html[data-theme="halftone"] #scr-builder .studio-tools button[aria-pressed="true"] svg,
+html[data-theme="halftone"] #scr-builder .studio-tools button[aria-pressed="true"] svg * {
+  color: #050608 !important;
+  stroke: #050608 !important;
+}
+html[data-theme="halftone"] #scr-builder .studio-tools button[aria-pressed="true"] svg :is(circle, rect, polygon, path)[fill]:not([fill="none"]) {
+  fill: #050608 !important;
+}
+html[data-theme="halftone"] #scr-builder input[type="range"]::-webkit-slider-runnable-track,
+html[data-theme="halftone"] #scr-lab .labside input[type="range"]::-webkit-slider-runnable-track {
+  background: linear-gradient(to right, #f5f7fa var(--pct, 50%), #282e3b var(--pct, 50%)) !important;
+}
+html[data-theme="halftone"] #scr-builder input[type="range"]::-webkit-slider-thumb,
+html[data-theme="halftone"] #scr-lab .labside input[type="range"]::-webkit-slider-thumb {
+  background: #f5f7fa !important;
+  border: 2px solid #050608 !important;
+}
+html[data-theme="halftone"] #scr-lab .labside input[type="range"] {
+  accent-color: #f5f7fa !important;
+}
+html[data-theme="halftone"] #scr-lab .pro-hud-verdict.pro-hud-ok,
+html[data-theme="halftone"] #scr-lab .pro-hud-verdict.pro-hud-info {
+  background: #10141c !important;
+  border-color: #f5f7fa !important;
+  color: #f5f7fa !important;
+}
+html[data-theme="halftone"] #scr-lab .pro-hud-verdict.pro-hud-warn {
+  background: #141720 !important;
+  border-color: #9aa3b2 !important;
+  color: #f5f7fa !important;
+}
+html[data-theme="halftone"] #scr-lab .pro-hud-vec-toggle input {
+  accent-color: #f5f7fa !important;
+}
+html[data-theme="halftone"] #scr-lab #tunnel-state::before {
+  background: #f5f7fa !important;
+}
+html[data-theme="halftone"] #scr-lab .pro-hud-svg {
+  filter: grayscale(0.92) contrast(1.12);
+}
+html[data-theme="halftone"] #scr-lab #lab-hud {
+  padding-bottom: 14px !important;
+}
+html[data-theme="halftone"] #scr-lab #lab-pbr-toggle {
+  background: #0d1016 !important;
+  color: #f5f7fa !important;
+  border-color: #363e4f !important;
+}
+
+/* ---------- 5. ПК VISUAL-FIRST: УБИРАЕМ ЛИШНИЕ АБЗАЦЫ И ВОДУ НА КАРТОЧКАХ ---------- */
+@media (min-width: 1024px) {
+  html[data-theme="halftone"] #scr-home .home-path button > span {
+    display: none;
+  }
+  html[data-theme="halftone"] #scr-hangar #hangar-sub,
+  html[data-theme="halftone"] #scr-hangar .qcard span {
+    display: none;
+  }
+  html[data-theme="halftone"] #scr-aircraft .sf-glb-head p,
+  html[data-theme="halftone"] #scr-aircraft .sf-glb-desc {
+    display: none;
+  }
+  html[data-theme="halftone"] #scr-builder .studio-inspector-title p,
+  html[data-theme="halftone"] #scr-builder .studio-next .sn-copy small,
+  html[data-theme="halftone"] #scr-builder .ws-head p {
+    display: none;
+  }
+  html[data-theme="halftone"] #scr-lab .airflow-task > p,
+  html[data-theme="halftone"] #scr-lab .tunnel-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  html[data-theme="halftone"] .topbar {
+    height: auto !important;
+    min-height: 46px;
+    padding: 6px 10px 6px !important;
+    align-items: center;
+  }
+  html[data-theme="halftone"] .topbar .tabs {
+    flex-wrap: wrap !important;
+    row-gap: 3px;
+    column-gap: 4px;
+    padding: 4px 6px 2px !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  html[data-theme="halftone"] .topbar .tab {
+    height: 24px !important;
+    padding: 0 5px !important;
+    font-size: 10.5px !important;
+  }
+  html[data-theme="halftone"] .home-hero {
+    grid-template-columns: 1fr;
+    min-height: 360px;
+    padding-bottom: 52px;
+  }
+  html[data-theme="halftone"] .mono-wordmark-bg {
+    font-size: 40px;
+    left: 24px;
+    right: auto;
+    bottom: 8px;
+  }
+  html[data-theme="halftone"] .mono-seal {
+    width: 60px;
+    height: 60px;
+    top: 12px;
+    right: 12px;
+  }
+  html[data-theme="halftone"] .mono-seal svg {
+    width: 60px;
+    height: 60px;
+  }
+  html[data-theme="halftone"] .home-photo {
+    width: calc(100% - 28px);
+    margin: 0 14px 8px !important;
+    height: 162px;
+    justify-self: center;
+  }
+}

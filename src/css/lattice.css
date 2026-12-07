@@ -1,0 +1,10 @@
+#scr-lab[data-mode="lattice"] #airflow-colorbar i {
+  background:linear-gradient(90deg,#1b3046 0%,#245c85 30.3%,#46919b 51.5%,#c1dbd7 60.6%,#ecca8b 69.7%,#cc7c3d 81.8%,#99372a 100%);
+}
+#scr-lab[data-mode="lattice"] .cvfill { background:#f5f5ef; }
+#scr-lab[data-mode="lattice"] #lab-canvas { cursor:crosshair; }
+#scr-lab[data-mode="lattice"] .airflow-caption { align-items:center; }
+@media(max-width:700px){
+  #scr-lab .airflow-scope { flex-wrap:wrap; }
+  #scr-lab[data-mode="lattice"] .hud>div { min-width:0; }
+}

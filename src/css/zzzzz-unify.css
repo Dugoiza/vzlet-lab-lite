@@ -1,0 +1,183 @@
+/* ============================================================
+   ВЗЛЁТ LAB · единый слой интерфейса (подключается последним)
+   Задача слоя — один ритм на всех экранах, без переписывания тем:
+   · шапка держится на 1024 и 768, разделы прокручиваются, а не рвутся;
+   · тап-цели на сенсоре ≥ 44 px;
+   · служебный текст не мельче 11 px;
+   · один радиус (4 px) и один шаг отступов у панелей Конструктора.
+   Правила намеренно начинаются с html[data-theme], чтобы перебивать
+   правила тем (у них та же специфичность, но этот файл идёт позже).
+   ============================================================ */
+
+html[data-theme] {
+  --u-radius: 4px;
+  --u-control: 40px;
+  --u-row: 44px;
+}
+
+/* ---------- 1. Шапка ---------- */
+
+/* Разделы всегда в одну строку: длинный список прокручивается пальцем. */
+html[data-theme] .topbar .tabs {
+  flex-wrap: nowrap !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  min-width: 0;
+}
+html[data-theme] .topbar .tabs::-webkit-scrollbar {
+  height: 0;
+}
+
+/* Планшет (1024…761) и телефон: бренд сверху, разделы отдельной строкой.
+   На 768 старый четырёхколоночный шаблон оставлял правому блоку 0 px
+   и шапка уезжала за экран на 317 px — здесь это закрыто. */
+@media (max-width: 1020px) {
+  html[data-theme] {
+    --rail: 96px;
+  }
+  html[data-theme] .topbar,
+  html[data-theme] .topbar:has(#sf-workflow-pill) {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-rows: 52px 44px !important;
+    height: 96px !important;
+    column-gap: 0;
+    row-gap: 0;
+  }
+  html[data-theme] .topbar .brand {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+  }
+  html[data-theme] .topbar .topright {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+    padding: 0 10px;
+  }
+  html[data-theme] .topbar #tabs {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    height: 44px;
+    padding: 0 6px;
+    border-top: 1px solid var(--rule);
+  }
+  html[data-theme] .topbar .tab {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 600px) {
+  html[data-theme] {
+    --rail: 92px;
+  }
+  html[data-theme] .topbar {
+    grid-template-rows: 48px 44px !important;
+    height: 92px !important;
+  }
+  html[data-theme] .topbar .brand {
+    padding: 0 10px;
+  }
+  html[data-theme] .topbar .topright {
+    gap: 6px;
+    padding: 0 8px;
+  }
+  html[data-theme] .topbar .tab {
+    padding: 0 10px !important;
+    font-size: 11.5px !important;
+    letter-spacing: 0.02em !important;
+    text-transform: none !important;
+  }
+  html[data-theme] .topbar .levels button {
+    height: 34px;
+    padding: 0 7px;
+  }
+}
+
+/* Пальцем — не меньше 44 px по высоте. */
+@media (pointer: coarse) {
+  html[data-theme] .topbar .tab,
+  html[data-theme] .topbar .levels button,
+  html[data-theme] #section-menu,
+  html[data-theme] #scr-builder .studio-tree-row,
+  html[data-theme] #scr-builder .studio-actions button,
+  html[data-theme] #scr-builder .studio-create {
+    min-height: 44px;
+  }
+}
+
+/* ---------- 2. Конструктор ---------- */
+
+/* Дерево деталей: строка дышит, «глаз» получает честную площадь нажатия. */
+html[data-theme] #scr-builder .studio-tree-row {
+  min-height: 44px;
+}
+html[data-theme] #scr-builder .studio-tree-eye {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+html[data-theme] #scr-builder .studio-tree-eye::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+}
+html[data-theme] #scr-builder #studio-tree-search {
+  height: var(--u-control);
+}
+html[data-theme] #scr-builder .studio-create {
+  min-height: 52px;
+}
+
+/* Панель действий: один размер кнопки, один отступ, видимая иерархия. */
+html[data-theme] #scr-builder .studio-actions {
+  gap: 6px;
+  padding: 10px 14px 14px;
+}
+html[data-theme] #scr-builder .studio-actions button {
+  min-height: 44px;
+  padding: 0 13px;
+  border-radius: var(--u-radius);
+}
+
+/* Переключатели режима — один размер во всех панелях. */
+html[data-theme] #scr-builder .build-mode {
+  gap: 4px;
+  padding: 4px;
+  border-radius: 6px;
+}
+html[data-theme] #scr-builder .build-mode button {
+  height: 38px;
+  font-size: 12px;
+}
+
+/* Показатели модели: три равные колонки, цифры на одной базе. */
+html[data-theme] #scr-builder .studio-readout {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 14px 0;
+}
+html[data-theme] #scr-builder .studio-readout > div {
+  min-width: 0;
+  padding: 0 18px;
+}
+html[data-theme] #scr-builder .studio-readout dt {
+  font-size: 11.5px;
+}
+
+/* Служебные подписи не мельче 11 px и не разрядкой в 0.16em. */
+html[data-theme] #scr-builder .lbl,
+html[data-theme] #scr-builder .eyebrow {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+}
+
+/* ---------- 3. Фокус ---------- */
+
+html[data-theme] :is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

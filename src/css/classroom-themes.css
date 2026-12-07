@@ -1,0 +1,99 @@
+html[data-classroom-style] {
+  --paper: var(--desk-paper); --paper-2: var(--desk-highlight); --sheet: var(--desk-sheet);
+  --ink: var(--desk-ink); --ink-2: var(--desk-muted); --ink-3: var(--desk-muted);
+  --rule: var(--desk-rule); --rule-2: var(--desk-rule);
+  --blue: var(--desk-accent); --blue-d: var(--desk-rail); --blue-t: var(--desk-highlight);
+  --action: var(--desk-accent); --instrument: var(--desk-rail);
+  --release-paper: var(--paper); --release-ink: var(--ink); --release-accent: var(--action);
+  --surface: var(--sheet); --bg-soft: var(--paper); --line: var(--rule);
+  accent-color: var(--desk-accent);
+}
+html[data-theme] .fc-lesson-box {
+  --surface: var(--sheet); --bg-soft: var(--paper); --line: var(--rule);
+}
+html[data-classroom-style] ::selection {background: var(--desk-rail);color: white}
+html[data-classroom-style] body .topbar {
+  background: var(--desk-rail); color: #fff; border-bottom: 1px solid var(--desk-rail);
+  grid-template-columns: auto minmax(0,1fr) auto !important; gap: 0; padding: 0;
+}
+html:not([data-theme="halftone"]) .home-hero :is(.mono-hero-canvas,.mono-seal,.mono-wordmark-bg,.mono-dither-cv),
+html:not([data-theme="halftone"]) .home-path :is(.mono-card-bar,.mono-dither-cv) {display:none}
+html:not([data-theme="halftone"]) .home-path .mono-thumb-wrap {display:contents}
+html[data-classroom-style] body:has(#scr-builder.on,#scr-lab.on) .topbar {background:var(--desk-rail);border-color:var(--desk-rail)}
+html[data-classroom-style] body:has(#scr-builder.on,#scr-lab.on) .topbar #tabs .tab[aria-selected="true"] {box-shadow:inset 0 -3px white}
+html[data-classroom-style] .fc-lesson-box .fc-badge {color:var(--desk-accent)}
+html[data-classroom-style] body .topbar :is(.topright,.brand,#tabs) {background: transparent;border-color: #ffffff33}
+html[data-classroom-style] body .topbar .brand {padding-inline: 19px;color: #fff}
+html[data-classroom-style] body .topbar .brand b {font: 720 16px/1 var(--font);letter-spacing: -.035em}
+html[data-classroom-style] body .topbar .mark {color: #fff}
+html[data-classroom-style] .topbar #sf-workflow-pill {display: none}
+html[data-classroom-style] body .topbar #tabs .tab {
+  color: #e7eee9; background: transparent; font: 540 13px/1.2 var(--font) !important;
+  padding-inline: clamp(8px,.85vw,16px) !important; border: 0; box-shadow: none;
+}
+html[data-classroom-style] body .topbar #tabs .tab[aria-selected="true"] {
+  color: #fff; background: #ffffff17; box-shadow: inset 0 -3px #fff;
+}
+html[data-classroom-style] body .topbar #tabs .tab::after {display:none}
+html[data-classroom-style] body .topbar .topright {gap: 6px; padding-inline: 12px}
+html[data-classroom-style] body .topbar :is(#section-menu, #grade-picker, #levels) {
+  border: 1px solid #ffffff58; border-radius: 5px; background: transparent; color: #fff;
+  font: 560 12px/1.15 var(--font);
+}
+html[data-classroom-style] body .topbar #levels button {color:#f8faf8;background:transparent;border-color:#ffffff33}
+html[data-classroom-style] body .topbar #levels button[aria-pressed="true"] {background: #f9fcfa;color: var(--desk-rail)}
+html[data-classroom-style] #grade-picker option {background: var(--sheet);color: var(--ink)}
+html[data-classroom-style] .topbar .savechip {color: white}
+html[data-classroom-style] #scr-home {background: var(--desk-paper);color:var(--ink)}
+html[data-classroom-style] .home-hero {border-color:var(--rule)}
+html[data-classroom-style] :is(.home-path button,.home-foot button) {color:var(--desk-ink)}
+html[data-classroom-style] :is(.home-intro h1,.home-path h2) {font-family:var(--font)}
+html[data-classroom-style] .home-intro h1 {letter-spacing:-.055em}
+html[data-classroom-style] #scr-builder.on {
+  --studio-paper: var(--desk-paper); --studio-sheet: var(--desk-sheet);
+  --studio-panel: var(--desk-rail); --studio-accent: var(--desk-accent);
+  --studio-mark: var(--desk-accent); --studio-stroke: var(--desk-rule);
+  --line: var(--desk-rule); --dark: var(--desk-ink);
+}
+html[data-classroom-style] #scr-builder :is(.stagewrap, #builder-bg) {
+  background-color: var(--desk-field);
+  background-image: radial-gradient(circle, var(--desk-grid) .8px,transparent 1.2px);
+  background-size: 20px 20px;
+}
+html[data-classroom-style] #scr-builder #builder-bg.plain {background-image:none}
+html[data-classroom-style] #scr-builder .studio-title :is(h1,p) {color:var(--desk-stage-ink)}
+html[data-classroom-style] #scr-builder .studio-axis text {fill:var(--desk-stage-ink)}
+html[data-classroom-style] #scr-builder :is(.studio-tree,.inspector,.studio-history,.studio-next,.studio-actions,.studio-create,.studio-tools,.studio-readout) {
+  background-color:var(--desk-sheet);color: var(--desk-ink);border-color:var(--desk-rule);
+}
+html[data-classroom-style] #scr-builder .tree-item[aria-current="true"] {background:var(--desk-highlight);color:var(--desk-ink);border-left-color:var(--desk-accent)}
+html[data-classroom-style] #scr-builder :is(.studio-create span,.tree-item .ti) {color:var(--desk-accent)}
+html[data-classroom-style] #scr-builder .studio-readout dd {color:var(--desk-ink)}
+html[data-classroom-style] #scr-builder :is(.tree-group,.studio-readout dt,.studio-part-note) {color:var(--desk-muted)}
+html[data-classroom-style] #scr-builder :is(.studio-actions [data-go="lab"],.build-mode button[aria-pressed="true"],.sf-layer-bar button[aria-pressed="true"]) {background:var(--desk-accent);color:white;border-color:var(--desk-accent)}
+html[data-classroom-style] #scr-builder .studio-actions [data-go="uch-dere"] {background:var(--desk-paper);color:var(--desk-ink);border-color:var(--desk-rule)}
+html[data-classroom-style] .sf-layer-bar {background:var(--desk-sheet);border-color:var(--desk-rule)}
+html[data-classroom-style] #scr-builder .studio-title h1 {font-size:clamp(20px,2vw,30px) !important;letter-spacing:-.04em}
+
+.st-exhibit-photo {margin:0;align-self:start}
+.st-exhibit-photo img {width:100%;height:130px;object-fit:cover;border-radius:5px;display:block}
+.st-exhibit-photo figcaption {margin-top:4px;font:11px/1.3 var(--font);color:var(--ink-2)}
+@media(max-width:1100px) {
+  html[data-classroom-style] {--rail:96px}
+  html[data-classroom-style] body .topbar:has(#sf-workflow-pill) {
+    grid-template-columns:minmax(0,1fr) auto !important;
+    grid-template-rows:52px 44px !important;height:96px !important;column-gap:0;row-gap:0;
+  }
+  html[data-classroom-style] .topbar .brand {grid-column:1;grid-row:1;min-width:0}
+  html[data-classroom-style] .topbar .topright {grid-column:2;grid-row:1;min-width:0}
+  html[data-classroom-style] body .topbar #tabs {grid-column:1/-1;grid-row:2;justify-content:start;height:44px}
+  html[data-classroom-style] body .topbar :is(#section-menu, #grade-picker, .tabs .tab) {min-height:44px}
+}
+@media(max-width:650px) {
+  html[data-theme] body .topbar #tabs {overflow-x:auto !important;overflow-y:hidden !important}
+  html[data-classroom-style] body .topbar .brand {padding-inline:8px}
+  html[data-classroom-style] body .topbar .topright {padding-inline:4px;gap:4px}
+}
+@media(max-width:360px) {
+  html[data-classroom-style] body .topbar .brand b {display:none}
+}

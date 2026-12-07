@@ -1,0 +1,68 @@
+{
+  "schema": "vzlet.lab.jsbsim.rebuild.v1",
+  "sdk": {
+    "url": "https://storage.googleapis.com/webassembly/emscripten-releases-builds/win/8fe01288bc35668c13316324336ea00195dfb814/wasm-binaries.zip",
+    "version": "3.1.69",
+    "toolchainRelease": "8fe01288bc35668c13316324336ea00195dfb814",
+    "storageGeneration": "1728693699318994",
+    "bytes": 528877462,
+    "sha256": "3839e0a581ae7b19156f004762a8221585e9a0d6237e468b13a878d1947636c5",
+    "md5": "/+PHIEVWx4bKex4ScR+Glg==",
+    "expectedCrc32c": "8pdrLA=="
+  },
+  "sources": [
+    {
+      "name": "wrapper-6c09d246.tar.gz",
+      "repo": "0x62/jsbsim-wasm",
+      "commit": "6c09d246ac31a6aa6643608c611a5cdb24231d44",
+      "gitlink": {
+        "vendor/jsbsim": "1a2e114d79af2430db02a4f7a4a85328cdc5d403"
+      },
+      "publicUrl": "https://codeload.github.com/0x62/jsbsim-wasm/tar.gz/6c09d246ac31a6aa6643608c611a5cdb24231d44",
+      "sha256": "b1896f1c96f84cee1232daf318f51b1cd3a6aaf54a3797d77a6c91fd18b29e40",
+      "bytes": 2258006,
+      "files": 65,
+      "expandedBytes": 2501707,
+      "output": "wrapper"
+    },
+    {
+      "name": "jsbsim-1a2e114d.tar.gz",
+      "repo": "JSBSim-Team/jsbsim",
+      "commit": "1a2e114d79af2430db02a4f7a4a85328cdc5d403",
+      "gitlink": {},
+      "publicUrl": "https://codeload.github.com/JSBSim-Team/jsbsim/tar.gz/1a2e114d79af2430db02a4f7a4a85328cdc5d403",
+      "sha256": "5a9ee9e8b29346403058c5095fd50f0ee7c9b8a254d8331b07a86e0b0d6de5b4",
+      "bytes": 20731412,
+      "files": 1272,
+      "expandedBytes": 39168666,
+      "output": "wrapper/vendor/jsbsim"
+    }
+  ],
+  "upstreamCompatibilityPatchSha256": "58cbf2c1b2484a06eebdc132e5c1ff6f86fa76b4c56b917e3cd2a0c80ef669a7",
+  "wrapperCmakeSha256": "bb7305b62855063d332e8e893f2eb0aa7a929d5b767d5628635700c03e2b4688",
+  "patchedCmakeSha256": "0a0b724b9b4a9c685913c5a2c22fe596a0cffbb348dd0c513027a032eb1b21ea",
+  "committedBindingsSha256": "8e17ac03fd57a3f2cd9d57c64a35bb78813cf5ee3e6232efdf0ec981cf82285f",
+  "toolVersions": {
+    "cmake": "4.3.2",
+    "ninja": "1.13.0.git.kitware.jobserver-pipe-1",
+    "node": "v26.13.1",
+    "emcc": "3.1.69-git",
+    "compilerCommit": "c55ff404dbe1eb9f263c48b584d5ba627224763a"
+  },
+  "releaseSettings": {
+    "newLinkOption": "-sDYNAMIC_EXECUTION=0",
+    "sourceDateEpochForEmbeddedDateTime": 1796602726,
+    "originalBuildTimeAsEmbedded": "Dec  7 2026 00:18:46",
+    "disconnectedSourceBuild": true
+  },
+  "artifacts": {
+    "jsbsim_wasm.mjs": {
+      "sha256": "8483fb4521f02b5f702f328db1e06bd7a1fc88033a82cf0b3a6bc9d3c0ca09ee",
+      "bytes": 125255
+    },
+    "jsbsim_wasm.wasm": {
+      "sha256": "02d34e5ce3592fa503341c5db50dec6ed3f95144ae2875f47fc966f69024d399",
+      "bytes": 1584457
+    }
+  }
+}

@@ -1,0 +1,16 @@
+/* One project, five ways to reveal the same engineering workspace. */
+html:not([data-unlock-all="true"])[data-grade="5"] [data-min-grade="6"],
+html:not([data-unlock-all="true"])[data-grade="5"] [data-min-grade="7"],
+html:not([data-unlock-all="true"])[data-grade="5"] [data-min-grade="8"],
+html:not([data-unlock-all="true"])[data-grade="5"] [data-min-grade="9"],
+html:not([data-unlock-all="true"])[data-grade="6"] [data-min-grade="7"],
+html:not([data-unlock-all="true"])[data-grade="6"] [data-min-grade="8"],
+html:not([data-unlock-all="true"])[data-grade="6"] [data-min-grade="9"],
+html:not([data-unlock-all="true"])[data-grade="7"] [data-min-grade="8"],
+html:not([data-unlock-all="true"])[data-grade="7"] [data-min-grade="9"],
+html:not([data-unlock-all="true"])[data-grade="8"] [data-min-grade="9"] {display:none !important;}
+html:not([data-unlock-all="true"])[data-grade="8"] [data-max-grade="7"],
+html:not([data-unlock-all="true"])[data-grade="9"] [data-max-grade="7"] {display:none !important;}
+.levels button{min-width:30px;font-family:var(--mono);font-weight:600;padding:0 7px;}
+.levels button#unlock-all-btn{min-width:auto;font-family:var(--font);font-weight:600;font-size:11.5px;padding:0 9px;}
+@media(max-width:680px){.levels button{min-width:27px;padding:0 4px;}.levels button#unlock-all-btn{padding:0 6px;}}

@@ -1,0 +1,599 @@
+/* Паспорта доступных моторов (Конструктор) и стенд + практикум каркаса (Мастерская) */
+
+.studio-drive-fit{
+  margin:12px 0;
+  padding:12px;
+  border:1px solid #c0ccc4;
+  border-radius:4px;
+  background:#ffffff;
+  color:#1d2822;
+}
+.studio-drive-fit-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:6px;
+}
+.studio-drive-fit-head h3{
+  margin:0;
+  font:650 14px/1.25 var(--font);
+  letter-spacing:-0.02em;
+  color:#16201b;
+}
+.studio-drive-badge{
+  display:inline-flex;
+  align-items:center;
+  padding:3px 8px;
+  border-radius:99px;
+  border:1px solid transparent;
+  font:600 11px/1.2 var(--mono);
+  letter-spacing:0;
+}
+.studio-drive-badge[data-level="ok"]{
+  background:#e7f3ec;
+  border-color:#a5cbb5;
+  color:#0b5e39;
+}
+.studio-drive-badge[data-level="warn"]{
+  background:#fdf3e1;
+  border-color:#dfbe83;
+  color:#7c4700;
+}
+.studio-drive-badge[data-level="bad"]{
+  background:#fdecea;
+  border-color:#e2a8a1;
+  color:#9c221b;
+}
+.studio-drive-fit-text{
+  margin:0 0 8px;
+  font:13px/1.42 var(--font);
+  color:#34443c;
+}
+.studio-drive-fit-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin:8px 0 10px;
+}
+.studio-drive-fit-grid dt{
+  font:550 11.5px/1.3 var(--font);
+  color:#44544c;
+}
+.studio-drive-fit-grid dd{
+  margin:2px 0 0;
+  font:650 13.5px/1.3 var(--mono);
+  font-variant-numeric:tabular-nums;
+  color:#16201b;
+}
+.studio-drive-fit-grid dd small{
+  font:500 11px/1.2 var(--mono);
+  color:#44544c;
+}
+.studio-drive-cap{
+  display:grid;
+  gap:4px;
+  margin:8px 0;
+  font:600 12.5px/1.3 var(--font);
+  color:#25332c;
+}
+.studio-drive-cap select{
+  width:100%;
+  min-height:38px;
+  padding:6px 8px;
+  border:1px solid #b6c2ba;
+  border-radius:3px;
+  background:#ffffff;
+  color:#16201b;
+  font:500 13px var(--mono);
+}
+.studio-drive-flight-times{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin:8px 0 4px;
+}
+.studio-drive-flight-times > div{
+  padding:8px;
+  border:1px solid #d2dcd5;
+  border-radius:3px;
+  background:#f7faf8;
+}
+.studio-drive-flight-times span{
+  display:block;
+  font:500 11.5px/1.3 var(--font);
+  color:#405048;
+}
+.studio-drive-flight-times strong{
+  display:block;
+  margin-top:3px;
+  font:650 14px/1.2 var(--mono);
+  font-variant-numeric:tabular-nums;
+  color:#16201b;
+}
+
+.studio-drive-compare,
+.studio-drive-avito{
+  margin:10px 0;
+  border-top:1px solid #cbd3c8;
+  padding-top:4px;
+}
+.studio-drive-table-wrap,
+.ws-craft-table-wrap{
+  width:100%;
+  max-width:100%;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  margin:6px 0;
+}
+.studio-drive-compare-table{
+  width:100%;
+  min-width:440px;
+  border-collapse:collapse;
+  font:12px/1.35 var(--mono);
+  font-variant-numeric:tabular-nums;
+}
+.studio-drive-compare-table th,
+.studio-drive-compare-table td{
+  padding:7px 6px;
+  border-bottom:1px solid #d2dcd5;
+  text-align:right;
+  vertical-align:middle;
+}
+.studio-drive-compare-table th:first-child,
+.studio-drive-compare-table th[scope="row"]{
+  text-align:left;
+  white-space:normal;
+}
+.studio-drive-compare-table th[scope="row"] strong{
+  display:block;
+  font:650 12.5px/1.25 var(--font);
+  color:#16201b;
+}
+.studio-drive-compare-table th[scope="row"] small{
+  display:block;
+  font:500 11px/1.25 var(--mono);
+  color:#44544c;
+}
+.studio-drive-compare-table tr[data-selected="true"]{
+  background:#edf4ef;
+}
+.studio-drive-compare-table tr.studio-drive-group-row th{
+  padding:8px 6px 5px;
+  background:#f2f6f3;
+  border-bottom:1px solid #c0ccc4;
+  font:650 11.5px/1.25 var(--font);
+  letter-spacing:0.01em;
+  color:#274235;
+  text-align:left;
+}
+.studio-drive-compare-table button[data-drive-pick]{
+  min-height:34px;
+  padding:5px 10px;
+  font:600 12px/1.2 var(--font);
+  cursor:pointer;
+}
+.studio-drive-compare-table button[data-drive-pick]:disabled{
+  opacity:.72;
+  cursor:default;
+}
+
+.studio-drive-avito-body{
+  padding:6px 0 4px;
+  font:13px/1.45 var(--font);
+  color:#25332c;
+}
+.studio-drive-avito-body h4{
+  margin:10px 0 5px;
+  font:650 13px/1.3 var(--font);
+  color:#16201b;
+}
+.studio-drive-avito-body :is(ol,ul){
+  margin:4px 0 8px;
+  padding-left:18px;
+}
+.studio-drive-avito-body li{
+  margin-bottom:5px;
+}
+
+/* ---------- Мастерская: стенд мотора ---------- */
+.ws-motor-bench,
+.ws-wing-craft{
+  min-width:0;
+  margin-top:18px;
+  padding:16px;
+  border:1px solid #cbd5ce;
+  border-radius:3px;
+  background:#f8faf6;
+}
+.ws-motor-bench h2,
+.ws-wing-craft h2{
+  margin-top:0;
+  letter-spacing:-0.025em;
+}
+.ws-bench-note{
+  margin:4px 0 12px;
+  font-size:13px;
+  color:#44524b;
+  max-width:68ch;
+}
+.ws-bench-fields{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));
+  gap:10px;
+}
+.ws-bench-status{
+  margin:10px 0 0;
+  padding:9px 12px;
+  border:1px solid #a9c3b3;
+  border-radius:3px;
+  background:#edf5f0;
+  color:#183a28;
+  font:500 13px/1.4 var(--font);
+}
+.ws-bench-journal{
+  display:grid;
+  gap:10px;
+  margin-top:14px;
+}
+.ws-bench-card{
+  display:grid;
+  gap:5px;
+  padding:12px;
+  border:1px solid #cfd9d2;
+  border-radius:3px;
+  background:#ffffff;
+}
+.ws-bench-card header{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:6px 12px;
+}
+.ws-bench-card time{
+  font:12px var(--mono);
+  color:#44524b;
+}
+.ws-bench-card p{
+  margin:0;
+}
+.ws-bench-nums{
+  font:13.5px/1.4 var(--mono);
+  font-variant-numeric:tabular-nums;
+  color:#16201b;
+}
+.ws-bench-ref{
+  font-size:13px;
+  color:#34443c;
+  font-variant-numeric:tabular-nums;
+}
+.ws-bench-warn{
+  padding:8px 10px;
+  border:1px solid #dfb0a8;
+  border-radius:3px;
+  background:#fdf1ef;
+  color:#8f221b;
+  font:600 13px/1.4 var(--font);
+}
+
+/* ---------- Мастерская: практикум каркаса и обшивки ---------- */
+.ws-craft-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);
+  gap:22px;
+  align-items:start;
+}
+.ws-craft-svg{
+  display:block;
+  width:100%;
+  max-width:520px;
+  height:auto;
+  margin-bottom:12px;
+}
+.ws-craft-steps{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-bottom:10px;
+}
+.ws-craft-steps button{
+  min-height:40px;
+  padding:7px 11px;
+  border:1px solid #bcc8c0;
+  border-radius:3px;
+  background:#ffffff;
+  color:#1f2c25;
+  font:550 12.5px/1.25 var(--font);
+  text-align:left;
+  cursor:pointer;
+  transition:background-color .15s ease,border-color .15s ease;
+}
+.ws-craft-steps button:hover{
+  background:#eef4f0;
+  border-color:#789282;
+}
+.ws-craft-steps button[aria-pressed="true"]{
+  background:#1f2b24;
+  border-color:#1f2b24;
+  color:#ffffff;
+}
+.ws-craft-step-box{
+  padding:12px 14px;
+  border:1px solid #c9d5cd;
+  border-radius:3px;
+  background:#ffffff;
+}
+.ws-craft-step-box h3{
+  margin:0 0 6px;
+  font:650 15px/1.3 var(--font);
+  letter-spacing:-0.02em;
+}
+.ws-craft-step-box p{
+  margin:0;
+  font-size:13.5px;
+  line-height:1.5;
+  color:#25332c;
+}
+.ws-craft-skin-table{
+  width:100%;
+  min-width:480px;
+  border-collapse:collapse;
+  font-size:12.5px;
+}
+.ws-craft-skin-table th,
+.ws-craft-skin-table td{
+  padding:8px 7px;
+  border-bottom:1px solid #cbd5ce;
+  text-align:left;
+  vertical-align:top;
+}
+.ws-craft-skin-table td:nth-child(2){
+  white-space:nowrap;
+  font-family:var(--mono);
+  font-variant-numeric:tabular-nums;
+}
+.ws-craft-calc{
+  padding:14px;
+  border:1px solid #c9d5cd;
+  border-radius:3px;
+  background:#ffffff;
+}
+.ws-craft-calc h3{
+  margin:0 0 6px;
+  font:650 16px/1.3 var(--font);
+  letter-spacing:-0.02em;
+}
+.ws-craft-inputs{
+  margin-bottom:12px;
+}
+.ws-craft-inputs input[type="range"]{
+  min-height:32px;
+  accent-color:#265b45;
+}
+.ws-craft-metrics{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin-bottom:10px;
+}
+.ws-craft-metrics > div{
+  padding:9px;
+  border:1px solid #d5dfd8;
+  border-radius:3px;
+  background:#f7faf8;
+}
+.ws-craft-metrics small{
+  display:block;
+  font-size:11.5px;
+  color:#44524b;
+}
+.ws-craft-metrics strong{
+  display:block;
+  margin-top:3px;
+  font:650 14px/1.3 var(--mono);
+  font-variant-numeric:tabular-nums;
+  color:#16201b;
+}
+.ws-craft-metrics strong small{
+  display:inline;
+  font:500 11.5px var(--mono);
+  color:#44524b;
+}
+
+/* ---------- Мастерская: гид закупки комплекта на конец года ---------- */
+.ws-kit-planner{
+  min-width:0;
+  margin-top:18px;
+  padding:16px;
+  border:1px solid #cbd5ce;
+  border-radius:3px;
+  background:#f8faf6;
+}
+.ws-kit-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px 16px;
+  flex-wrap:wrap;
+}
+.ws-kit-head h2{
+  margin:0;
+  letter-spacing:-0.025em;
+}
+.ws-kit-pill{
+  display:inline-flex;
+  align-items:center;
+  padding:4px 10px;
+  border:1px solid #b8c8be;
+  border-radius:99px;
+  background:#ffffff;
+  font:600 12px/1.25 var(--mono);
+  color:#1f2c25;
+}
+.ws-kit-tiers{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+  margin:10px 0 14px;
+}
+.ws-kit-tier-btn{
+  display:grid;
+  gap:3px;
+  min-height:46px;
+  padding:9px 12px;
+  border:1px solid #bcc8c0;
+  border-radius:3px;
+  background:#ffffff;
+  color:#1f2c25;
+  text-align:left;
+  cursor:pointer;
+  transition:background-color .15s ease,border-color .15s ease;
+}
+.ws-kit-tier-btn strong{
+  font:650 13px/1.25 var(--font);
+}
+.ws-kit-tier-btn small{
+  font:500 11.5px/1.25 var(--mono);
+  color:#44524b;
+}
+.ws-kit-tier-btn:hover{
+  background:#eef4f0;
+  border-color:#789282;
+}
+.ws-kit-tier-btn[aria-pressed="true"]{
+  background:#1f2b24;
+  border-color:#1f2b24;
+  color:#ffffff;
+}
+.ws-kit-tier-btn[aria-pressed="true"] small{
+  color:#cbe0d4;
+}
+.ws-kit-layout{
+  display:grid;
+  grid-template-columns:minmax(0,1.2fr) minmax(0,0.8fr);
+  gap:18px;
+  align-items:start;
+}
+.ws-kit-controls,
+.ws-kit-fit,
+.ws-kit-mistakes{
+  padding:14px;
+  border:1px solid #c9d5cd;
+  border-radius:3px;
+  background:#ffffff;
+}
+.ws-kit-controls h3,
+.ws-kit-mistakes h3{
+  margin:0 0 6px;
+  font:650 15.5px/1.3 var(--font);
+  letter-spacing:-0.02em;
+  color:#16201b;
+}
+.ws-kit-inputs{
+  margin:10px 0 12px;
+}
+.ws-kit-inputs input[type="range"]{
+  min-height:32px;
+  accent-color:#265b45;
+}
+.ws-kit-motor-fixed{
+  margin:0;
+  padding:8px 10px;
+  border:1px solid #d5dfd8;
+  border-radius:3px;
+  background:#f7faf8;
+  font:13px/1.4 var(--font);
+  color:#1f2c25;
+}
+.ws-kit-summary-cards{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  margin-bottom:12px;
+}
+.ws-kit-summary-cards > div{
+  padding:9px 10px;
+  border:1px solid #d5dfd8;
+  border-radius:3px;
+  background:#f7faf8;
+}
+.ws-kit-summary-cards > div.ws-kit-total-card{
+  border-color:#98bca8;
+  background:#edf5f0;
+}
+.ws-kit-summary-cards small{
+  display:block;
+  font:500 11.5px/1.3 var(--font);
+  color:#44524b;
+}
+.ws-kit-summary-cards strong{
+  display:block;
+  margin-top:2px;
+  font:700 15px/1.25 var(--mono);
+  font-variant-numeric:tabular-nums;
+  color:#16201b;
+}
+.ws-kit-tables{
+  display:grid;
+  gap:12px;
+}
+.ws-kit-tables h4{
+  margin:6px 0 4px;
+  font:650 13.5px/1.3 var(--font);
+  color:#16201b;
+}
+.ws-kit-tables .edu-comparison{
+  margin-top:0;
+}
+.ws-kit-side{
+  display:grid;
+  gap:12px;
+}
+.ws-kit-mistakes{
+  border-color:#dfb0a8;
+  background:#fdf6f4;
+}
+.ws-kit-mistakes h3{
+  color:#7f1d17;
+}
+.ws-kit-mistakes ul{
+  margin:6px 0 0;
+  padding-left:18px;
+  font:13px/1.45 var(--font);
+  color:#2b2322;
+}
+.ws-kit-mistakes li{
+  margin-bottom:7px;
+}
+
+@media(max-width:900px){
+  .ws-craft-layout,
+  .ws-kit-layout{
+    grid-template-columns:minmax(0,1fr);
+    gap:14px;
+  }
+  .ws-kit-tiers{
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+@media(max-width:600px){
+  .ws-motor-bench,
+  .ws-kit-planner,
+  .ws-wing-craft{
+    padding:12px;
+  }
+  .ws-motor-bench :is(button,input,select),
+  .ws-kit-planner :is(button,select),
+  .ws-wing-craft :is(button,select),
+  .studio-drive-passport :is(button,select,input){
+    min-height:44px;
+  }
+  .studio-drive-fit-grid,
+  .studio-drive-flight-times,
+  .ws-craft-metrics,
+  .ws-kit-summary-cards{
+    grid-template-columns:minmax(0,1fr);
+  }
+}

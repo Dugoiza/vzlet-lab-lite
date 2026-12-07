@@ -1,0 +1,80 @@
+#custom-parts {
+  width:min(1190px,96vw);max-width:96vw;max-height:94dvh;padding:0;margin:auto;
+  overflow:auto;border:1px solid #aebcc2;border-radius:12px;background:#fbfcfa;color:#213242;
+  font:14px/1.35 var(--sans,system-ui,sans-serif);box-shadow:0 20px 90px #152c394d;
+}
+#custom-parts::backdrop {background:rgba(23,38,54,.48)}
+#custom-parts [hidden]{display:none!important}
+#custom-parts *{box-sizing:border-box}
+#custom-parts button,#custom-parts select,#custom-parts input {
+  color:inherit;background:#fff;border:1px solid #bec9ce;border-radius:5px;
+  font:inherit;min-width:0;min-height:36px;
+}
+#custom-parts button{padding:6px 12px;cursor:pointer}
+#custom-parts button:hover:not(:disabled),#custom-parts button[aria-pressed="true"]{background:#e3edef;border-color:#779aac}
+#custom-parts button:focus-visible,#custom-parts input:focus-visible,#custom-parts select:focus-visible{outline:2px solid #166290;outline-offset:2px}
+#custom-parts button:disabled{opacity:.45;cursor:default}
+#custom-parts input,#custom-parts select{width:100%;padding:4px 8px;font-variant-numeric:tabular-nums}
+#custom-parts .cp-head,#custom-parts .cp-bottom,#custom-parts .cp-foot,#custom-parts .cp-stagehead {
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+#custom-parts .cp-head{padding:14px 22px;border-bottom:1px solid #d1dadd}
+#custom-parts .cp-head h2{margin:1px 0 0;font-size:clamp(21px,2.5vw,33px);font-weight:630;line-height:1.05;letter-spacing:-.05em}
+#custom-parts .cp-kicker{font:10px/1.4 "JetBrains Mono",monospace;letter-spacing:.12em;color:#556874}
+#custom-parts .cp-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,31%);min-height:0}
+#custom-parts .cp-left{display:flex;flex-direction:column;min-width:0}
+#custom-parts .cp-palette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:12px 15px;border-bottom:1px solid #d1dadd}
+#custom-parts .cp-palette button{display:flex;align-items:center;justify-content:center;gap:4px;min-height:49px;padding:4px;background:#f3f5f3;font-size:13px}
+#custom-parts .cp-palette canvas{width:min(46%,58px);height:36px;object-fit:contain}
+#custom-parts .cp-stage{display:flex;flex:1;flex-direction:column;min-height:300px;background-color:#eff3f1;
+  background-image:radial-gradient(#abbdb955 .8px,transparent .9px);background-size:13px 13px}
+#custom-parts .cp-stagehead{padding:12px 15px 0;min-height:48px}
+#custom-parts .cp-stagehead strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;font-weight:600}
+#custom-parts .cp-stagehead select{width:auto;font-size:12px;background:#f9fbf9}
+#custom-parts .cp-canvas{display:block;flex:1;width:100%;min-width:0;min-height:245px;height:clamp(255px,40vh,440px);touch-action:none;cursor:grab}
+#custom-parts .cp-canvas:active{cursor:grabbing}
+#custom-parts .cp-tools{display:flex;align-items:center;justify-content:center;gap:5px;padding:8px 6px 15px;flex-wrap:wrap}
+#custom-parts .cp-tools button{min-width:36px;padding:6px 9px;background:#f7faf8;font-size:12px}
+#custom-parts .cp-tools [data-cp=finish],#custom-parts [data-cp=close]{background:#243f50;color:white;border-color:#243f50}
+#custom-parts .cp-tools [data-cp=finish]:hover,#custom-parts [data-cp=close]:hover{background:#325568}
+#custom-parts .cp-foot{padding:13px 16px;justify-content:start;gap:26px;border-top:1px solid #d1dadd;color:#536976;font-size:12px;flex-wrap:wrap}
+#custom-parts .cp-foot b{display:block;margin-top:3px;color:#243846;font:14px/1.15 "JetBrains Mono",monospace}
+#custom-parts .cp-right{border-left:1px solid #d1dadd;padding:14px;overflow:auto;max-height:calc(94dvh - 118px);min-width:0}
+#custom-parts .cp-right label{display:block;font-size:12px;color:#415663}
+#custom-parts .cp-right label input,#custom-parts .cp-right label select{display:block;margin-top:4px;font-size:13px;color:#172e3b}
+#custom-parts .cp-listlabel{margin-bottom:12px}
+#custom-parts .cp-name,#custom-parts .cp-weight{display:grid;align-items:end;grid-template-columns:minmax(0,1fr) 56px;gap:6px;margin-bottom:8px}
+#custom-parts .cp-weight{grid-template-columns:minmax(0,1fr) minmax(72px,.65fr);margin-top:9px}
+#custom-parts input[type=color]{padding:3px}
+#custom-parts fieldset{padding:0;margin:8px 0;border:0}
+#custom-parts legend{padding:0;font-size:12px;font-weight:650}
+#custom-parts .cp-triple{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:2px}
+#custom-parts .cp-triple label{display:flex;align-items:center;gap:3px;font:10px/1.2 "JetBrains Mono",monospace}
+#custom-parts .cp-triple input{padding:5px;margin:0}
+#custom-parts .cp-check{display:flex!important;align-items:center;min-height:32px;gap:6px}
+#custom-parts .cp-check input{width:16px;min-height:16px;margin:0!important}
+#custom-parts .cp-actions{display:flex;gap:5px;margin-top:8px}
+#custom-parts .cp-actions button,#custom-parts [data-cp=editshape]{font-size:12px}
+#custom-parts .cp-axes,#custom-parts .cp-note,#custom-parts output{margin:4px 0;color:#566a72;font-size:11px}
+#custom-parts .cp-note{padding-top:10px;border-top:1px solid #d4dddf;margin-top:12px}
+#custom-parts .cp-bottom{padding:9px 15px;border-top:1px solid #d1dadd}
+#custom-parts .cp-bottom div{display:flex;gap:5px}
+#custom-parts [data-cp=status]{flex:1;color:#4d625f;font-size:12px}
+@media(max-width:760px){
+  #custom-parts{width:98vw;max-width:98vw;max-height:96dvh}
+  #custom-parts .cp-layout{display:flex;flex-direction:column}
+  #custom-parts .cp-head{padding:10px 13px}
+  #custom-parts .cp-right{max-height:none;border-left:0;border-top:1px solid #d1dadd}
+  #custom-parts .cp-palette{padding:7px;gap:3px}
+  #custom-parts .cp-palette button{flex-direction:column;gap:0;min-height:51px;font-size:11px}
+  #custom-parts .cp-palette canvas{width:42px;height:25px}
+  #custom-parts .cp-stage{min-height:245px}
+  #custom-parts .cp-canvas{min-height:170px;height:min(33dvh,240px);flex:none}
+  #custom-parts .cp-tools{padding:4px 4px 9px}
+  #custom-parts .cp-tools button,#custom-parts .cp-right button,#custom-parts .cp-head button,#custom-parts .cp-bottom button,
+  #custom-parts input:not([type=checkbox]),#custom-parts select{min-height:44px}
+  #custom-parts .cp-tools button{padding:5px 8px}
+  #custom-parts .cp-foot{padding:8px 12px;gap:16px}
+  #custom-parts .cp-bottom{flex-wrap:wrap;gap:6px}
+  #custom-parts [data-cp=status]:not(:empty){order:1;flex-basis:100%}
+}

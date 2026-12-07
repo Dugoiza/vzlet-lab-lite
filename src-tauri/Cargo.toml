@@ -1,0 +1,15 @@
+[package]
+name = "vzlet-lab"
+version = "1.3.0"
+description = "ВЗЛЁТ LAB — школьная авиационная лаборатория"
+edition = "2021"
+build = "build.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["custom-protocol"] }
+
+[profile.release]
+strip = true

@@ -1,0 +1,59 @@
+html[data-classroom-style] #scr-lab .labmain,
+html[data-classroom-style] #scr-lab .airflow-tools {
+  background: var(--desk-paper);
+  color: var(--desk-ink);
+  border-color: var(--desk-rule);
+}
+html[data-classroom-style] #scr-lab .tunnel-header {
+  background: var(--desk-highlight);
+  color: var(--desk-ink);
+  border-bottom: 1px solid var(--desk-rule);
+}
+html[data-classroom-style] #scr-lab :is(.tunnel-header p, #tunnel-state, .airflow-caption small, .tunnel-hint, #lab-hud .hudcell span) {
+  color: var(--desk-muted);
+}
+html[data-classroom-style] #scr-lab :is(.labside, .airflow-caption, #airflow-display, .airflow-tools select, .airflow-tools summary, .airflow-tools button) {
+  color: var(--desk-ink);
+  background-color: var(--desk-sheet);
+  border-color: var(--desk-rule);
+}
+html[data-classroom-style] #scr-lab :is(#airflow-display button[aria-pressed=true], #lab-record) {
+  background: var(--desk-accent);
+  color: white;
+  border-color: var(--desk-accent);
+}
+html[data-classroom-style] #scr-lab #lab-hud,
+html[data-classroom-style] #scr-workshop .edu-metrics {
+  background: var(--desk-highlight);
+  color: var(--desk-ink);
+  border-color: var(--desk-rule);
+}
+html[data-classroom-style] #scr-lab #lab-hud .hudcell,
+html[data-classroom-style] #scr-workshop .edu-workbench figcaption {
+  border-color: var(--desk-rule);
+}
+html[data-classroom-style] #scr-workshop :is(.edu-workbench figure, .ws-part-measurements, .ws-motor-bench, .ws-kit-planner, .ws-wing-craft, .ws-print-evidence) {
+  background-color: var(--desk-sheet);
+  border-color: var(--desk-rule);
+}
+html[data-classroom-style] #scr-workshop :is(.ws-wing-key, .edu-workbench figcaption strong, .ws-revision, .ws-bench-note) {
+  color: var(--desk-muted);
+}
+html[data-classroom-style] #scr-workshop .ws-stage-strip li {
+  color: var(--desk-muted);
+  border-color: var(--desk-rule);
+}
+html[data-classroom-style] #scr-workshop .ws-stage-strip li[data-state=current] {
+  color: var(--desk-accent);
+  border-color: currentColor;
+}
+html[data-classroom-style] #scr-workshop .ws-stage-strip li[data-state=done] {
+  color: var(--desk-rail);
+  border-color: currentColor;
+}
+@media (max-width: 740px) {
+  #scr-lab[data-mode=airplane]:not([data-display=combined]) .labmain {
+    height: auto;
+    grid-template-rows: auto auto clamp(255px, 64vw, 385px) auto auto;
+  }
+}

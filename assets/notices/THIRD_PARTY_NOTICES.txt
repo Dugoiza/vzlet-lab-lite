@@ -1,0 +1,48 @@
+ВЗЛЁТ LAB 1.3.0 · дополнение к уведомлениям о сторонних компонентах
+
+WebVSP, библиотека PR-DC, copyright 2026 PR-DC, LGPL-3.0-or-later.
+В поставке используются webvsp_wasm.mjs и локальная сборка webvsp_wasm_bg.wasm
+на основе webvsp_wasm 0.2.0. Уведомление WebVSP и LGPL находятся в assets/vendor/webvsp
+(в USB-комплекте под browser/). Полный текст GNU GPL v3 прилагается в GNU-GPL-3.0.txt.
+Зафиксированный источник:
+https://github.com/PR-DC/WebVSP/tree/74fe8f6c4abfcea61c2dfd9cf572313a2f674804/rust
+В выдаваемом WASM заменены три строки с локальными путями к исходникам.
+
+JSBSim: LGPL-2.1 для WASM и исправлений, MIT для SDK @0x62/jsbsim-wasm 1.2.4-beta.4.
+Копии уведомлений и тексты находятся в assets/vendor/jsbsim (в USB-комплекте под browser/).
+https://github.com/0x62/jsbsim-wasm/tree/8326145a50375e96ac952eac1dfce9a46ba75265
+https://github.com/JSBSim-Team/jsbsim/tree/1a2e114d79af2430db02a4f7a4a85328cdc5d403
+
+Replicad 1.2.1 и replicad-threejs-helper 1.2.0 используют MIT.
+replicad-opencascadejs 1.2.1 заявляет LGPL-2.1-only. Тексты в assets/vendor/licenses
+(в USB-комплекте под browser/).
+https://github.com/sgenoud/replicad/tree/5e4ad9bb5a35bb9ae0571e91c25fa1897ba0570c
+
+Адаптация решателя TRT D2Q9 использует код lattice-boltzmann-simulator.
+Copyright (c) 2022 SynBIM, MIT. Полный текст исходного уведомления в SynBIM-LBM-LICENSE.txt.
+Графические логотипы SynBIM и его партнеров не использованы.
+
+Архивные фото и производные WebP
+- Concorde, British Airways AN0380582, Konstantin von Wedelstaedt.
+  https://commons.wikimedia.org/wiki/File:Aerospatiale-British_Aerospace_Concorde_102,_British_Airways_AN0380582.jpg
+- Ан-225 с «Бураном», Ле-Бурже, 1989, Ralf Manteufel.
+  https://commons.wikimedia.org/wiki/File:Antonov_An-225_with_Buran_at_Le_Bourget_1989_Manteufel.jpg
+- Russian Air Force MiG-25, Leonid Faerberg (transport-photo.com).
+  https://commons.wikimedia.org/wiki/File:Russian_Air_Force_MiG-25.jpg
+Для этих трёх фотографий и локальных версий WebP действует GFDL 1.2 only.
+Текст в GNU-FDL-1.2.txt. На страницах источников находятся оригиналы JPEG
+и уведомления о лицензии. В комплекте формат изображения преобразован в WebP.
+- CFM56-5C Mockup Cutaway, Stahlkocher (источник, указанный на Commons), CC BY-SA 3.0.
+  Локальная версия перекодирована в WebP, с той же лицензией.
+  https://commons.wikimedia.org/wiki/File:CFM56-5C_Mockup_Cutaway.jpg
+  https://creativecommons.org/licenses/by-sa/3.0/
+
+Aircraft Workshop 01 HDRI — Oliksiy Yakovlyev, Poly Haven, CC0.
+https://polyhaven.com/a/aircraft_workshop_01
+
+Геометрия OpenStreetMap в assets/field/schematic.json (в USB-комплекте под browser/).
+© OpenStreetMap contributors, ODbL 1.0. Текст ODbL-1.0.txt.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+Высоты SRTM 30 м в этой схеме имеют отдельный источник NASA/USGS через OpenTopoData.
+https://www.opentopodata.org/datasets/srtm/

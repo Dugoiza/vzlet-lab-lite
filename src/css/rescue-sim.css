@@ -1,0 +1,62 @@
+/* ============================================================
+   ВЗЛЁТ LAB · СТИЛИ СИМУЛЯТОРА СПАСЕНИЯ «СПАСИ БОРТ!»
+   ============================================================ */
+.rs-page{max-width:1140px;display:grid;gap:20px;color:var(--ink)}
+.rs-page *{box-sizing:border-box}
+.rs-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(240px,0.85fr);gap:18px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--rule)}
+.rs-hero-copy{display:grid;gap:8px}
+.rs-hero-copy h1{font-size:clamp(23px,3vw,38px);line-height:1.1;letter-spacing:-0.03em}
+.rs-lead{font-size:14.5px;color:var(--ink-2);line-height:1.5;max-width:62ch}
+.rs-hero-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.rs-hero-photo{margin:0;border:1px solid var(--rule-2);border-radius:12px;overflow:hidden;background:#0f172a}
+.rs-hero-photo img{display:block;width:100%;height:195px;object-fit:cover}
+.rs-hero-photo figcaption{padding:6px 10px;font:11px var(--mono);color:var(--ink-2);background:var(--sheet)}
+
+.rs-outcome{padding:16px 18px;border-radius:12px;border:1px solid;display:grid;gap:8px;justify-items:start}
+.rs-outcome.is-ok{background:var(--green-t);border-color:var(--green)}
+.rs-outcome.is-fail{background:var(--red-t);border-color:var(--red)}
+.rs-outcome h2{font-size:20px;margin:0}
+.rs-outcome p{margin:0;font-size:14px;line-height:1.5}
+
+.rs-sim-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,0.95fr);gap:16px;align-items:start}
+.rs-map-wrap{border:1px solid var(--rule-2);border-radius:14px;overflow:hidden;background:#06151c;display:grid}
+.rs-map{width:100%;height:420px;display:block;cursor:crosshair}
+.rs-radio{padding:10px 14px;background:#0d1726;color:#e2e8f0;font:12px/1.45 var(--mono);display:grid;gap:4px;border-top:1px solid #1e293b;min-height:66px}
+
+.rs-cockpit{border:1px solid var(--rule-2);border-radius:14px;background:var(--sheet);padding:14px;display:grid;gap:12px}
+.rs-gauges{display:grid;grid-template-columns:210px minmax(0,1fr);gap:10px;align-items:center}
+.rs-horizon{width:210px;height:142px;border-radius:10px;border:2px solid #334155;background:#080f1d}
+.rs-readouts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rs-readouts div{padding:8px 10px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);display:grid;gap:2px}
+.rs-readouts span{font-size:11px;color:var(--ink-3)}
+.rs-readouts b{font:700 14px var(--mono);color:var(--ink)}
+
+.rs-sliders{display:grid;gap:10px}
+.rs-toggles{display:flex;flex-wrap:wrap;gap:6px}
+.rs-sw{min-height:36px;padding:6px 11px;border:1px solid var(--rule-2);border-radius:8px;background:var(--paper);color:var(--ink);font:600 12px/1.2 var(--font);cursor:pointer}
+.rs-sw[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.rs-sw-flare[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+.rs-tip{font-size:12.5px;color:var(--ink-2);line-height:1.45;margin:0;padding-top:6px;border-top:1px solid var(--rule)}
+
+.rs-atc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.rs-atc-btn{display:grid;gap:2px;text-align:left;padding:7px 9px;border:1px solid var(--rule-2);border-radius:8px;background:var(--paper);color:var(--ink);font:550 12px var(--mono);cursor:pointer}
+.rs-atc-btn[aria-pressed="true"]{border-color:var(--blue);background:var(--blue-t)}
+.rs-atc-btn.is-done{opacity:0.6;border-color:var(--green);background:var(--green-t)}
+.rs-atc-cmd{display:grid;gap:10px;padding:10px;border:1px solid var(--rule);border-radius:10px;background:var(--paper)}
+.rs-cmd-head{font-size:13px}
+.rs-reforms{padding-top:8px;border-top:1px solid var(--rule)}
+.rs-reforms h4{font-size:13px;margin-bottom:6px}
+.rs-reforms ul{margin:0;padding-left:18px;font-size:12.5px;color:var(--ink-2);line-height:1.45;display:grid;gap:4px}
+
+.rs-debrief{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:16px;border:1px solid var(--rule);border-radius:12px;background:var(--paper)}
+.rs-debrief h3{font-size:15px;margin-bottom:6px}
+.rs-debrief p{font-size:13.5px;color:var(--ink-2);line-height:1.5;margin:0}
+
+@media(max-width:960px){
+  .rs-hero,.rs-sim-grid,.rs-debrief{grid-template-columns:1fr}
+  .rs-map{height:300px}
+}
+@media(max-width:520px){
+  .rs-gauges{grid-template-columns:1fr;justify-items:center}
+  .rs-readouts{width:100%}
+}

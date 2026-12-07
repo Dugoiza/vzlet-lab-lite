@@ -1,0 +1,23 @@
+.studio-part-library-intro{margin:0 0 14px;font:12px/1.5 var(--font);color:var(--ink-2)}
+.studio-part-group{border-top:1px solid var(--line);padding-top:9px}
+.studio-part-group>strong{display:block;font:600 10px/1.35 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2)}
+#scr-builder .studio-part-group .studio-part-palette button{padding-block:10px}
+#scr-builder .studio-part-group .studio-part-palette button:hover{padding-left:7px}
+.studio-blank-parts{border-top:1px solid var(--line);padding:11px 0;margin-top:9px}
+.studio-blank-parts summary{font:600 12px var(--font);cursor:pointer}
+.studio-part-mount{border-top:1px solid var(--line);padding-top:10px;color:var(--ink-2);font:11px/1.4 var(--font)}
+#scr-builder .studio-part-actions button:disabled{opacity:.4;cursor:default;text-decoration:none}
+.studio-cad-panel{margin:16px 0 4px;padding:14px;border:1px solid var(--rule);background:#f6f8f5}
+.studio-cad-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.studio-cad-heading b{font:600 13px var(--font)}
+.studio-cad-heading span{font:9px var(--mono);letter-spacing:.07em;color:#b65235}
+.studio-cad-panel p{margin:8px 0 13px;font:11px/1.5 var(--font);color:var(--ink-2)}
+.studio-cad-panel label{display:flex;align-items:center;justify-content:space-between;gap:8px;font:11px var(--font)}
+.studio-cad-panel input{width:84px;padding:6px 8px;border:1px solid var(--rule);background:#fff;font:12px var(--mono)}
+.studio-cad-panel button{display:block;width:100%;margin:12px 0 8px;padding:9px;border:0;background:var(--ink);color:#fff;font:600 11px var(--font);cursor:pointer}
+.studio-cad-panel button:disabled{opacity:.55;cursor:wait}
+.studio-cad-panel output{display:block;color:var(--ink-2);font:10px/1.45 var(--mono)}
+.studio-cad-exports{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}
+.studio-cad-exports button{margin:0;background:#fff;color:var(--ink);border:1px solid var(--rule);font:600 10px var(--mono)}
+.studio-cad-exports button:hover{border-color:#b65235;color:#b65235}
+.studio-cad-exports button:disabled{opacity:.45;cursor:not-allowed;border-color:var(--rule);color:var(--ink-2)}

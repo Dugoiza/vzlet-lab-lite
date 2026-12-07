@@ -1,0 +1,393 @@
+{
+  "source": {
+    "report": "NASA TP-3151 / AVSCOM TR 91-A-003",
+    "title": "NACA 0015 Wing Pressure and Trailing Vortex Measurements",
+    "authors": [
+      "K. W. McAlister",
+      "R. K. Takahashi"
+    ],
+    "year": 1991,
+    "recordUrl": "https://ntrs.nasa.gov/citations/19920001763",
+    "pdfUrl": "https://ntrs.nasa.gov/api/citations/19920001763/downloads/19920001763.pdf",
+    "pdfSha256": "674b8d8f6dd0b8daad20f81daf7cda71abe331475377818968b236354e6c09ef"
+  },
+  "geometry": {
+    "airfoil": "NACA 0015",
+    "aspectRatio": 6.6,
+    "chordIn": 20.4,
+    "semiSpanFt": 5.59,
+    "planform": "rectangular, untwisted",
+    "tip": "square"
+  },
+  "reynolds": 1000000,
+  "conditions": {
+    "reynoldsType": "figure legend, chord-based",
+    "mount": "semispan on support endplate",
+    "opposingImageEndplate": false,
+    "wallCorrectionsApplied": false,
+    "tripStatus": null
+  },
+  "digitization": {
+    "marker": "open circle",
+    "renderDpi": 185,
+    "pixels": "zero-based, from upper-left page corner, x right and y down",
+    "cornerOrder": [
+      "topLeft",
+      "topRight",
+      "bottomLeft",
+      "bottomRight"
+    ],
+    "figures": {
+      "25": {
+        "pdfPage": 69,
+        "printedPage": 59,
+        "plot": "top",
+        "xRange": [0, 15],
+        "yRange": [0, 1.6],
+        "cornersPx": [
+          [573.77, 192.83],
+          [1093.8, 197.98],
+          [570.02, 622.87],
+          [1090.63, 628.93]
+        ]
+      },
+      "24a": {
+        "pdfPage": 67,
+        "printedPage": 57,
+        "plot": "top",
+        "xRange": [0, 1],
+        "yRange": [0, 1.4],
+        "cornersPx": [
+          [243.49, 198.92],
+          [763.51, 195.5],
+          [243.12, 632.61],
+          [763.48, 630.52]
+        ]
+      },
+      "24b": {
+        "pdfPage": 67,
+        "printedPage": 57,
+        "plot": "top",
+        "xRange": [0, 1],
+        "yRange": [0, 1.4],
+        "cornersPx": [
+          [906.31, 199.44],
+          [1426.82, 197.14],
+          [907.05, 630.98],
+          [1427.16, 630.32]
+        ]
+      },
+      "24c": {
+        "pdfPage": 68,
+        "printedPage": 58,
+        "plot": "top",
+        "xRange": [0, 1],
+        "yRange": [0, 1.4],
+        "cornersPx": [
+          [585.28, 201.39],
+          [1105.46, 197.79],
+          [585.08, 632.18],
+          [1105.51, 630.41]
+        ]
+      }
+    },
+    "sectionClHalfWidth": 0.035,
+    "integratedClHalfWidth": 0.04,
+    "etaHalfWidth": 0.018,
+    "instrumentUncertainty": null
+  },
+  "stationGrid": {
+    "figure": "6",
+    "pdfPage": 42,
+    "printedPage": 32,
+    "bothSurfaceEta": [
+      0.094,
+      0.238,
+      0.37,
+      0.491,
+      0.597,
+      0.692,
+      0.773,
+      0.843,
+      0.899,
+      0.944,
+      0.974,
+      0.994
+    ],
+    "upperSurfaceOnlyEta": [0.959, 0.984]
+  },
+  "cases": [
+    {
+      "alphaDeg": 4,
+      "scope": "primary",
+      "sectionFigure": "24a",
+      "integrated": {
+        "figure": "25",
+        "cl": 0.38,
+        "pixel": [709, 522],
+        "alphaReadoutDeg": 3.98
+      },
+      "stations": [
+        {
+          "eta": 0.094,
+          "cl": 0.49,
+          "pixel": [292, 480],
+          "etaReadout": 0.094
+        },
+        {
+          "eta": 0.238,
+          "cl": 0.42,
+          "pixel": [367, 503],
+          "etaReadout": 0.238
+        },
+        {
+          "eta": 0.37,
+          "cl": 0.42,
+          "pixel": [436, 501],
+          "etaReadout": 0.371
+        },
+        {
+          "eta": 0.491,
+          "cl": 0.4,
+          "pixel": [498, 506],
+          "etaReadout": 0.49
+        },
+        {
+          "eta": 0.597,
+          "cl": 0.38,
+          "pixel": [555, 512],
+          "etaReadout": 0.599
+        },
+        {
+          "eta": 0.692,
+          "cl": 0.35,
+          "pixel": [603, 524],
+          "etaReadout": 0.692
+        },
+        {
+          "eta": 0.843,
+          "cl": 0.3,
+          "pixel": [682, 539],
+          "etaReadout": 0.843
+        },
+        {
+          "eta": 0.899,
+          "cl": 0.26,
+          "pixel": [711, 549],
+          "etaReadout": 0.899
+        },
+        {
+          "eta": 0.944,
+          "cl": 0.21,
+          "pixel": [735, 565],
+          "etaReadout": 0.945
+        },
+        {
+          "eta": 0.974,
+          "cl": 0.19,
+          "pixel": [751, 570],
+          "etaReadout": 0.976
+        }
+      ],
+      "omissions": [
+        {
+          "eta": 0.773,
+          "pixelRegion": [
+            638,
+            524,
+            654,
+            545
+          ],
+          "reason": "Solid overprint obscures the open-circle rim and interior."
+        },
+        {
+          "eta": 0.994,
+          "pixelRegion": [
+            752,
+            543,
+            768,
+            569
+          ],
+          "reason": "The open square, filled marker and right frame obscure the separate open-circle contour."
+        }
+      ]
+    },
+    {
+      "alphaDeg": 8,
+      "scope": "primary",
+      "sectionFigure": "24b",
+      "integrated": {
+        "figure": "25",
+        "cl": 0.77,
+        "pixel": [848, 419],
+        "alphaReadoutDeg": 7.962
+      },
+      "stations": [
+        {
+          "eta": 0.094,
+          "cl": 0.92,
+          "pixel": [956, 348],
+          "etaReadout": 0.095
+        },
+        {
+          "eta": 0.238,
+          "cl": 0.86,
+          "pixel": [1030, 367],
+          "etaReadout": 0.237
+        },
+        {
+          "eta": 0.37,
+          "cl": 0.83,
+          "pixel": [1099, 373],
+          "etaReadout": 0.37
+        },
+        {
+          "eta": 0.491,
+          "cl": 0.83,
+          "pixel": [1161, 374],
+          "etaReadout": 0.489
+        },
+        {
+          "eta": 0.597,
+          "cl": 0.77,
+          "pixel": [1217, 393],
+          "etaReadout": 0.596
+        },
+        {
+          "eta": 0.692,
+          "cl": 0.74,
+          "pixel": [1266, 402],
+          "etaReadout": 0.691
+        },
+        {
+          "eta": 0.773,
+          "cl": 0.69,
+          "pixel": [1309, 418],
+          "etaReadout": 0.773
+        },
+        {
+          "eta": 0.843,
+          "cl": 0.61,
+          "pixel": [1346, 442],
+          "etaReadout": 0.844
+        },
+        {
+          "eta": 0.899,
+          "cl": 0.53,
+          "pixel": [1375, 468],
+          "etaReadout": 0.9
+        },
+        {
+          "eta": 0.944,
+          "cl": 0.48,
+          "pixel": [1399, 483],
+          "etaReadout": 0.946
+        },
+        {
+          "eta": 0.994,
+          "cl": 0.48,
+          "pixel": [1425, 483],
+          "etaReadout": 0.996
+        }
+      ],
+      "omissions": [
+        {
+          "eta": 0.974,
+          "pixelRegion": [
+            1406,
+            485,
+            1422,
+            517
+          ],
+          "reason": "Only a short upper-left edge is exposed between neighboring markers. Its shape does not distinguish the open circle from other hollow symbols."
+        }
+      ]
+    },
+    {
+      "alphaDeg": 12,
+      "scope": "extension",
+      "sectionFigure": "24c",
+      "integrated": {
+        "figure": "25",
+        "cl": 1.18,
+        "pixel": [989, 311],
+        "alphaReadoutDeg": 12.002
+      },
+      "stations": [
+        {
+          "eta": 0.094,
+          "cl": 1.36,
+          "pixel": [634, 212],
+          "etaReadout": 0.094
+        },
+        {
+          "eta": 0.238,
+          "cl": 1.28,
+          "pixel": [708, 236],
+          "etaReadout": 0.236
+        },
+        {
+          "eta": 0.37,
+          "cl": 1.3,
+          "pixel": [777, 230],
+          "etaReadout": 0.369
+        },
+        {
+          "eta": 0.491,
+          "cl": 1.26,
+          "pixel": [839, 243],
+          "etaReadout": 0.488
+        },
+        {
+          "eta": 0.597,
+          "cl": 1.19,
+          "pixel": [894, 264],
+          "etaReadout": 0.594
+        },
+        {
+          "eta": 0.692,
+          "cl": 1.11,
+          "pixel": [945, 287],
+          "etaReadout": 0.692
+        },
+        {
+          "eta": 0.773,
+          "cl": 1.05,
+          "pixel": [987, 308],
+          "etaReadout": 0.772
+        },
+        {
+          "eta": 0.843,
+          "cl": 0.95,
+          "pixel": [1024, 337],
+          "etaReadout": 0.843
+        },
+        {
+          "eta": 0.899,
+          "cl": 0.86,
+          "pixel": [1053, 365],
+          "etaReadout": 0.899
+        },
+        {
+          "eta": 0.944,
+          "cl": 0.78,
+          "pixel": [1077, 389],
+          "etaReadout": 0.945
+        },
+        {
+          "eta": 0.974,
+          "cl": 0.8,
+          "pixel": [1093, 382],
+          "etaReadout": 0.976
+        },
+        {
+          "eta": 0.994,
+          "cl": 0.8,
+          "pixel": [1103, 382],
+          "etaReadout": 0.995
+        }
+      ],
+      "omissions": []
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+#scr-builder #part-contour-editor[hidden]{display:none!important}
+#scr-builder.part-contour-mode .studio-work{grid-template-columns:minmax(310px,.86fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+#scr-builder.part-contour-mode #part-contour-editor{grid-column:1;grid-row:1;min-width:0;min-height:0;display:flex;flex-direction:column;
+  background:#fbfbf7;border-right:1px solid #cbd1c6;color:#263029;overflow:auto}
+#scr-builder.part-contour-mode .studio-work>.stagewrap{grid-column:2;grid-row:1}
+#scr-builder.part-contour-mode .studio-work>.studio-readout{grid-column:1/-1;grid-row:2}
+#scr-builder.part-contour-mode .studio-tree,#scr-builder.part-contour-mode .inspector{opacity:.72}
+#part-contour-editor button,#part-contour-editor input,#part-contour-editor select{font:inherit}
+#part-contour-editor .pc-head{display:flex;align-items:start;justify-content:space-between;gap:12px;padding:20px 21px 13px;border-bottom:1px solid #d6dcd3}
+#part-contour-editor .pc-kicker{display:block;font:600 10px/1.4 var(--mono);letter-spacing:.09em;color:#5a675b}
+#part-contour-editor h2{margin-top:3px;font:650 24px/1.1 var(--font);letter-spacing:-.045em}
+#part-contour-editor .pc-head button{width:32px;height:32px;flex:none;border:1px solid #c5cec4;border-radius:3px;background:#fff;color:#263029;font-size:22px;cursor:pointer}
+#part-contour-editor .pc-toolbar{display:flex;justify-content:space-between;gap:8px;padding:10px 21px;font:500 10px/1.4 var(--mono);color:#526153;border-bottom:1px solid #e1e5dc}
+#part-contour-editor .pc-canvas-wrap{position:relative;flex:1;min-height:180px;background:#f4f5ef;
+  background-image:radial-gradient(#bac7b7 .6px,transparent .8px);background-size:17px 17px;overflow:hidden}
+#part-contour-editor #pc-canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#part-contour-editor .pc-axis{position:absolute;pointer-events:none;font:600 9px/1.3 var(--mono);letter-spacing:.04em;color:#617267}
+#part-contour-editor .pc-axis-x{bottom:24px;left:19px}
+#part-contour-editor .pc-axis-y{top:16px;left:19px}
+#part-contour-editor .pc-readout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,.8fr);gap:8px;align-items:end;
+  padding:14px 20px 11px;border-top:1px solid #d7ddd5}
+#part-contour-editor .pc-readout>div small{display:block;margin-bottom:5px;font:600 9px/1.3 var(--mono);letter-spacing:.05em;color:#647165}
+#part-contour-editor .pc-readout label{display:block;font:500 10px/1.3 var(--font);color:#5c685d}
+#part-contour-editor .pc-readout input,#part-contour-editor .pc-readout select{width:100%;height:34px;min-width:0;margin-top:5px;padding:5px 7px;
+  border:1px solid #bbc6ba;border-radius:3px;background:white;color:#233027;font:550 12px/1 var(--mono)}
+#part-contour-editor .pc-readout input:disabled{background:#f1f3ee;color:#677166}
+#part-contour-editor .pc-measure{display:flex;justify-content:space-between;gap:12px;padding:0 20px;color:#5d6b5e;font:500 11px/1.4 var(--font)}
+#part-contour-editor .pc-measure b{font:600 12px/1.4 var(--mono);color:#243027}
+#part-contour-editor .pc-hint,#part-contour-editor .pc-error{padding:0 20px;margin:9px 0 0;font:500 11px/1.4 var(--font);color:#687365}
+#part-contour-editor .pc-error:empty{display:none}
+#part-contour-editor .pc-error{color:#ad4835}
+#part-contour-editor .pc-actions{display:flex;flex-wrap:wrap;gap:5px;padding:13px 19px 17px;margin-top:auto;border-top:1px solid #e0e5dd}
+#part-contour-editor .pc-actions button{min-height:34px;padding:6px 9px;border:1px solid #c1cabe;border-radius:3px;background:#fff;color:#29372e;
+  font:550 11px/1.3 var(--font);cursor:pointer}
+#part-contour-editor .pc-actions button:hover:not(:disabled){background:#e9eee6}
+#part-contour-editor .pc-actions button:disabled{opacity:.45;cursor:default}
+#part-contour-editor .pc-actions [data-pc=exact]:not([hidden]){min-height:44px}
+#part-contour-editor .pc-actions [data-pc=save]{margin-left:auto;border-color:#25372d;background:#25372d;color:white}
+#part-contour-editor .pc-actions [data-pc=save]:hover:not(:disabled){background:#34503c}
+#part-contour-editor :is(button,input,select):focus-visible,#part-contour-editor #pc-canvas:focus-visible{outline:2px solid #dc6334;outline-offset:2px}
+#part-contour-editor [data-pc=mobile-preview]{display:none}
+@media(max-width:1180px){
+  #scr-builder.part-contour-mode .studio-work{grid-template-columns:minmax(280px,.9fr) minmax(0,1fr)}
+  #part-contour-editor .pc-readout{grid-template-columns:1fr 1fr}
+  #part-contour-editor .pc-readout>div{grid-column:1/-1}
+}
+@media(max-width:980px){
+  #scr-builder.part-contour-mode .studio-work{grid-template-columns:1fr;grid-template-rows:minmax(410px,auto) minmax(340px,1fr) auto}
+  #scr-builder.part-contour-mode #part-contour-editor{grid-column:1;grid-row:1;min-height:410px;max-height:74svh;border-right:0;border-bottom:1px solid #cbd1c6}
+  #scr-builder.part-contour-mode .studio-work>.stagewrap{grid-column:1;grid-row:2;min-height:340px}
+  #scr-builder.part-contour-mode .studio-work>.studio-readout{grid-column:1;grid-row:3}
+}
+@media(max-width:760px){
+  #part-contour-editor [data-pc=mobile-preview]{display:block;width:auto;min-width:52px;padding:0 8px;font:600 11px var(--font)}
+  #part-contour-editor .pc-head{align-items:center;padding:11px 12px 9px}
+  #part-contour-editor h2{font-size:19px}
+  #part-contour-editor .pc-toolbar{padding:7px 12px}
+  #scr-builder.part-contour-mode #part-contour-editor{min-height:440px;max-height:none}
+  #scr-builder.part-contour-mode .studio-work{grid-template-rows:auto auto auto}
+  #scr-builder.part-contour-mode .studio-work>.stagewrap{display:none}
+  #scr-builder.part-contour-mode.pc-mobile-preview #part-contour-editor{min-height:0}
+  #scr-builder.part-contour-mode.pc-mobile-preview #part-contour-editor>*:not(.pc-head){display:none}
+  #scr-builder.part-contour-mode.pc-mobile-preview .studio-work>.stagewrap{display:flex;height:min(53svh,440px)}
+  #part-contour-editor .pc-readout{padding:8px 11px}
+  #part-contour-editor .pc-measure,#part-contour-editor .pc-hint,#part-contour-editor .pc-error{padding-inline:11px}
+  #part-contour-editor .pc-actions{padding:8px 11px 11px}
+}

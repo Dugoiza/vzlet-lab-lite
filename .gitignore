@@ -1,0 +1,6 @@
+/node_modules/
+/index.html
+/release/
+/src-tauri/target/
+/server/data/
+*.tmp

@@ -1,0 +1,172 @@
+#scr-aircraft{overflow-y:auto;display:none}
+#scr-aircraft.on{display:block}
+#aircraft-explorer{max-width:1540px;margin:auto;padding:clamp(14px,2.2vw,32px);color:var(--ink,#17212B)}
+.air-head,.air-views,.air-range,.air-facts,.air-collection,.build-mode{display:flex}
+.air-head{justify-content:space-between;gap:16px;align-items:flex-end;margin-bottom:14px;flex-wrap:wrap}
+.air-head h1{font-size:clamp(26px,3.4vw,44px);letter-spacing:-.04em;line-height:1.06;margin:8px 0 4px}
+.air-head p,.air-source{color:var(--ink-2,#556575);font-size:13.5px}
+.air-back,.air-source a{color:var(--blue-d,#123F96);text-underline-offset:3px;font-weight:520}
+.air-head label{display:grid;font-size:12px;gap:4px}
+.air-head select{background:#fff;color:var(--ink,#17212B);border:1px solid var(--rule-2,#C6D2DE);border-radius:var(--r,3px);padding:8px 12px;font:inherit}
+
+/* Хронология 1903 → 2025 */
+.evo-crumbs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
+.evo-crumb-sep{color:var(--ink-3,#8494A4)}
+.evo-era-pill{display:inline-flex;align-items:center;padding:2px 9px;border-radius:100px;background:var(--blue-t,#E8EFFC);color:var(--blue-d,#123F96);border:1px solid #C4D6F6;font-size:11.5px;font-weight:560}
+.evo-back-story,.air-back-story{color:var(--blue,#195DD8);font-weight:600}
+.evo-head-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.evo-btn-primary{min-height:38px;padding:0 14px;border-radius:var(--r,3px);border:1px solid var(--blue-d,#123F96);background:var(--blue,#195DD8);color:#fff;font:inherit;font-size:13.5px;font-weight:560;cursor:pointer;white-space:nowrap}
+.evo-btn-primary:hover{background:#1A66EC}
+.evo-btn-ghost,.evo-link-btn{min-height:38px;padding:0 12px;border-radius:var(--r,3px);border:1px solid var(--rule-2,#C6D2DE);background:#fff;color:var(--ink,#17212B);font:inherit;font-size:13px;font-weight:520;cursor:pointer;white-space:nowrap}
+.evo-btn-ghost:hover,.evo-link-btn:hover{border-color:var(--blue,#195DD8);color:var(--blue,#195DD8)}
+.evo-link-btn{min-height:28px;padding:0 9px;font-size:12px}
+
+.evo-timeline{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:14px;padding:8px;border:1px solid var(--rule,#DCE3EA);border-radius:8px;background:var(--sheet,#fff)}
+.evo-step-btn{min-height:42px;padding:0 12px;border:1px solid var(--rule-2,#C6D2DE);border-radius:6px;background:var(--paper,#F4F6F8);color:var(--ink,#17212B);font:inherit;font-size:12.5px;font-weight:550;cursor:pointer;white-space:nowrap}
+.evo-step-btn:hover:not([disabled]){border-color:var(--blue,#195DD8);color:var(--blue,#195DD8);background:#fff}
+.evo-step-btn[disabled]{opacity:.4;cursor:not-allowed}
+.evo-years{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:2px 0}
+.evo-year-pill{flex:0 0 auto;display:grid;gap:1px;text-align:left;min-width:96px;padding:6px 10px;border:1px solid var(--rule,#DCE3EA);border-radius:6px;background:var(--paper,#F4F6F8);color:var(--ink-2,#556575);cursor:pointer;transition:border-color .12s,background .12s}
+.evo-year-pill b{font-family:var(--mono,"JetBrains M",monospace);font-size:13px;font-weight:700;color:var(--ink,#17212B);font-variant-numeric:tabular-nums}
+.evo-year-pill span{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:118px}
+.evo-year-pill:hover:not([aria-selected=true]){border-color:var(--ink-3,#8494A4);background:#fff}
+.evo-year-pill[aria-selected=true]{background:var(--blue-t,#E8EFFC);border-color:var(--blue,#195DD8);color:var(--blue-d,#123F96);box-shadow:inset 0 -2px 0 var(--blue,#195DD8)}
+.evo-year-pill[aria-selected=true] b{color:var(--blue-d,#123F96)}
+
+/* Основная сцена 3D + инспектор */
+.air-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,29%);border:1px solid var(--rule-2,#C6D2DE);border-radius:8px;overflow:hidden;background:var(--sheet,#fff)}
+.air-scene,.air-collection canvas{background-color:#f3f5f8;background-image:radial-gradient(#c6d2de .8px,transparent .85px);background-size:18px 18px}
+.air-scene{position:relative;display:flex;flex-direction:column;min-width:0}
+.evo-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 12px 0}
+.air-views{gap:4px;flex-wrap:wrap}
+.evo-toolbar .air-views{padding:0}
+.air-views button,.air-info button,.build-mode button,.build-part button,.evo-toggles button{border:1px solid var(--rule-2);background:var(--sheet);color:var(--ink);padding:6px 10px;border-radius:var(--r);cursor:pointer;font:560 12.5px/1.3 var(--font)}
+.air-views button:focus-visible,.air-views button:hover,.air-info button:hover,.build-part button:hover,.evo-toggles button:hover{border-color:var(--focus)}
+.air-views button[aria-pressed=true]{background:var(--action-wash);color:var(--action);border-color:var(--action)}
+.evo-toggles{display:flex;gap:5px;flex-wrap:wrap}
+.evo-play-btn[aria-pressed=true],#evo-xray-btn[aria-pressed=true],#evo-guides-btn[aria-pressed=true]{background:var(--action-wash);color:var(--action);border-color:var(--action)}
+.evo-play-btn:not([aria-pressed=true]){background:var(--action);border-color:var(--action);color:var(--on-action);font-weight:600}
+
+.evo-stage-box{position:relative;width:100%;height:clamp(310px,50vh,540px)}
+#aircraft-gl-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#aircraft-gl-canvas[hidden]{display:none}
+.evo-stage-box #aircraft-canvas{position:absolute;inset:0;width:100%;height:100%;height:100%}
+#aircraft-canvas{display:block;width:100%;height:clamp(285px,47vh,550px);touch-action:none;cursor:grab}
+#aircraft-canvas:active{cursor:grabbing}
+
+.air-range{margin:8px 12px 12px;align-items:center;gap:12px;padding:8px 12px;background:rgba(255,255,255,.94);border:1px solid var(--rule-2,#C6D2DE);border-radius:6px;font-size:13px;font-weight:520}
+.air-range input{flex:1;min-width:60px;accent-color:var(--action)}
+.air-range output,.air-facts dd,.air-parts span,.air-collection small,.build-figures dd,.build-number,.evo-mono{font-family:var(--mono,"JetBrains M",Consolas,monospace);font-variant-numeric:tabular-nums}
+
+.air-aside{padding:16px;border-left:1px solid var(--rule,#DCE3EA);background:#fff;display:flex;flex-direction:column}
+.air-aside h2,#civil-exhibits h2{font-size:19px;line-height:1.15;letter-spacing:-.025em;margin:0 0 10px}
+.air-parts button{display:flex;align-items:center;gap:8px;text-align:left;padding:7px 8px;border:0;border-bottom:1px solid var(--rule,#DCE3EA);background:transparent;width:100%;color:var(--ink,#17212B);cursor:pointer;font:inherit;font-size:13px}
+.air-parts button b{font-weight:520;flex:1}
+.air-parts button:hover{background:var(--paper,#F4F6F8)}
+.air-parts button[aria-pressed=true]{background:var(--action-wash);box-shadow:inset 3px 0 var(--action)}
+.air-parts span,.air-facts dt{color:var(--ink-2,#556575);font-size:11.5px}
+.evo-dot{width:9px;height:9px;border-radius:50%;flex:none;border:1px solid rgba(0,0,0,.15)}
+
+.air-info h3{font-size:17px;margin:14px 0 6px;color:var(--ink,#17212B)}
+.air-info p,.air-source{line-height:1.48;margin:6px 0}
+.air-info p{font-size:13px;color:var(--ink-2,#556575)}
+.evo-part-what{color:var(--ink,#17212B) !important;font-weight:500}
+.evo-part-block{margin:8px 0;padding:8px 10px;border-radius:6px;background:var(--paper,#F4F6F8);border:1px solid var(--rule,#DCE3EA)}
+.evo-part-block span{display:block;font-size:11px;font-weight:600;color:var(--blue-d,#123F96);margin-bottom:2px}
+.evo-part-block p{margin:0 !important;font-size:12.5px}
+.air-info button{font-size:13px;margin-top:6px}
+.air-info button[aria-pressed=true]{background:var(--action-wash);color:var(--action);border-color:var(--action)}
+
+.air-facts{margin:14px 0 0;flex-wrap:wrap;border:1px solid var(--rule,#DCE3EA);border-radius:8px;background:var(--sheet,#fff);overflow:hidden}
+.air-facts div{flex:1 1 150px;padding:10px 14px;border-right:1px solid var(--rule,#DCE3EA)}
+.air-facts div:last-child{border-right:0}
+.air-facts dd{font-size:19px;font-weight:600;letter-spacing:-.03em;margin:3px 0;color:var(--ink,#17212B)}
+.air-facts div:last-child dd{font-size:14px}
+
+.evo-dossier{margin-top:12px;padding:12px 16px;border:1px solid var(--rule,#DCE3EA);border-radius:8px;background:var(--sheet,#fff)}
+.evo-dossier p{font-size:13.5px;line-height:1.55;margin:0 0 6px;color:var(--ink,#17212B)}
+.evo-dossier p:last-child{margin-bottom:0}
+
+/* Ангар и legacy-элементы конструктора */
+#civil-exhibits{margin-bottom:22px}
+.evo-hangar-bar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 12px}
+.air-collection{gap:12px}
+.air-collection button{display:grid;grid-template-columns:1fr auto;grid-template-rows:145px auto;background:var(--sheet);overflow:hidden;border:1px solid var(--rule-2);border-radius:var(--r);flex:1;min-width:0;cursor:pointer;text-align:left;font:inherit;color:var(--ink);padding:0}
+.air-collection canvas{width:100%;height:145px;grid-column:span 2}
+.air-collection span{padding:10px 12px}
+.air-collection b,.air-collection small{display:block}
+.air-collection small{font-size:11px;margin-top:3px;color:var(--ink-2,#56646a)}
+.air-collection i{font:12px/1.3 Arial,sans-serif;white-space:nowrap;align-self:center;margin-right:12px}
+.air-collection button:hover,.air-collection button:focus-visible{border-color:var(--blue,#195DD8)}
+#insp-tabs{display:flex;flex-wrap:wrap}
+.build-mode{flex:1 0 100%;gap:2px;padding:3px;background:#e6e9e5;border-radius:4px;margin-bottom:5px}
+.build-mode button{flex:1;font-size:12px;border-color:transparent;background:none}
+.build-mode button[aria-pressed=true]{color:#1e2729;background:#fff;border-color:#c9cfcb}
+.build-part,.build-figures div{display:flex;justify-content:space-between;align-items:center;gap:5px;border-bottom:1px solid #d7ddda;padding:10px 0}
+.build-part b,.build-part small{display:block}
+.build-part b{font-size:14px}
+.build-part small,.build-figures dt{font-size:11px;color:#506067}
+.build-part button{font-size:12px}
+.build-part[draggable=true]{cursor:grab}
+.build-figures{margin:9px 0}.build-figures dd{margin:0;white-space:nowrap}
+.build-number{width:72px;padding:3px;border:1px solid #c5ccca;font-size:12px;text-align:right}
+.air-source button{border:1px solid #bdc4c0;background:white;color:#1b2428;padding:4px 7px;cursor:pointer}
+#insp-body .field-top:has(.build-number){display:grid;grid-template-columns:minmax(0,1fr) 64px 22px;gap:4px;align-items:center}
+#insp-body .field-top:has(.build-number) output{font-size:0;text-align:left}
+#insp-body .field-top:has(.build-number) small{font:11px/1.2 "JetBrains Mono",monospace}
+#insp-body .build-number{width:100%;min-width:0}
+#builder-canvas.accept-part{outline:3px dashed var(--workbench-glow);outline-offset:-10px}
+.air-study{display:flex;align-items:center;gap:12px;margin:0 0 12px;flex-wrap:wrap}
+.air-study small{color:#57615e;font-size:12px}
+.air-study button,.air-quiz,.quizzing button{padding:7px 10px;font:inherit;cursor:pointer;border:1px solid #acb5b2;background:#fff;color:#1b2325}
+.air-study button{background:#253137;color:#fff}
+.air-quiz{margin-top:12px;font-size:13px}
+.quizzing button{display:block;width:100%;margin-block:6px;text-align:left}
+.quizzing button:disabled{opacity:.6}
+.quizzing .air-exit{border:0;text-decoration:underline;font-size:12px}
+.air-instruments{display:flex;align-items:center;flex-wrap:wrap;gap:7px 14px;padding:8px 16px;font-size:12px}
+.air-instruments[hidden]{display:none}.air-instruments label{display:flex;align-items:center;gap:6px}
+.air-instruments button{padding:5px 9px;background:#fff;color:#263135;border:1px solid #acb5b2;cursor:pointer;font:inherit}
+.air-instruments button[aria-pressed=true]{background:var(--action-wash);color:var(--action);border-color:var(--action)}
+.air-instruments input{width:85px;accent-color:var(--action)}.air-instruments small{font-size:12px;color:var(--ink-2)}
+.air-instruments output{font-family:"JetBrains Mono",monospace}
+
+/* Карточка 3D-разбора внутри Историй авиации */
+.st-evo-card{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:16px;align-items:center;padding:16px 18px;border:1px solid #B5CBF6;border-radius:12px;background:linear-gradient(135deg,#F8FAFF 0%,#EEF4FF 100%)}
+.st-evo-body{display:grid;gap:8px}
+.st-evo-eyebrow{font-family:var(--mono,"JetBrains M",monospace);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--blue,#195DD8)}
+.st-evo-body h3{font-size:17px;letter-spacing:-.02em;margin:0;color:var(--ink,#17212B)}
+.st-evo-body p{font-size:13.5px;line-height:1.5;color:var(--ink-2,#556575);margin:0}
+.st-evo-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
+.st-evo-preview{position:relative;border:1px solid var(--rule-2,#C6D2DE);border-radius:8px;background:#fff;overflow:hidden;height:142px;cursor:pointer}
+.st-evo-preview canvas{width:100%;height:100%;display:block}
+.st-evo-preview span{position:absolute;bottom:6px;right:8px;font-family:var(--mono,monospace);font-size:10.5px;padding:2px 6px;border-radius:4px;background:rgba(255,255,255,.9);border:1px solid var(--rule,#DCE3EA);color:var(--ink,#17212B)}
+
+@media(max-width:900px){
+  .air-layout{grid-template-columns:1fr}
+  .air-aside{border-left:0;border-top:1px solid var(--rule,#DCE3EA)}
+  .air-parts{display:grid;grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+  .air-head{align-items:start;flex-wrap:wrap}
+  .evo-timeline{grid-template-columns:1fr 1fr;gap:6px}
+  .evo-years{grid-column:1 / -1;order:-1}
+  .air-parts{grid-template-columns:1fr}
+  .air-range{margin:8px}
+  .air-collection{gap:6px}
+  .air-collection button{grid-template-rows:92px auto}
+  .air-collection canvas{height:92px}
+  .air-collection span{padding:7px}
+  .air-collection i{display:none}
+  .st-evo-card{grid-template-columns:1fr}
+  .st-evo-preview{height:130px}
+}
+
+.air-archive { margin: 0; }
+.air-archive img { display: block; max-height: 55vh; width: 100%; object-fit: contain; background: var(--bg); }
+.air-archive figcaption { padding: .6rem 0; font-size: .85rem; }
+.air-part-notes { margin: 1rem 0; }
+.air-part-notes details { border-top: 1px solid var(--rule); }
+.air-part-notes summary { padding: .65rem .25rem; cursor: pointer; font-weight: 600; }
+.air-part-notes p { margin: 0 .25rem .65rem; max-width: 74ch; }
+.air-collection button > img { display: block; width: 100%; max-height: 180px; object-fit: cover; }

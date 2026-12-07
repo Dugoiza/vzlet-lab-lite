@@ -1,0 +1,1111 @@
+<!doctype html>
+<html lang="ru" data-theme="bench" data-classroom-style>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ВЗЛЁТ LAB — инженерная лаборатория авиации</title>
+<meta name="description" content="ВЗЛЁТ LAB — учебная инженерная среда: рисуешь самолёт, он получает массу и аэродинамику, и ты запускаешь его в полёт по настоящим уравнениям движения.">
+<meta name="theme-color" content="#F4F6F8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23195DD8'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='8' cy='8' r='1.6'/%3E%3Ccircle cx='16' cy='8' r='1.6'/%3E%3Ccircle cx='24' cy='8' r='1.6'/%3E%3Ccircle cx='8' cy='16' r='1.6'/%3E%3Ccircle cx='16' cy='16' r='1.6'/%3E%3Ccircle cx='24' cy='16' r='1.6'/%3E%3Ccircle cx='8' cy='24' r='1.6'/%3E%3Ccircle cx='16' cy='24' r='1.6'/%3E%3Ccircle cx='24' cy='24' r='1.6'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+@font-face{
+  font-family:"Inter V";
+  src:url(data:font/woff2;base64,@@INTER_CYR@@) format("woff2");
+  font-weight:100 900; font-style:normal; font-display:swap;
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face{
+  font-family:"Inter V";
+  src:url(data:font/woff2;base64,@@INTER_LAT@@) format("woff2");
+  font-weight:100 900; font-style:normal; font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face{
+  font-family:"JetBrains M";
+  src:url(data:font/woff2;base64,@@MONO_CYR@@) format("woff2");
+  font-weight:100 800; font-style:normal; font-display:swap;
+  unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+@font-face{
+  font-family:"JetBrains M";
+  src:url(data:font/woff2;base64,@@MONO_LAT@@) format("woff2");
+  font-weight:100 800; font-style:normal; font-display:swap;
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root{
+  --paper:#F4F6F8; --sheet:#FFFFFF;
+  --ink:#17212B; --ink-2:#556575; --ink-3:#8494A4;
+  --rule:#DCE3EA; --rule-2:#C6D2DE;
+  --blue:#195DD8; --blue-d:#123F96; --blue-t:#E8EFFC;
+  --orange:#E87832; --orange-d:#B4561B; --orange-t:#FCEDE3;
+  --green:#17845B; --green-t:#F1FAF5;
+  --red:#C2410C; --red-t:#FEF3F0;
+  --font:"Inter V",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains M",ui-monospace,Menlo,monospace;
+  --r:3px; --r-lg:5px;
+  --rail:56px;
+  --shadow:0 12px 28px -18px rgba(23,33,43,.28), 0 1px 3px rgba(23,33,43,.06);
+  --shadow-pop:0 20px 48px -26px rgba(23,33,43,.42), 0 2px 8px -2px rgba(23,33,43,.14);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0; font-family:var(--font); font-size:15px; line-height:1.55;
+  color:var(--ink); background:var(--paper);
+  -webkit-font-smoothing:antialiased; overflow:hidden;
+}
+button{font:inherit;color:inherit}
+h1,h2,h3,h4{margin:0;font-weight:600;letter-spacing:-.03em;line-height:1.1}
+p{margin:0}
+canvas{display:block}
+::selection{background:var(--blue);color:#fff}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:2px}
+
+/* ================= КАРКАС ================= */
+.app{display:grid;grid-template-rows:var(--rail) 1fr;height:100dvh}
+.topbar{
+  display:flex;align-items:center;gap:14px;padding:0 16px;
+  background:rgba(244,246,248,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--rule);z-index:30;position:relative;
+}
+.brand{display:flex;align-items:center;gap:9px;flex:none;text-decoration:none;color:inherit}
+.mark{width:26px;height:26px;display:inline-grid;place-items:center;flex:none;color:var(--ink)}
+.mark svg{width:24px;height:24px;display:block;overflow:visible}
+.mark .m-wing{stroke:currentColor;stroke-opacity:.32;stroke-width:1.4;stroke-linecap:round;fill:none}
+.mark .m-dot{fill:currentColor}
+.mark .m-nose{fill:var(--orange)}
+.mark .m-tail{fill:currentColor;opacity:.55}
+body:has(#scr-builder.on,#scr-lab.on) .mark{color:#f8f8f3}
+body:has(#scr-builder.on,#scr-lab.on) .mark .m-nose{fill:#ff6b2b}
+.brand b{font-size:14px;letter-spacing:.02em;font-weight:700}
+.tabs{display:flex;gap:1px;margin-left:8px;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  border:0;background:transparent;padding:0 11px;height:34px;border-radius:var(--r);
+  font-size:13px;color:var(--ink-2);cursor:pointer;white-space:nowrap;flex:0 0 auto;
+  display:flex;align-items:center;gap:6px;position:relative;
+}
+.tab:hover{background:#fff;color:var(--ink)}
+.tab[aria-selected="true"]{background:#fff;color:var(--blue);box-shadow:inset 0 -2px 0 var(--blue),0 1px 2px rgba(23,33,43,.05)}
+.tab svg{flex:none}
+.topright{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+.levels{display:inline-flex;border:1px solid var(--rule-2);border-radius:var(--r);overflow:hidden;background:#fff}
+.levels button{border:0;background:transparent;height:30px;padding:0 9px;font-size:12px;color:var(--ink-2);cursor:pointer;border-right:1px solid var(--rule);font-variant-numeric:tabular-nums}
+.levels button:last-child{border-right:0}
+.levels button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.savechip{font-size:12px;color:var(--ink-3);display:flex;align-items:center;gap:5px;white-space:nowrap}
+.savechip .d{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.savechip[data-state="dirty"] .d{background:var(--orange)}
+.savechip[data-state="error"] .d{background:var(--red)}
+
+/* ================= КНОПКИ ================= */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:38px;padding:0 14px;border-radius:var(--r);border:1px solid transparent;
+  font-size:13.5px;font-weight:520;cursor:pointer;white-space:nowrap;text-decoration:none;
+  transition:background .12s,border-color .12s,color .12s,transform .06s;
+}
+.btn:active{transform:translateY(1px)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn-primary{background:var(--blue);border-color:var(--blue-d);color:#fff}
+.btn-primary:hover:not([disabled]){background:#1A66EC}
+.btn-ghost{background:#fff;border-color:var(--rule-2);color:var(--ink)}
+.btn-ghost:hover:not([disabled]){border-color:var(--ink-3)}
+.btn-quiet{background:transparent;border-color:transparent;color:var(--ink-2);padding:0 8px}
+.btn-quiet:hover{color:var(--blue);background:#fff}
+.btn-orange{background:var(--orange);border-color:var(--orange-d);color:#fff}
+.btn-orange:hover{background:#F08540}
+.btn-sm{min-height:30px;font-size:12.5px;padding:0 10px;gap:5px}
+.btn-lg{min-height:46px;font-size:15px;padding:0 20px}
+
+/* ================= СЕТКА ЭКРАНА ================= */
+.screen{display:none;min-height:0;overflow:hidden}
+.screen.on{display:grid}
+.pad{padding:20px}
+.scroll{overflow:auto;scrollbar-width:thin}
+.scroll::-webkit-scrollbar{width:9px;height:9px}
+.scroll::-webkit-scrollbar-thumb{background:var(--rule-2);border-radius:9px;border:2px solid var(--paper)}
+
+/* ================= ПАНЕЛИ ================= */
+.panel{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r-lg)}
+.panel-h{
+  display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--rule);
+  font-size:12px;color:var(--ink-3);letter-spacing:.02em;min-height:40px;
+}
+.panel-h b{color:var(--ink-2);font-weight:550;font-size:12.5px;letter-spacing:0}
+.panel-b{padding:14px}
+
+/* ================= ФОРМЫ ================= */
+.field{margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+.field-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:3px}
+.field label{font-size:12.5px;color:var(--ink-2);font-weight:480}
+.field output{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.field output small{font-size:10.5px;color:var(--ink-3);font-weight:400;margin-left:2px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:24px;background:transparent;cursor:pointer;--pct:50%}
+input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(to right,var(--blue) 0 var(--pct),var(--rule) var(--pct) 100%)}
+input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:var(--rule)}
+input[type=range]::-moz-range-progress{height:3px;border-radius:2px;background:var(--blue)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5.5px;border-radius:50%;background:#fff;border:2px solid var(--blue);box-shadow:0 1px 2px rgba(23,33,43,.2)}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--blue)}
+input[type=range]:focus-visible{outline:none}
+input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 4px rgba(25,93,216,.22)}
+select,input[type=text],input[type=number]{
+  width:100%;min-height:34px;padding:0 9px;border:1px solid var(--rule-2);border-radius:var(--r);
+  background:#fff;font:inherit;font-size:13px;color:var(--ink);
+}
+select:focus,input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(25,93,216,.12)}
+
+.seg{display:inline-flex;border:1px solid var(--rule-2);border-radius:var(--r);overflow:hidden;background:#fff}
+.seg button{border:0;background:transparent;height:30px;padding:0 10px;font-size:12.5px;color:var(--ink-2);cursor:pointer;border-right:1px solid var(--rule)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--blue);color:#fff}
+.seg button:hover:not([aria-pressed="true"]){background:var(--blue-t);color:var(--blue)}
+
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0}
+.switch span{font-size:12.5px;color:var(--ink-2)}
+.tgl{position:relative;width:38px;height:22px;flex:none;border-radius:11px;background:var(--rule-2);border:0;cursor:pointer;transition:background .14s}
+.tgl::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .14s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.tgl[aria-pressed="true"]{background:var(--blue)}
+.tgl[aria-pressed="true"]::after{transform:translateX(16px)}
+.tgl.danger[aria-pressed="true"]{background:var(--red)}
+
+/* ================= ЧИСЛА ================= */
+.stat{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--rule)}
+.stat:last-child{border-bottom:0}
+.stat .k{font-size:12.5px;color:var(--ink-2)}
+.stat .v{font-family:var(--mono);font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat .v small{font-size:10.5px;color:var(--ink-3);font-weight:400;margin-left:2px}
+.stat .v.na{color:var(--ink-3);font-weight:400;font-size:12px}
+.stat .v.warn{color:var(--orange-d)}
+.stat .v.bad{color:var(--red)}
+
+.bigstat{display:flex;flex-direction:column;gap:1px}
+.bigstat b{font-family:var(--mono);font-size:22px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.1}
+.bigstat span{font-size:11px;color:var(--ink-3)}
+
+/* ================= ПОДСКАЗКИ / СТАТУС ================= */
+.hint{font-size:12px;color:var(--ink-3);line-height:1.5}
+.note{
+  display:flex;gap:9px;align-items:flex-start;padding:10px 12px;border-radius:var(--r);
+  border:1px solid var(--rule);background:var(--paper);font-size:12.5px;line-height:1.5;color:var(--ink-2);
+}
+.note .dot{width:7px;height:7px;border-radius:50%;background:var(--ink-3);margin-top:6px;flex:none}
+.note[data-tone="ok"]{border-color:color-mix(in srgb,var(--ok) 28%,var(--sheet));background:var(--ok-surface)}
+.note[data-tone="ok"] .dot{background:var(--ok)}
+.note[data-tone="warn"]{border-color:color-mix(in srgb,var(--warn) 28%,var(--sheet));background:var(--warn-surface)}
+.note[data-tone="warn"] .dot{background:var(--warn)}
+.note[data-tone="bad"]{border-color:color-mix(in srgb,var(--bad) 28%,var(--sheet));background:var(--bad-surface)}
+.note[data-tone="bad"] .dot{background:var(--bad)}
+.note b{color:var(--ink);font-weight:600}
+
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:2px 7px;border-radius:100px;border:1px solid var(--rule-2);color:var(--ink-2);background:#fff;white-space:nowrap}
+.tag::before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.8}
+.tag-blue{color:var(--blue);border-color:#C4D6F6;background:var(--blue-t)}
+.tag-orange{color:var(--orange-d);border-color:#F3D4BF;background:var(--orange-t)}
+.tag-green{color:var(--green);border-color:#BFE3D2;background:var(--green-t)}
+.tag-red{color:var(--red);border-color:#F3C9BC;background:var(--red-t)}
+
+/* ================= АНГАР ================= */
+.hangar{grid-template-columns:minmax(0,1fr) 340px;gap:0;height:100%}
+.hangar-main{padding:24px 24px 40px;overflow:auto}
+.hangar-side{border-left:1px solid var(--rule);background:#fff;padding:18px;overflow:auto}
+.h-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.h-head h1{font-size:clamp(24px,2.6vw,32px);letter-spacing:-.035em}
+.h-head p{color:var(--ink-2);font-size:14px;margin-top:6px;max-width:60ch}
+.hero-card{
+  position:relative;background:#fff;border:1px solid var(--rule);border-radius:var(--r-lg);
+  overflow:hidden;margin-bottom:18px;
+}
+.hero-card canvas{width:100%;display:block}
+.hero-meta{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--rule);
+}
+.hero-meta > div{padding:11px 14px;border-right:1px solid var(--rule)}
+.hero-meta > div:last-child{border-right:0}
+.hero-meta b{display:block;font-family:var(--mono);font-size:16px;font-weight:600;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.hero-meta span{font-size:11px;color:var(--ink-3)}
+
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.qcard{
+  display:flex;flex-direction:column;gap:6px;padding:13px 14px;text-align:left;
+  background:#fff;border:1px solid var(--rule);border-radius:var(--r-lg);cursor:pointer;
+  transition:border-color .12s,transform .1s;
+}
+.qcard:hover{border-color:var(--blue);transform:translateY(-1px)}
+.qcard .qi{width:28px;height:28px;border-radius:var(--r);display:grid;place-items:center;background:var(--blue-t);color:var(--blue)}
+.qcard b{font-size:13.5px;font-weight:560}
+.qcard span{font-size:12px;color:var(--ink-3);line-height:1.4}
+
+/* ================= КОНСТРУКТОР ================= */
+.builder{grid-template-columns:250px minmax(0,1fr) 300px;height:100%}
+.tree{border-right:1px solid var(--rule);background:#fff;overflow:auto;padding:12px}
+.tree-group{font-size:11px;color:var(--ink-3);letter-spacing:.03em;margin:12px 0 5px;padding-left:6px}
+.tree-group:first-child{margin-top:0}
+.tree-item{
+  display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px;border:0;background:transparent;
+  border-radius:var(--r);cursor:pointer;text-align:left;font-size:12.5px;color:var(--ink-2);
+}
+.tree-item:hover{background:var(--paper)}
+.tree-item[aria-current="true"]{background:var(--blue-t);color:var(--blue);font-weight:550}
+.tree-item .ti{width:15px;height:15px;flex:none;opacity:.8}
+.tree-item .off{opacity:.4;text-decoration:line-through}
+.tree-item .st{margin-left:auto;font-size:10px;color:var(--ink-3)}
+
+.stagewrap{position:relative;display:flex;flex-direction:column;min-width:0;background:var(--paper)}
+.stagewrap .paperbg{position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,var(--rule-2) 1px,transparent 1.2px);background-size:24px 24px;pointer-events:none}
+.stage-tools{
+  position:absolute;top:12px;left:12px;right:12px;display:flex;gap:6px;align-items:center;
+  z-index:5;pointer-events:none;flex-wrap:wrap;
+}
+.stage-tools > *{pointer-events:auto}
+.stage-cv{flex:1;min-height:0;width:100%;position:relative;z-index:1}
+.stage-bottom{
+  position:absolute;bottom:0;left:0;right:0;display:flex;gap:8px;align-items:center;
+  padding:10px 12px;background:linear-gradient(to top,rgba(244,246,248,.96),rgba(244,246,248,0));
+  z-index:5;flex-wrap:wrap;
+}
+.viewhint{font-size:11.5px;color:var(--ink-3);margin-left:auto}
+
+.inspector{border-left:1px solid var(--rule);background:#fff;overflow:auto;display:flex;flex-direction:column}
+.insp-tabs{display:flex;border-bottom:1px solid var(--rule);flex:none}
+.insp-tabs button{
+  flex:1;border:0;background:transparent;height:38px;font-size:12.5px;color:var(--ink-3);cursor:pointer;
+  border-bottom:2px solid transparent;
+}
+.insp-tabs button[aria-selected="true"]{color:var(--blue);border-bottom-color:var(--blue);font-weight:550}
+.insp-body{padding:14px;overflow:auto;flex:1}
+.insp-title{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.insp-title b{font-size:14px;letter-spacing:-.02em}
+.insp-title span{font-size:11px;color:var(--ink-3)}
+
+/* ================= ЧЕРТЁЖ ================= */
+.sheetwrap{padding:18px;overflow:auto;background:var(--paper)}
+.sheet{background:#fff;border:1px solid var(--rule-2);border-radius:2px;box-shadow:var(--shadow);margin:0 auto;max-width:1100px}
+.sheet canvas{width:100%;display:block}
+/* лист A3: соотношение 420×297, SVG масштабируется целиком */
+.sheet.a3{width:100%;max-width:1180px;aspect-ratio:420/297;padding:0;overflow:hidden}
+.sheet.a3 svg{width:100%;height:100%;display:block}
+.sheetwrap:not(.zoom-sheet) .sheet[data-sheet-fit]{width:min(100%,max(225px,calc((100dvh - 124px) * var(--sheet-aspect))))}
+
+/* ================= ЛАБОРАТОРИЯ / ПОЛЁТ ================= */
+.lab{grid-template-columns:minmax(0,1fr) 320px;height:100%}
+.labmain{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden}
+/* Canvas позиционируется абсолютно: иначе он «раздувает» контейнер
+   и высота кадра уходит в бесконечность. */
+.cvfill{position:relative;flex:1 1 0;min-height:0;overflow:hidden}
+.cvfill canvas{position:absolute;inset:0;width:100%;height:100%}
+.labside{border-left:1px solid var(--rule);background:#fff;overflow:auto;padding:14px}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 12px;border-bottom:1px solid var(--rule);background:#fff}
+.hudcell{display:flex;flex-direction:column;gap:0}
+.hudcell b{font-family:var(--mono);font-size:17px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.15}
+.hudcell span{font-size:10.5px;color:var(--ink-3)}
+
+/* ================= РАЗБОР ================= */
+.breakdown{grid-template-columns:280px minmax(0,1fr);height:100%}
+.bd-list{border-right:1px solid var(--rule);background:#fff;overflow:auto;padding:12px}
+.bd-row{display:flex;align-items:center;gap:9px;padding:8px;border-radius:var(--r);cursor:pointer}
+.bd-row:hover{background:var(--paper)}
+.bd-row .bdn{font-size:12.5px;flex:1}
+.bd-row .bdi{width:16px;height:16px;color:var(--ink-3);flex:none}
+
+/* ================= ЛЕКЦИИ ================= */
+.lessons{grid-template-columns:250px minmax(0,1fr);height:100%}
+.lesson-list{border-right:1px solid var(--rule);background:#fff;overflow:auto;padding:10px}
+.lesson-btn{
+  display:flex;gap:9px;width:100%;padding:9px 10px;border:0;background:transparent;border-radius:var(--r);
+  cursor:pointer;text-align:left;align-items:flex-start;
+}
+.lesson-btn:hover{background:var(--paper)}
+.lesson-btn[aria-current="true"]{background:var(--blue-t)}
+.lesson-btn .ln{font-family:var(--mono);font-size:10.5px;color:var(--ink-3);padding-top:2px;flex:none}
+.lesson-btn b{display:block;font-size:12.5px;font-weight:550;line-height:1.3}
+.lesson-btn span{display:block;font-size:11px;color:var(--ink-3);margin-top:1px}
+.lesson-view{overflow:auto;padding:24px 28px 40px;max-width:900px}
+.edu-practice-bar{
+  margin:16px 0;padding:13px 15px;border-radius:var(--r-lg);
+  border:1px solid var(--rule-2);border-left:3px solid var(--blue);background:var(--sheet);
+  display:flex;flex-direction:column;gap:10px;
+}
+.edu-practice-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.edu-practice-head b{font-size:13.5px;font-weight:620;color:var(--ink);letter-spacing:-.01em}
+.edu-practice-head span{font-family:var(--mono);font-size:11.5px;color:var(--ink-2)}
+.edu-practice-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.edu-practice-actions .btn{min-height:36px;font-size:13px;padding:0 12px}
+.edu-top-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.edu-stories-pill{
+  display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;
+  border-radius:100px;border:1px solid var(--rule-2);background:var(--blue-t);color:var(--blue);
+  font-size:12.5px;font-weight:580;cursor:pointer;white-space:nowrap;
+  transition:background .12s,border-color .12s;
+}
+.edu-stories-pill:hover{border-color:var(--blue)}
+
+/* ================= ДЖОЙСТИК ================= */
+.dpad{display:flex;gap:4px;margin-left:auto}
+.dbtn{
+  width:40px;height:40px;border-radius:var(--r);border:1px solid var(--rule-2);background:#fff;
+  font-size:13px;color:var(--ink-2);cursor:pointer;display:grid;place-items:center;
+  touch-action:none;user-select:none;
+}
+.dbtn:hover{border-color:var(--blue);color:var(--blue)}
+.dbtn[data-on="1"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* ================= МОДАЛКА / ТОСТ ================= */
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);
+  background:var(--ink);color:#fff;padding:9px 15px;border-radius:var(--r);font-size:13px;
+  box-shadow:var(--shadow-pop);opacity:0;pointer-events:none;transition:opacity .16s,transform .16s;z-index:80;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ================= АДАПТИВ ================= */
+@media (max-width:1280px){
+  .topbar{gap:8px}
+  .topbar .tabs{gap:0;margin-left:4px}
+  .topbar .tab{padding:0 9px;font-size:12.5px;gap:5px}
+}
+@media (max-width:1180px){
+  .builder{grid-template-columns:220px minmax(0,1fr) 270px}
+  .hangar{grid-template-columns:minmax(0,1fr) 300px}
+  .topbar .tab svg{display:none}
+  .topbar .tab{padding:0 8px;font-size:12px}
+}
+@media (max-width:980px){
+  .builder{grid-template-columns:1fr;grid-template-rows:minmax(240px,1fr) auto}
+  .tree{display:none}
+  .inspector{border-left:0;border-top:1px solid var(--rule);max-height:44vh}
+  .hangar{grid-template-columns:1fr}
+  .hangar-side{border-left:0;border-top:1px solid var(--rule)}
+  .lab{grid-template-columns:1fr}
+  .labside{border-left:0;border-top:1px solid var(--rule)}
+  .lessons{grid-template-columns:1fr}
+  .lesson-list{border-right:0;border-bottom:1px solid var(--rule);max-height:150px;display:flex;overflow-x:auto}
+  .lesson-btn{min-width:170px}
+  .breakdown{grid-template-columns:1fr}
+  .bd-list{border-right:0;border-bottom:1px solid var(--rule)}
+}
+@media (max-width:760px){
+  .topbar{gap:8px;padding:0 10px}
+  .topbar .tabs{padding:0 6px;gap:2px;scroll-snap-type:x proximity}
+  .topbar .tab{padding:0 9px;font-size:12px;height:36px;flex:0 0 auto;scroll-snap-align:start}
+  .brand b{display:none}
+  .levels button{padding:0 6px;font-size:11px}
+  .savechip{display:none}
+  .hero-meta{grid-template-columns:1fr 1fr}
+  .hero-meta > div:nth-child(2){border-right:0}
+  .quick{grid-template-columns:1fr}
+  .hud{grid-template-columns:1fr 1fr}
+  .pad{padding:12px}
+}
+@media (max-width:440px){
+  .topbar .tab{padding:0 8px;font-size:11.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <a class="brand" href="#home" data-go="home" aria-label="ВЗЛЁТ LAB — на главную">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 28 28" role="presentation"><path class="m-wing" d="M22.5 5.5 10.5 17.5M22.5 5.5 6.2 8.8 15.6 12.4M22.5 5.5 19.2 21.8 15.6 12.4M10.5 17.5 5.4 16.4M10.5 17.5 11.6 22.6"/><circle class="m-nose" cx="22.5" cy="5.5" r="2.7"/><circle class="m-dot" cx="15.6" cy="12.4" r="2.2"/><circle class="m-dot" cx="10.5" cy="17.5" r="1.85"/><circle class="m-dot" cx="6.2" cy="8.8" r="2.05"/><circle class="m-dot" cx="19.2" cy="21.8" r="2.05"/><circle class="m-tail" cx="5.4" cy="16.4" r="1.4"/><circle class="m-tail" cx="11.6" cy="22.6" r="1.4"/></svg></span>
+      <b>ВЗЛЁТ LAB</b>
+    </a>
+    <nav class="tabs" role="tablist" aria-label="Разделы приложения" id="tabs"></nav>
+    <div class="topright"><button id="section-menu" aria-haspopup="dialog" aria-controls="section-dialog" aria-keyshortcuts="Control+K" title="Все разделы (Ctrl+K)">Разделы</button>
+      <div class="levels" role="group" aria-label="Уровень сложности" id="levels"></div>
+      <select id="grade-picker" aria-label="Класс"></select>
+      <span class="savechip" id="savechip" data-state="saved"><span class="d" aria-hidden="true"></span><span id="savetext" aria-live="polite">сохранено</span></span>
+    </div>
+  </header>
+
+  <dialog id="section-dialog" aria-labelledby="section-title">
+    <div class="section-heading"><h2 id="section-title">Разделы лаборатории</h2><button id="section-close" type="button">Закрыть</button></div>
+    <label class="section-search"><span>Найти раздел</span><input type="search" id="section-query" placeholder="Название или инструмент" autocomplete="off"></label>
+    <div id="section-links"></div><p id="section-empty" role="status" hidden>Раздел не найден. Попробуйте другое название.</p>
+  </dialog>
+  <main id="screens">
+    <section class="screen home-surface" id="scr-home" aria-label="Главная">
+      <div class="home-hero"><div class="home-intro"><p class="home-context" id="home-context"></p><h1 id="home-title"></h1><p id="home-detail"></p><div class="home-actions"><button id="home-main"></button><button id="home-second"></button></div></div><figure class="home-photo"><img src="@@HOME_PHOTO@@" alt="Исследовательский мотопланер PIK-20E в полёте"><figcaption>PIK-20E · Фото NASA, 1991</figcaption></figure></div>
+      <section class="home-path"><header><h2>Рабочие места</h2><button id="home-open-sections" type="button">Все разделы <span aria-hidden="true">↗</span></button></header><div>
+        <button data-go="builder"><img alt="" src="assets/photos/builder-preview.webp">Конструктор <span>Собрать самолёт и создать детали</span></button>
+        <button data-go="workshop"><img alt="" src="assets/photos/workshop-preview.webp">Мастерская <span>Подготовить шаблоны и материалы</span></button>
+        <button data-go="lab"><img alt="" src="assets/photos/tunnel-preview.webp">Аэродинамическая труба <span>Сравнить силы и увидеть поток</span></button>
+        <button data-go="uch-dere" data-field-project>Полигон <span>Испытать свой самолёт на аэродроме</span></button>
+      </div></section>
+      <div class="home-foot"><button data-go="hangar">Ангар</button><button data-go="drawing">Чертежи</button><button data-go="lessons">Программа занятий</button><button id="home-teacher-videos">Видеоуроки для учителя</button><button id="home-presentations">Презентации учителя</button><button data-go="class">Кабинет учителя</button><button id="home-quality" aria-pressed="false">Режим слабого компьютера</button></div></section>
+    <section class="screen" id="scr-aircraft" aria-label="Разборка самолёта"><div id="aircraft-explorer"></div></section>
+    <section class="screen" id="scr-workshop" aria-label="Мастерская"></section>
+    <section class="screen" id="scr-class" aria-label="Кабинет учителя"></section>
+
+    <!-- АНГАР -->
+    <section class="screen hangar on" id="scr-hangar" aria-label="Ангар">
+      <div class="hangar-main scroll"><div id="civil-exhibits"></div>
+        <div class="h-head">
+          <div>
+            <h1 id="hangar-title">Планер «Поиск»</h1>
+            <p id="hangar-sub">Это ваш проект. Меняйте геометрию — 3D, масса, чертёж и полёт пересчитываются из одних и тех же чисел.</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-ghost btn-sm" data-go="draw">Нарисовать свой</button>
+            <button class="btn btn-ghost btn-sm" data-go="uch-dere" data-field-project>На полигон</button>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div id="hangar-pbr-host" style="height:490px;width:100%" hidden></div>
+          <canvas id="hangar-canvas" height="420" aria-label="Трёхмерная модель текущего проекта"></canvas>
+          <div class="hero-meta" id="hangar-meta"></div>
+        </div>
+
+        <div class="quick">
+          <button class="qcard" data-go="builder">
+            <span class="qi" id="qi-1"></span>
+            <b>Конструктор</b>
+            <span>Крыло, фюзеляж, оперение, мотор и груз — с живым пересчётом</span>
+          </button>
+          <button class="qcard" data-go="breakdown">
+            <span class="qi" id="qi-2"></span>
+            <b>Что если убрать</b>
+            <span>Снимите деталь и посмотрите, что произойдёт с полётом</span>
+          </button>
+          <button class="qcard" data-go="lessons">
+            <span class="qi" id="qi-3"></span>
+            <b>Восемь занятий</b>
+            <span>От первого планера до защиты проекта</span>
+          </button>
+        </div>
+
+        <div class="panel">
+          <div class="panel-h"><b>Чем заняться сейчас</b><span style="margin-left:auto" id="tasks-left"></span></div>
+          <div class="panel-b" id="tasks-list"></div>
+        </div>
+      </div>
+
+      <aside class="hangar-side scroll">
+        <div class="panel-h" style="padding:0 0 10px;border:0"><b>Проект</b></div>
+        <div class="field">
+          <label for="proj-name">Название</label>
+          <input type="text" id="proj-name" maxlength="40" autocomplete="off">
+        </div>
+        <div id="hangar-side-stats"></div>
+
+        <div style="display:flex;gap:6px;margin-top:14px;flex-wrap:wrap">
+          <button class="btn btn-ghost btn-sm" id="btn-save-variant"><i data-control-icon="save" data-icon-size="14" aria-hidden="true"></i> Сохранить вариант</button>
+          <button class="btn btn-ghost btn-sm" id="btn-export">Экспорт</button>
+          <button class="btn btn-ghost btn-sm" id="btn-import">Импорт</button>
+        </div>
+        <input type="file" id="file-import" accept="application/json" hidden>
+
+        <div class="panel-h" style="padding:16px 0 8px;border:0"><b>Сохранённые версии</b></div>
+        <div id="versions-list"></div>
+
+        <div class="panel-h" style="padding:16px 0 8px;border:0"><b>Быстрый старт</b></div>
+        <div id="presets-list"></div>
+      </aside>
+    </section>
+
+    <!-- КОНСТРУКТОР -->
+    <section class="screen builder" id="scr-builder" aria-label="Конструктор">
+      <button type="button" class="btn btn-primary" id="builder-inspector-skip" aria-controls="insp-body" hidden>К параметрам детали</button>
+      <aside class="studio-tree">
+        <header><div class="studio-group-heading"><h2>Детали</h2><div class="studio-tree-head-actions"><button type="button" id="studio-group-toggle" aria-pressed="false">Выбрать несколько</button><button type="button" id="studio-tree-pin" aria-pressed="true" aria-expanded="true" aria-label="Свернуть панель деталей" title="Свернуть панель деталей"><i data-control-icon="panel-left-close" data-icon-size="16" aria-hidden="true"></i></button></div></div><input type="search" id="studio-tree-search" aria-label="Найти деталь в модели" placeholder="Найти деталь…" aria-controls="tree"></header>
+        <p id="studio-tree-empty" role="status" hidden>Совпадений нет. <button type="button" id="studio-tree-clear">Очистить поиск</button></p>
+        <div class="tree scroll" id="tree"></div>
+        <button type="button" id="studio-group-done" hidden>К сдвигу группы</button>
+        <button type="button" class="studio-create"><i data-control-icon="plus" data-icon-size="16" aria-hidden="true"></i> Добавить деталь</button>
+      </aside>
+      <div class="studio-work">
+      <div class="stagewrap">
+        <div class="paperbg" id="builder-bg"></div>
+        <div class="studio-title"><h1 id="studio-name"></h1><p id="studio-geometry-engine"></p><ul id="studio-edge-legend" aria-label="Выделения на модели" hidden><li data-studio-edge-seed>Выбранное ребро</li><li data-studio-edge-guides hidden>Касательные рёбра</li></ul><ul id="studio-plane-legend" aria-label="Выделения на модели" hidden><li data-studio-plane-surface>Плоскость разреза</li><li data-studio-plane-removed>Удаляемая часть</li><li data-studio-plane-original hidden>Исходная половина</li><li data-studio-plane-reflected hidden>Отражённая половина</li></ul></div>
+        <div class="studio-place-banner" id="studio-place-banner" role="status" hidden><div><strong id="studio-place-name"></strong><span id="studio-place-hint">Переместите курсор на самолёт и нажмите для установки</span></div><button type="button" id="studio-place-cancel">Отмена</button></div>
+        <div class="studio-place-banner" id="studio-support-banner" hidden><div><strong id="studio-support-title">Выберите опорную грань</strong><span id="studio-support-hint" role="status"></span></div><div class="studio-pick-actions"><button type="button" id="studio-edge-focus" hidden aria-pressed="true">Крупный план</button><button type="button" id="studio-support-cancel">Отмена</button></div></div>
+        <div class="studio-place-banner" id="studio-assembly-banner" hidden><span id="studio-assembly-text" role="status"></span><button type="button" id="studio-assembly-cancel">Отмена</button></div>
+        <div class="studio-axis" id="studio-axis" aria-hidden="true"></div>
+        <button type="button" class="studio-tree-toggle" aria-expanded="false" aria-controls="tree">Детали<span class="classroom-wide-label"> самолёта</span></button>
+        <button type="button" class="studio-mobile-add"><i data-control-icon="plus" data-icon-size="16" aria-hidden="true"></i> Добавить<span class="classroom-wide-label"> деталь</span></button>
+        <button type="button" id="builder-pbr-toggle" class="vz-stage-pbr-toggle" aria-pressed="false" title="Открыть текущую сборку в фотореалистичном 3D PBR-ангаре с разборкой и проверкой рулей">3D PBR Ангар</button>
+        <button type="button" id="studio-help" class="studio-help" aria-label="Как управлять моделью" title="Как управлять моделью" aria-controls="studio-coach" aria-expanded="false"><i data-control-icon="circle-question-mark" data-icon-size="17" aria-hidden="true"></i></button>
+        <div id="builder-pbr-host" class="vz-builder-pbr-host" hidden></div>
+        <canvas class="stage-cv" id="builder-canvas" tabindex="0" aria-label="Модель самолёта в 3D. Щелчок выбирает деталь, перетаскивание и стрелки поворачивают модель."></canvas>
+        <span id="studio-support-cursor" hidden aria-hidden="true"></span>
+        <span id="studio-hover" hidden></span>
+        <div id="studio-transform" role="group" aria-label="Перемещение выбранной детали" hidden>
+          <button type="button" data-axis="x" aria-label="Двигать по оси X" title="Вдоль фюзеляжа · X">X</button>
+          <button type="button" data-axis="y" aria-label="Двигать по оси Y" title="Поперёк фюзеляжа · Y">Y</button>
+          <button type="button" data-axis="z" aria-label="Двигать по оси Z" title="По высоте · Z">Z</button>
+          <output id="studio-transform-value" hidden></output>
+        </div>
+        <div class="studio-tools" aria-label="Камера и измерения">
+          <div class="seg" id="viewseg" role="group" aria-label="Вид">
+            <button data-view="iso" data-studio-icon="iso" aria-label="Изометрия" title="Изометрия" aria-pressed="true"></button>
+            <button data-view="top" aria-label="Сверху" title="Сверху" aria-pressed="false">Сверху</button>
+            <button data-view="side" aria-label="Боковой ракурс" title="Боковой ракурс · точная проекция есть на чертеже" aria-pressed="false">Сбоку</button>
+            <button data-view="front" aria-label="Спереди" title="Спереди" aria-pressed="false">Спереди</button>
+          </div>
+          <div class="studio-tool-group">
+            <button type="button" id="studio-shape" data-go="draw" data-min-grade="6" aria-label="Изменить форму крыла" title="Изменить форму крыла в конструкторе">Форма крыла</button>
+            <button id="studio-fit" data-studio-icon="fit" aria-label="Вписать модель в кадр" title="Вписать модель в кадр (F)"></button>
+            <button id="studio-measure" data-studio-icon="dimension" aria-label="Размер модели" title="Показать размер" aria-pressed="false"></button>
+            <button id="grid-toggle" data-min-grade="8" data-studio-icon="dots" aria-label="Сетка" title="Сетка" aria-pressed="true"></button>
+            <button id="explode-toggle" data-min-grade="7" data-studio-icon="explode" aria-label="Разнести узлы" title="Разнести узлы" aria-pressed="false"></button>
+          </div>
+          <div id="studio-edge-camera" role="group" aria-label="Масштаб обработки ребра" hidden><button type="button" data-edge-zoom="1.2" aria-label="Отдалить" title="Отдалить"><i data-control-icon="zoom-out" data-icon-size="15" aria-hidden="true"></i></button><button type="button" data-edge-zoom="0.8" aria-label="Приблизить" title="Приблизить"><i data-control-icon="zoom-in" data-icon-size="15" aria-hidden="true"></i></button><button type="button" data-solid-edge-context aria-pressed="true">Крупный план</button></div>
+        </div>
+      </div>
+      <dl class="studio-readout"><div><dt id="studio-span-label">Размах</dt><dd><span id="studio-span"></span> <small id="studio-span-unit">мм</small></dd></div><div><dt>Площадь крыльев</dt><dd><span id="studio-area"></span> <small id="studio-area-unit">м²</small></dd></div><div><dt>Масса</dt><dd><span id="studio-mass"></span> <small>г</small></dd></div></dl>
+      </div>
+      <aside class="inspector">
+        <button type="button" class="classroom-task" id="classroom-task" hidden><span id="classroom-task-grade"></span><strong id="classroom-task-label"></strong><i data-control-icon="arrow-up-right" data-icon-size="14" aria-hidden="true"></i></button>
+        <div class="studio-history"><button type="button" id="studio-interior" aria-pressed="false" title="Посмотреть сквозь обшивку">Сквозь обшивку</button><button type="button" id="studio-undo" aria-label="Отменить действие" aria-keyshortcuts="Control+Z Meta+Z" title="Отменить действие (Ctrl+Z)" disabled><i data-control-icon="undo-2" data-icon-size="16" aria-hidden="true"></i><span>Отменить</span></button><button type="button" id="studio-redo" aria-label="Повторить действие" aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z" title="Повторить действие (Ctrl+Shift+Z)" disabled><i data-control-icon="redo-2" data-icon-size="16" aria-hidden="true"></i><span>Повторить</span></button></div>
+        <header class="studio-inspector-title"><h2 id="studio-part" tabindex="-1">Крыло</h2></header>
+        <details class="studio-reference" id="studio-reference" hidden></details>
+        <div class="insp-tabs" role="tablist" id="insp-tabs"></div>
+        <div class="insp-body" id="insp-body"></div>
+        <footer class="studio-actions">
+          <button type="button" id="cad-open" data-min-grade="8" title="Редактор сечений и обмен 3D">Сечения и обмен 3D <i data-control-icon="arrow-up-right" data-icon-size="14" aria-hidden="true"></i></button>
+          <button type="button" data-go="drawing"><i data-control-icon="drafting-compass" data-icon-size="14" aria-hidden="true"></i>Чертёж</button>
+          <button type="button" data-go="lab" aria-label="Испытать в аэротрубе"><i data-control-icon="flask-conical" data-icon-size="14" aria-hidden="true"></i>Испытать</button>
+          <button type="button" data-go="uch-dere" data-field-project aria-label="Испытать сборку на полигоне">Полигон</button>
+        </footer>
+      </aside>
+    </section>
+
+    <!-- РИСОВАНИЕ -->
+    <section class="screen" id="scr-draw" aria-label="Рисование">
+      <div class="draw-return"><button type="button" data-go="builder"><i data-control-icon="arrow-left" data-icon-size="14" aria-hidden="true"></i> К самолёту</button><strong>Форма крыла</strong><span>Предпросмотр формы</span><button type="button" id="draw-view-toggle" aria-pressed="false">Всё крыло</button><button type="button" id="draw-mobile-preview" aria-pressed="false">3D</button></div>
+      <div class="stagewrap">
+        <div class="paperbg"></div>
+        <div class="stage-tools">
+          <div class="seg" id="draw-mode" role="group" aria-label="Режим рисования">
+            <button data-mode="nodes" aria-pressed="true">Узлами</button>
+            <button data-mode="free" aria-pressed="false">Свободной рукой</button>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="draw-undo" title="Ctrl+Z">Отменить</button>
+          <button class="btn btn-ghost btn-sm" id="draw-redo" title="Ctrl+Shift+Z">Повторить</button>
+          <button class="btn btn-ghost btn-sm" id="draw-reset">Сбросить к трапеции</button>
+        </div>
+        <canvas class="stage-cv" id="draw-canvas" aria-label="План крыла: перетаскивайте узлы и ручки кривых"></canvas>
+        <div class="stage-bottom">
+          <span class="hint" id="draw-hint">Тяните узел — форма пересчитывается. Отменить и Повторить — сверху; удаление — в строке точки.</span>
+        </div>
+      </div>
+      <figure class="draw-preview draw-scene"><canvas id="draw-preview" aria-label="Самолёт с обновлённой формой крыла"></canvas><figcaption>Самолёт · результат меняется сразу</figcaption></figure>
+      <aside class="labside">
+        <div class="panel-h" style="padding:0 0 8px;border:0"><b>Точки, мм</b></div>
+        <div id="draw-points" class="draw-points"></div>
+        <div class="panel-h" style="padding:0 0 10px;border:0"><b>Тип узла</b></div>
+        <div class="seg" id="draw-nodetype" role="group" aria-label="Тип выбранного узла">
+          <button data-type="corner" aria-pressed="true">Угол</button>
+          <button data-type="smooth" aria-pressed="false">Гладкий</button>
+          <button data-type="symmetric" aria-pressed="false">Симметричный</button>
+        </div>
+
+        <div class="panel-h" style="padding:14px 0 8px;border:0"><b>Привязки</b></div>
+        <div class="draw-checks" id="draw-snaps">
+          <label><input type="checkbox" data-snap="grid" checked> Сетка 10 мм</label>
+          <label><input type="checkbox" data-snap="axis" checked> Ось симметрии</label>
+          <label><input type="checkbox" data-snap="nodes" checked> Узлы контура</label>
+          <label><input type="checkbox" data-snap="sym" checked> Симметрично</label>
+        </div>
+
+        <div id="draw-stats" style="margin-top:12px"></div>
+        <div class="draw-status" id="draw-status" role="status" aria-live="polite"></div>
+        <div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn btn-primary btn-sm" id="draw-apply">Применить форму</button>
+          <button class="btn btn-ghost btn-sm" id="draw-flight">На полигон</button>
+        </div>
+        <div class="note" style="margin-top:14px">
+          <span class="dot"></span>
+          <span>Площадь и САХ считаются по вашему контуру (формула площади многоугольника), а не подставляются из шаблона. Поэтому необычная форма честно даёт необычные числа.</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ЧЕРТЁЖ -->
+    <section class="screen" id="scr-drawing" style="grid-template-columns:minmax(0,1fr) 300px" aria-label="Чертёж">
+      <div class="labmain">
+        <div class="sheetwrap scroll">
+          <div class="sheet a3" id="dr-sheet" role="img" aria-label="Чертёж самолёта с размерами"></div>
+        </div>
+      </div>
+      <aside class="labside">
+        <div class="panel-h" style="padding:0 0 10px;border:0"><b>Чертёж самолёта</b></div>
+        <div class="drawing-journey"><button type="button" data-go="builder">← В конструктор</button></div>
+        <div class="field">
+          <label for="dr-sheet-format">Формат листа</label>
+          <select id="dr-sheet-format">
+            <option value="A4">A4 книжный · ЕСКД</option>
+            <option value="A4-landscape">A4 альбомный · учебный обзор</option>
+            <option value="A3">A3 альбомный · ЕСКД</option>
+          </select>
+          <button type="button" class="btn btn-primary" id="dr-overview-print">Чертёж на одном листе</button>
+          <label class="edu-check"><input type="checkbox" id="dr-overview-hardware" checked><span>Показать расположение узлов</span></label>
+        </div>
+        <div class="field">
+          <label>Виды</label>
+          <div class="seg" id="dr-view" role="group">
+            <button data-dv="all" aria-pressed="true">Все</button>
+            <button data-dv="top" aria-pressed="false">Сверху</button>
+            <button data-dv="side" aria-pressed="false">Сбоку</button>
+            <button data-dv="front" aria-pressed="false">С носа</button>
+          </div>
+        </div>
+        <button class="btn btn-ghost" type="button" id="dr-zoom" aria-pressed="false">Увеличить лист</button><div id="dr-stats"></div>
+        <details class="field" id="dr-sections" data-min-grade="6"><summary>Сечения деталей 1:1</summary><label for="dr-part">Деталь</label><select id="dr-part"><option value="fuse">Шпангоут корпуса</option><option value="wingL">Нервюра левого крыла</option><option value="wingR">Нервюра правого крыла</option></select><label for="dr-station">Положение сечения</label><output id="dr-position" for="dr-station"></output><input id="dr-station" type="range" value="35" min="1" max="99"><div id="dr-cross"></div></details>
+        <button type="button" class="btn btn-ghost btn-sm" id="dr-pattern" data-min-grade="5" aria-describedby="dr-pattern-note">Шаблон крыла 1:1 для вырезания</button>
+        <p id="dr-pattern-note" class="note" hidden></p>
+        <details id="dr-assembly-cut" data-min-grade="8">
+          <summary>Разрез сборки А–А</summary>
+          <div class="dr-cut-body">
+            <label for="dr-cut-part">Провести разрез через</label>
+            <select id="dr-cut-part"><option value="">Координату X</option></select>
+            <label for="dr-cut-station">X от носа, мм</label>
+            <div class="dr-cut-coordinate">
+              <input id="dr-cut-station" type="number" step="any" inputmode="decimal">
+              <input id="dr-cut-range" type="range" step="1" aria-label="Положение разреза от носа, мм">
+            </div>
+            <figure id="dr-cut-preview" aria-label="Поперечный разрез сборки"></figure>
+            <p id="dr-cut-status" role="status"></p>
+            <ol id="dr-cut-parts" aria-label="Номера на чертеже, детали и размеры сечения"></ol>
+          </div>
+        </details>
+        <details class="drawing-exports" id="dr-exports">
+          <summary>Экспорт</summary>
+          <div class="drawing-export-items">
+            <button class="btn btn-ghost btn-sm" id="dr-export">Чертёж · SVG</button>
+            <button class="btn btn-ghost btn-sm" id="dr-project-download" type="button">Проект · JSON</button>
+            <button class="btn btn-ghost btn-sm" id="dr-cross-save" data-min-grade="6">Сечение детали 1:1 · SVG</button>
+            <button class="btn btn-ghost btn-sm" id="dr-mass-list" data-min-grade="8">Ведомость массы · CSV</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="dr-cut-csv" data-min-grade="8">Ведомость разреза · CSV</button>
+            <button class="btn btn-ghost btn-sm" id="dr-export-dxf" data-min-grade="8" title="Развёртка установленных консолей, масштаб 1:1, миллиметры">Крыло · DXF</button>
+            <button class="btn btn-ghost btn-sm" id="dr-print" data-min-grade="8">Чертёж · PDF A3</button>
+            <button class="btn btn-ghost btn-sm" id="dr-section-sheet" data-min-grade="8">Разрез и ведомость · PDF</button>
+          </div>
+          <details class="field" id="dr-engineering-exchange" data-min-grade="8">
+            <summary>Инженерные форматы</summary>
+            <p>В OpenVSP передаются симметричные трапециевидные крылья. Размеры в метрах.</p>
+            <button type="button" class="btn btn-ghost btn-sm" id="dr-export-openvsp">Крылья · VSPScript</button>
+            <small>В пустой папке выполните <code>vspscript -script vzlet-wings.vspscript</code> и откройте полученный VSP3.</small>
+            <div id="dr-openvsp-status" role="status"></div>
+            <div id="dr-tigl-mount"></div>
+          </details>
+        </details>
+        <div class="note" style="margin-top:14px">
+          <span class="dot"></span>
+          <span>Контроль печати — отрезок 100 мм.</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ЛАБОРАТОРИЯ -->
+    <section class="screen lab" id="scr-lab" aria-label="Лаборатория">
+      <div class="labmain">
+        <header class="tunnel-header"><div><p>Аэродинамическая лаборатория</p><h1 id="tunnel-title">Испытание модели</h1></div><span id="tunnel-state" role="status"></span></header>
+        <div class="airflow-tools">
+          <div id="airflow-display" role="group" aria-label="Слои расчётного поля"><button type="button" data-flow-display="smoke" aria-pressed="true">Дым</button><button type="button" data-flow-display="surface" aria-pressed="false">Давление</button><button type="button" data-flow-display="slice" aria-pressed="false">Сечение</button><button type="button" data-flow-display="combined" aria-pressed="false">Все слои</button></div>
+          <details class="airflow-more" data-min-grade="7"><summary>Методы</summary><div><button type="button" data-flow-scope="field" data-min-grade="7">Профиль Жуковского · 2D</button><button type="button" data-flow-scope="lattice" data-min-grade="8">Вязкий поток · Aeolus</button><button type="button" data-flow-scope="profile-polar" data-min-grade="9">Поляра · NeuralFoil</button><button type="button" data-flow-scope="balance" data-min-grade="9">Аэродинамические весы</button></div></details>
+          <label id="airflow-seed-label">Зона дыма<select id="airflow-seed"><option value="volume">Весь объём</option><option value="wing">Вдоль крыла</option><option value="wake">Законцовки и след</option></select></label>
+          <div id="airflow-station-field" hidden><label for="airflow-station">Положение сечения</label><output id="airflow-station-value" for="airflow-station"></output><input id="airflow-station" type="range" min="-100" max="100" step="1" value="35" aria-describedby="airflow-station-help"><small id="airflow-station-help">От левой до правой законцовки</small></div>
+          <label id="airflow-camera-label">Ракурс<select id="airflow-camera"><option value="orbit">Перспектива</option><option value="top">Сверху</option><option value="side">Сбоку</option><option value="front">Спереди</option><option value="rear">Сзади</option></select></label>
+          <div id="airflow-zoom" role="group" aria-label="Масштаб сцены"><button type="button" id="airflow-far" aria-label="Отдалить">−</button><button type="button" id="airflow-near" aria-label="Приблизить">+</button></div>
+          <button type="button" id="airflow-play" aria-pressed="true">Пауза</button>
+          <button type="button" id="lattice-step" hidden>+8 шагов</button>
+          <button type="button" id="lattice-reset-beta" hidden>Убрать скольжение</button>
+        </div>
+        <div class="hud" id="lab-hud"></div>
+          <div class="cvfill" id="airflow-stage">
+            <button type="button" id="lab-pbr-toggle" class="vz-stage-pbr-toggle" style="right:14px;top:10px" aria-pressed="false" title="Переключить в фотореалистичную 3D-камеру аэродинамической трубы с вентилятором и частицами">3D-труба PBR</button>
+            <div id="lab-pbr-host" class="vz-builder-pbr-host" hidden></div>
+            <div class="airflow-pane"><h2 id="airflow-model-heading" hidden>Дым и давление на модели</h2><div class="airflow-viewport"><canvas id="lab-canvas" tabindex="0" aria-label="Дымовые струи вокруг модели"></canvas></div></div>
+            <div class="airflow-pane" id="airflow-section-pane" hidden><h2>Продольное сечение X–Z</h2><div class="airflow-viewport"><canvas id="airflow-section-canvas" tabindex="0" aria-label="Продольное сечение X–Z" aria-describedby="airflow-station-value"></canvas></div></div>
+            <div id="airflow-unavailable" role="status" hidden></div>
+          </div>
+          <div class="airflow-caption" id="airflow-caption"><div><strong id="airflow-object"></strong><small id="airflow-orbit-hint"></small><small id="airflow-probe" aria-live="polite" hidden></small></div><div id="pressure-colorbar" role="img" hidden><span>Коэффициент давления Cₚ</span><i></i><div></div></div><div id="airflow-colorbar" role="img" hidden><span id="airflow-quantity-label">Скорость воздуха, м/с</span><i></i><div id="airflow-scale"></div></div></div>
+      </div>
+      <aside class="labside">
+          <div class="airflow-task"><h2>Условия опыта</h2><p id="airflow-task"></p></div>
+        <div class="field">
+          <div class="field-top"><label for="lab-aoa">Угол атаки</label><output id="lab-aoa-o">4<small>°</small></output></div>
+          <input type="range" id="lab-aoa" min="-8" max="22" step="0.5" value="4">
+        </div>
+        <div class="field">
+          <div class="field-top"><label for="lab-speed">Скорость потока</label><output id="lab-speed-o">12<small>м/с</small></output></div>
+          <input type="range" id="lab-speed" min="3" max="30" step="0.5" value="12">
+        </div>
+        <button class="btn btn-primary tunnel-pin" id="lab-record">Сохранить A</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="lab-balance-pin" hidden>Запомнить сборку A</button>
+        <p class="tunnel-hint">A — сохранённая сборка. B — текущая.</p>
+        <section id="lab-compare" class="tunnel-compare" aria-label="Сравнение версий в трубе" hidden></section>
+        <dialog id="lab-saved-comparison" aria-labelledby="lab-saved-comparison-title"><header><h2 id="lab-saved-comparison-title">Сохранённое сравнение</h2><form method="dialog"><button type="submit">Закрыть</button></form></header><div data-comparison-content></div></dialog>
+        <button type="button" class="btn btn-ghost btn-sm tunnel-edit" data-go="builder">Изменить конструкцию →</button>
+        <button type="button" class="btn btn-ghost tunnel-flight" data-go="uch-dere" data-field-project>Испытать на полигоне <span aria-hidden="true">→</span></button>
+        <div id="lab-records" aria-live="polite"></div>
+        <details class="tunnel-advanced" data-min-grade="7"><summary>Точные настройки и методы</summary>
+        <div class="field" id="lab-foil-field">
+          <label for="lab-foil">Профиль</label>
+          <select id="lab-foil"></select>
+        </div>
+        <div class="field" data-min-grade="8"><label for="lab-density">Плотность воздуха, кг/м³</label><input id="lab-density" type="number" value="1.225" min="0.2" max="1.4" step="0.001"></div>
+        <div class="field" data-min-grade="7"><label for="lab-analysis">Представление</label><select id="lab-analysis"><option value="airplane">Обтекание · весь самолёт</option><option value="pbr-tunnel">Фотореалистичная 3D-труба PBR</option><option value="field" data-min-grade="7">Поле скоростей · профиль Жуковского</option><option value="lattice" data-min-grade="8">Вязкий поток · Aeolus 2D</option><option value="flow">Обтекание · учебная схема</option><option value="profile-polar" data-min-grade="9">Поляра профиля · NeuralFoil</option><option value="polar" data-min-grade="7">Коэффициент подъёмной силы</option><option value="span" data-min-grade="8">Нагрузка по размаху · несущая линия</option><option value="pressure" data-min-grade="7">Давление · профиль Жуковского</option><option value="balance" data-min-grade="9">Аэродинамические весы · вся модель</option></select></div>
+        <div class="field" id="lab-balance-method-field" data-min-grade="9" hidden>
+          <label for="lab-balance-method">Метод расчёта сил и моментов</label>
+          <select id="lab-balance-method"><option value="surface-balance-v1">Отдельные поверхности</option><option value="vortex-surface-balance-v1">Связанная вихревая решётка</option></select>
+        </div>
+        <details class="field" id="airflow-options" data-min-grade="8"><summary>Настройки потока</summary>
+        <label for="airflow-style">Как показать поток</label><select id="airflow-style"><option value="smoke">Дымовые струи</option><option value="both">Линии и движущиеся метки</option><option value="particles">Только метки воздуха</option><option value="lines">Только линии тока</option></select>
+        <label for="airflow-density">Число линий</label><select id="airflow-density"><option value="low">Мало</option><option selected value="normal">Среднее</option><option value="high">Много</option></select>
+        <label for="airflow-panels">Панели на консоль</label><select id="airflow-panels"><option value="auto">Авто</option><option value="6">6</option><option value="12">12</option><option value="24">24</option></select>
+        <label for="airflow-quantity">Цветовая шкала</label><select id="airflow-quantity"><option value="speed">Скорость, м/с</option><option value="ratio">Отношение скорости |v|/U</option></select>
+        <label id="airflow-range-label" for="airflow-range">Диапазон цветов</label><select id="airflow-range"><option value="detail">Малые изменения у модели</option><option value="wide">Широкий диапазон</option></select>
+        <label for="airflow-rate">Замедление движения меток</label><select id="airflow-rate"><option value=".5">В 96 раз</option><option value="1" selected>В 48 раз</option><option value="2">В 24 раза</option></select>
+        </details>
+        <details class="field" data-min-grade="8"><summary>Атмосфера по высоте</summary><label for="lab-altitude">Высота над уровнем моря, м</label><input id="lab-altitude" type="number" min="0" max="10000" step="10" value="0"><button type="button" class="btn btn-ghost btn-sm" id="lab-atmosphere">Рассчитать плотность</button></details>
+        <div class="field" id="lab-trim" hidden></div>
+        <div id="lab-stats"></div>
+        </details>
+        <details id="tunnel-validation" data-min-grade="9"><summary>Сверка с замерами</summary><div id="tunnel-validation-body"></div></details>
+        <details class="tunnel-explain" id="tunnel-explain"><summary>Как рассчитан результат</summary><div class="note" id="lab-note"><span class="dot"></span><span>Расчёт обновляется сразу.</span></div></details>
+        <div id="scheme-legend-title" class="panel-h" style="padding:16px 0 6px;border:0"><b>Легенда</b></div>
+        <div id="lab-legend"></div>
+      </aside>
+    </section>
+
+    <!-- ПОЛЁТ -->
+    <section class="screen lab" id="scr-flight" aria-label="Полёт">
+      <div class="labmain">
+        <div class="hud" id="flight-hud"></div>
+        <div class="cvfill"><canvas id="flight-canvas" aria-label="Полёт модели"></canvas></div>
+        <div class="stage-bottom" style="position:absolute">
+          <button class="btn btn-primary" id="flight-launch">Запустить</button>
+          <button class="btn btn-ghost" id="flight-pause" disabled>Пауза</button><button class="btn btn-ghost" id="flight-reset">Сброс</button>
+          <button class="btn btn-ghost" data-go="uch-dere">Полигон</button>
+          <span class="hint" id="flight-keys">W/S — тангаж · A/D — крен · Q/E — рыскание · Shift — газ</span>
+          <div class="dpad" aria-label="Управление касанием">
+            <button class="dbtn" data-ctl="w" aria-label="Нос вверх">▲</button>
+            <button class="dbtn" data-ctl="s" aria-label="Нос вниз">▼</button>
+            <button class="dbtn" data-ctl="a" aria-label="Крен влево">◀</button>
+            <button class="dbtn" data-ctl="d" aria-label="Крен вправо">▶</button>
+          </div>
+        </div>
+      </div>
+      <aside class="labside">
+        <div class="panel-h" style="padding:0 0 10px;border:0"><b>Условия запуска</b></div>
+        <div class="field">
+          <div class="field-top"><label for="fl-speed">Скорость запуска</label><output id="fl-speed-o">9<small>м/с</small></output></div>
+          <input type="range" id="fl-speed" min="3" max="20" step="0.5" value="9">
+        </div>
+        <div class="field">
+          <div class="field-top"><label for="fl-alt">Высота</label><output id="fl-alt-o">12<small>м</small></output></div>
+          <input type="range" id="fl-alt" min="2" max="60" step="1" value="12">
+        </div>
+        <div class="field">
+          <div class="field-top"><label for="fl-wind">Ветер</label><output id="fl-wind-o">0<small>м/с</small></output></div>
+          <input type="range" id="fl-wind" min="-8" max="8" step="0.5" value="0">
+        </div>
+        <div class="field">
+          <label for="fl-mode">Управление</label>
+          <select id="fl-mode">
+            <option value="free">Свободный полёт (я управляю)</option>
+            <option value="glide">Планирование (без рулей)</option>
+          </select>
+        </div>
+        <div class="flight-journey"><button type="button" data-go="builder">← Изменить самолёт</button><button type="button" data-go="drawing">Открыть чертёж <span aria-hidden="true">→</span></button></div>
+        <div id="flight-stats"></div>
+          <button class="btn btn-ghost btn-sm" id="flight-csv" type="button" hidden>Телеметрия полёта · CSV</button>
+          <div class="field" id="flight-replay-tools" hidden><button type="button" class="btn btn-ghost btn-sm" id="flight-replay">Повтор полёта</button><label for="flight-frame">Время записи, с</label><input id="flight-frame" type="range" min="0" value="0" step="any"><output id="flight-time"></output></div>
+        <div class="note" id="flight-note" style="margin-top:12px"><span class="dot"></span><span>Запустите, чтобы увидеть расчёт.</span></div>
+      </aside>
+    </section>
+
+    <!-- УЧ-ДЕРЕ -->
+    <section class="screen lab" id="scr-uch-dere" aria-label="Полигон">
+      <div class="field-stage" id="field-stage">
+        <canvas id="field-canvas" tabindex="0" aria-label="Трёхмерный авиаполигон"></canvas>
+        <div class="field-overlay">
+          <div class="field-heading">
+            <h1>Полигон</h1>
+            <p id="field-world-region">Уч-Дере · Сочи</p>
+            <p id="field-jam-hud" role="status" hidden></p>
+            <p id="field-thrust-hud" role="status" hidden></p>
+            <output id="field-thrust-reading" aria-label="Команда газа и фактическая тяга" hidden></output>
+            <div id="field-wheel-hud" hidden>
+              <p id="field-wheel-state" role="status"></p>
+              <span id="field-wheel-reading"></span>
+            </div>
+          </div>
+          <div class="field-telemetry" aria-label="Приборы полёта">
+            <div><b id="field-airspeed">0,0</b><span>Скорость, м/с</span></div>
+            <div><b id="field-height">0,0</b><span>Высота, м</span></div>
+            <div><b id="field-range">0,0</b><span>Дальность, м</span></div>
+            <div><b id="field-time">0,0</b><span>Время, с</span></div>
+          </div>
+        </div>
+        <div class="field-load" id="field-load" role="status">Загрузка полигона…</div>
+        <div class="field-stage-bottom">
+          <div class="field-map-controls" id="field-map-controls" role="group" aria-label="Навигация по карте" hidden>
+            <button type="button" id="field-map-far" aria-label="Уменьшить масштаб карты">−</button>
+            <button type="button" id="field-map-near" aria-label="Увеличить масштаб карты">+</button>
+            <button type="button" id="field-map-tilt" aria-pressed="false">Наклон</button>
+            <button type="button" id="field-map-follow">К самолёту</button>
+            <output id="field-map-scale" aria-label="Ширина карты"></output>
+          </div>
+          <div class="field-controls">
+            <button class="btn btn-primary" id="field-launch" disabled>Начать полёт</button>
+            <button class="btn field-ghost" id="field-reset" disabled>Сброс</button>
+            <div id="field-throttle-control" class="field-throttle-control" hidden>
+              <label for="field-throttle">Газ</label>
+              <input type="range" id="field-throttle" name="throttle" min="0" max="100" step="1" value="0" aria-valuetext="0 %" title="Клавиша = увеличивает газ, − уменьшает. Удерживайте Shift для полного газа.">
+              <output for="field-throttle" id="field-throttle-value" aria-live="off">0 %</output>
+            </div>
+            <span id="field-windscreen" class="field-windscreen" aria-label="Текущий ветер">Ветер · 2,0 м/с</span>
+          </div>
+          <div class="field-camera" role="group" aria-label="Камера">
+            <button type="button" data-field-camera="chase" aria-pressed="false">За моделью</button>
+            <button type="button" data-field-camera="fpv" aria-pressed="false">От первого лица</button>
+            <button type="button" data-field-camera="pilot" aria-pressed="false">С земли</button>
+            <details class="field-camera-more" id="field-camera-more">
+              <summary>Камеры</summary>
+              <div class="field-camera-options">
+                <button type="button" data-field-camera="overview" aria-pressed="false">Сверху</button>
+                <button type="button" data-field-camera="meadow" aria-pressed="true">На поляне</button>
+                <button type="button" data-field-camera="roadside" aria-pressed="false">У дороги</button>
+              </div>
+            </details>
+            <button class="field-fullscreen" id="field-fullscreen" type="button" aria-label="Полный экран" title="Полный экран" aria-pressed="false" hidden>
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4"/>
+              </svg>
+            </button>
+          </div>
+          <div class="field-touch" role="group" aria-label="Управление касанием">
+            <button type="button" data-field-key="pitchUp" aria-label="Нос вверх">↑</button>
+            <button type="button" data-field-key="pitchDown" aria-label="Нос вниз">↓</button>
+            <button type="button" data-field-key="rollLeft" aria-label="Крен влево">←</button>
+            <button type="button" data-field-key="rollRight" aria-label="Крен вправо">→</button>
+            <button type="button" data-field-key="yawLeft" aria-label="Руль влево">Q</button>
+            <button type="button" data-field-key="yawRight" aria-label="Руль вправо">E</button>
+            <button type="button" data-field-key="power" aria-label="Полный газ, пока удерживаете" title="Удерживайте для полного газа">Газ</button>
+          </div>
+        </div>
+      </div>
+      <aside class="labside field-panel" aria-label="Настройки авиаполигона">
+        <div class="field-panel-heading"><h2>Полёт</h2><a href="#flight" data-go="flight">Тренажёр</a></div>
+        <a class="btn btn-ghost btn-sm" href="#drawing" data-go="drawing">Открыть чертёж проекта</a>
+        <div class="field">
+          <p id="field-replay-model" class="field-replay-model" hidden></p>
+          <label for="field-model" id="field-model-label">Авиамодель</label>
+          <select id="field-model">
+            <option value="project">Текущая сборка</option>
+            <option value="trainer">Учебный мотопланер</option>
+            <option value="glider">Планер «Поиск»</option>
+            <option value="long">Дальний планер</option>
+            <option value="control-lab">Учебный У-83</option>
+          </select>
+          <p class="hint" id="field-drive-note" hidden></p>
+          <p class="hint" id="field-gear-note" hidden></p>
+          <p id="field-wiring" class="field-wiring" hidden></p>
+          <dl id="field-linkage" class="field-linkage" aria-label="Рулевые приводы" hidden></dl>
+        </div>
+        <div class="field field-split">
+          <label for="field-mode">Режим<select id="field-mode">
+            <option value="free">Свободный полёт</option>
+            <option value="range">Турнир · дальность</option>
+            <option value="landing">Турнир · посадка</option>
+          </select></label>
+          <label for="field-start">Старт<select id="field-start">
+            <option value="roll">С полосы</option>
+            <option value="hand">С руки</option>
+            <option value="air">Из воздуха</option>
+          </select></label>
+        </div>
+        <div class="field" id="field-altitude-row" hidden>
+          <div class="field-top"><label for="field-altitude">Высота старта</label><output id="field-altitude-out" for="field-altitude">18 м</output></div>
+          <input type="range" id="field-altitude" min="5" max="55" value="18">
+        </div>
+        <div class="field-config">
+          <div class="field">
+            <div class="field-top"><label for="field-wind">Ветер</label><output id="field-wind-out" for="field-wind">2,0 м/с</output></div>
+            <input type="range" id="field-wind" min="0" max="10" step="0.5" value="2">
+          </div>
+          <div class="field">
+            <div class="field-top"><label for="field-bearing" title="Азимут, куда дует ветер. Север — 0°">Азимут потока</label><output id="field-bearing-out" for="field-bearing">295°</output></div>
+            <input type="range" id="field-bearing" min="0" max="359" value="295">
+          </div>
+          <div class="field">
+            <div class="field-top"><label for="field-gust">Порывы</label><output id="field-gust-out" for="field-gust">0,8 м/с</output></div>
+            <input type="range" id="field-gust" min="0" max="5" step="0.2" value="0.8">
+          </div>
+          <div class="field">
+            <div class="field-top"><label for="field-light">Время суток</label><output id="field-light-out" for="field-light">15:30</output></div>
+            <input type="range" id="field-light" min="0" max="23.75" step="0.25" value="15.5">
+          </div>
+        </div>
+        <p class="field-status" id="field-status" role="status">Меняйте газ ползунком или клавишами = и −. Удерживайте Shift для полного газа. W поднимает нос, S опускает. A/D — крен, Q/E — руль направления.</p>
+        <p class="hint" id="field-contact" hidden></p>
+        <div id="field-leaderboard" hidden>
+          <h3>Результаты на этом устройстве</h3>
+          <ol id="field-scores"></ol>
+        </div>
+        <details id="field-thrust-loss">
+          <summary>Потеря тяги</summary>
+          <p class="hint" id="field-thrust-note" hidden></p>
+          <button type="button" class="btn btn-ghost" id="field-thrust-demo" hidden>Выбрать учебный мотопланер</button>
+          <div id="field-thrust-controls" hidden>
+            <div class="field">
+              <label for="field-thrust-remaining">Остаточная тяга</label>
+              <select id="field-thrust-remaining">
+                <option value="0.75">75 %</option>
+                <option value="0.5" selected>50 %</option>
+                <option value="0.25">25 %</option>
+                <option value="0">0 % · мотор отключится</option>
+              </select>
+            </div>
+            <div class="field">
+              <div class="field-top"><label for="field-thrust-time">Время в воздухе до отказа</label><output id="field-thrust-time-out" for="field-thrust-time">1,0 с</output></div>
+              <input id="field-thrust-time" type="range" min="0.2" max="20" step="0.1" value="1">
+            </div>
+            <label class="field-experiment-manual"><input id="field-thrust-manual" type="checkbox"> Включить в ручном полёте</label>
+            <button type="button" class="btn btn-ghost" id="field-thrust-compare">Сравнить с исправным мотором</button>
+            <p class="hint">В сравнении обе модели стартуют из воздуха с командой газа 100 %. Тяга уменьшается только в полёте Б.</p>
+          </div>
+          <div id="field-thrust-result" hidden></div>
+        </details>
+        <details id="field-jam">
+          <summary>Заклинивание руля</summary>
+          <p class="hint" id="field-jam-note" hidden></p>
+          <button type="button" class="btn btn-ghost" id="field-jam-demo" hidden>Выбрать учебный У-83</button>
+          <div id="field-jam-controls" hidden>
+            <div class="field">
+              <label for="field-jam-axis">Что заклинит</label>
+              <select id="field-jam-axis"></select>
+            </div>
+            <div class="field">
+              <div class="field-top"><label for="field-jam-time">Время от старта</label><output id="field-jam-time-out" for="field-jam-time">0,8 с</output></div>
+              <input id="field-jam-time" type="range" min="0.2" max="20" step="0.1" value="0.8">
+            </div>
+            <label class="field-experiment-manual"><input id="field-jam-manual" type="checkbox"> Включить в ручном полёте</label>
+            <button type="button" class="btn btn-ghost" id="field-jam-compare">Сравнить с исправным</button>
+            <p class="hint">В опыте обе модели получают одинаковые команды. В момент отказа команда меняет знак.</p>
+          </div>
+          <div id="field-jam-result" hidden></div>
+        </details>
+        <details id="field-controller">
+          <summary>Геймпад и USB-пульт</summary>
+          <p class="hint">Подключите устройство и нажмите на нём кнопку. USB-пульт должен работать в режиме игрового контроллера.</p>
+          <label for="field-pad-device">Устройство</label>
+          <select id="field-pad-device"><option value="">Клавиатура и касание</option></select>
+          <p class="hint" id="field-pad-status" role="status"></p>
+          <div id="field-pad-settings" hidden>
+            <div id="field-pad-axes"></div>
+            <button type="button" class="btn btn-ghost" id="field-pad-calibrate">Калибровать</button>
+            <button type="button" class="btn btn-primary" id="field-pad-enable" disabled>Включить управление</button>
+          </div>
+        </details>
+        <details id="field-recorder">
+          <summary>Запись и повтор полёта</summary>
+          <p class="hint" id="field-record-status" role="status">Запись начнётся при запуске модели.</p>
+          <button class="btn btn-ghost" id="field-stop-record" hidden>Завершить полёт</button>
+          <input type="file" accept=".json,application/json" id="field-record-file" hidden>
+          <button class="btn btn-ghost" id="field-open-record">Открыть запись JSON</button>
+          <div id="field-record-tools" hidden>
+            <label for="field-record-select">Записанный полёт</label>
+            <select id="field-record-select"></select>
+            <div class="field">
+              <div class="field-top"><label for="field-seek">Время повтора</label><output id="field-seek-time" for="field-seek"></output></div>
+              <input id="field-seek" type="range" min="0" max="0" step="1" value="0">
+            </div>
+            <button class="btn btn-ghost" id="field-replay">Воспроизвести</button>
+            <button type="button" class="btn btn-ghost" id="field-wheel-seek" hidden>К наезду на камень</button>
+            <button class="btn btn-ghost" id="field-recalculate">Пересчитать</button>
+            <button class="btn btn-ghost" id="field-export-record">Скачать JSON</button>
+          </div>
+        </details>
+        <details id="field-compare">
+          <summary>Сравнение траекторий</summary>
+          <div class="field">
+            <label for="field-model-b">Модель Б</label>
+            <select id="field-model-b">
+              <option value="glider">Планер «Поиск»</option>
+              <option value="long">Дальний планер</option>
+              <option value="trainer">Учебный мотопланер</option>
+              <option value="reference" disabled>Снимок из конструктора</option>
+            </select>
+          </div>
+          <button class="btn btn-ghost" id="field-save-reference">Сохранить проект как Б</button>
+          <button class="btn btn-ghost" id="field-compare-run" disabled>Сравнить А и Б</button>
+          <p class="hint">Одинаковый запуск из воздуха. Обе модели планируют без управления.</p>
+          <div id="field-comparison" hidden></div>
+        </details>
+        <details class="field-comparison" id="field-jsbsim"><summary>Балласт и высота · JSBSim</summary></details>
+        <label class="field-detail"><input id="field-detail" type="checkbox" checked> Тени на земле</label>
+        <details class="field-credits">
+          <summary>Источники сцены</summary>
+          <p class="field-credits-school86">Учебная схема. Дороги и контуры местности © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors (ODbL 1.0)</a>. Высоты <a href="https://www.opentopodata.org/datasets/srtm/" target="_blank" rel="noopener">SRTM 30 м, OpenTopoData</a>.</p>
+          <p class="field-credits-school86">HDR-небо Greg Zaal и Jarod Guest, CC0. <a href="https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky" target="_blank" rel="noopener">Kloofendal 48d Partly Cloudy (Pure Sky)</a>.</p>
+        </details>
+      </aside>
+    </section>
+
+    <!-- РАЗБОР -->
+    <section class="screen breakdown" id="scr-breakdown" aria-label="Что если убрать">
+      <div class="bd-list scroll" id="bd-list"></div>
+      <div class="labmain">
+        <div class="hud" id="bd-hud"></div>
+        <div class="cvfill"><canvas id="bd-canvas" aria-label="Результат удаления детали"></canvas></div>
+        <div class="stage-bottom" style="position:absolute">
+          <button class="btn btn-primary" id="bd-run">Проверить</button>
+          <button class="btn btn-ghost" id="bd-restore">Вернуть всё</button>
+          <span class="hint" id="bd-hint">Снимите деталь слева и нажмите «Проверить».</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ЛЕКЦИИ -->
+    <section class="screen lessons" id="scr-lessons" aria-label="Занятия">
+      <div class="lesson-list scroll" id="lesson-list"></div>
+      <div class="lesson-view scroll" id="lesson-view"></div>
+    </section>
+
+    <!-- БУМАЖНЫЕ САМОЛЁТЫ -->
+    <section class="screen" id="scr-paper-planes" aria-label="Бумажные самолёты"></section>
+
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog id="library-dialog" aria-labelledby="library-title">
+  <header><h2 id="library-title">Библиотека самолётов</h2><button id="library-close" type="button">Закрыть</button></header>
+  <div class="library-controls"><button id="library-installed" type="button" hidden>Установленный каталог</button><label class="library-folder-button">Открыть папку<input id="library-folder" type="file" webkitdirectory multiple></label>
+    <label>Поиск по названию<input id="library-search" type="search" placeholder="Например, Cessna"></label>
+    <label>Самолёт<select id="library-aircraft"></select></label><button id="library-load" disabled>Открыть модель</button><span id="library-count"></span></div>
+  <div id="library-project" hidden><button id="library-create-project" type="button">Создать учебный проект</button><p id="library-project-caption"></p></div>
+  <p class="library-project-error" id="library-project-error" role="status"></p>
+  <div class="library-study">
+    <div class="library-model">
+      <div id="library-explode-control" hidden><label for="library-explode-range">Разнесение узлов</label><input id="library-explode-range" type="range" min="0" max="100" step="5" value="0"><output id="library-explode-value" for="library-explode-range">0%</output><button id="library-explode-toggle" type="button">Разнести</button></div>
+      <div id="library-viewport"></div>
+      <section id="library-selection" aria-label="Выбранный узел" hidden><p id="library-selection-name" role="status"></p><button id="library-selection-only" type="button">Изолировать</button><button id="library-selection-clear" type="button">Снять выделение</button><button id="library-node-project" type="button" hidden>Создать проект с контуром</button></section>
+      <p class="library-project-error" id="library-node-project-error" role="status"></p>
+      <section id="library-measures" aria-label="Габариты сетки" hidden>
+        <div class="library-measure-head"><div><h3 id="library-measure-title">Габариты сетки</h3><p id="library-measure-scope"></p></div><button id="library-measure-csv" type="button">Скачать CSV</button></div>
+        <p id="library-explode-measure-note" hidden>Габариты указаны без разнесения узлов.</p>
+        <dl id="library-measure-values"></dl>
+      </section>
+    </div>
+    <aside><section id="library-mechanisms" hidden aria-label="Узлы и движения"></section><h3>Узлы самолёта</h3><label>Показать группу<select id="library-step"></select></label>
+    <div class="library-nav"><button id="library-step-prev" type="button" aria-label="Предыдущая группа">←</button><button id="library-step-next" type="button" aria-label="Следующая группа">→</button><button id="library-show-all" type="button">Вся модель</button></div>
+    <div id="library-part-filter" hidden><label for="library-part-query">Поиск по узлам</label><input id="library-part-query" type="search" placeholder="Название детали или группы"><p id="library-part-matches" role="status" hidden></p></div>
+    <div id="library-layers"></div></aside>
+  </div>
+  <p id="library-status" role="status">Выберите папку распакованной библиотеки. Для собственных моделей подойдёт папка с файлами GLB.</p>
+  <div id="library-source" hidden></div>
+</dialog>
+
+</body>
+</html>

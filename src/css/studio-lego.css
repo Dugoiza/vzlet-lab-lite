@@ -1,0 +1,553 @@
+/* ВЗЛЁТ LAB · Сборка · Блоки («как LEGO») и панель «Полетит ли?» */
+
+#scr-builder[data-editor="assembly"] .insp-tabs {
+  padding-bottom: 10px;
+}
+
+.lego-workspace {
+  display: grid;
+  gap: 16px;
+}
+
+.lego-top-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lego-lead {
+  margin: 0;
+  font: 450 12.5px/1.45 var(--font);
+  color: #465348;
+}
+
+.lego-sound-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 4px 9px;
+  border: 1px solid var(--line, #dcded6);
+  border-radius: 6px;
+  background: #fff;
+  color: #364338;
+  font: 550 12px/1 var(--font);
+  cursor: pointer;
+}
+
+.lego-sound-btn:hover {
+  background: #eef2eb;
+  border-color: #aeb8aa;
+}
+
+.lego-sound-btn[aria-pressed="true"] {
+  background: #eff3ec;
+  border-color: #9eb09b;
+  color: #212c23;
+}
+
+/* ---- Панель «Полетит ли?» ---- */
+.lego-flight-card {
+  display: grid;
+  gap: 10px;
+  padding: 12px 13px;
+  border: 1px solid #c6d0c2;
+  border-radius: 10px;
+  background: #f5f7f2;
+  color: #212a22;
+}
+
+.lego-flight-card[data-status="ready"] {
+  border-color: #b7cfb4;
+  background: #eff6ec;
+}
+
+.lego-flight-card[data-status="warn"] {
+  border-color: #e1be99;
+  background: #fcf4ea;
+}
+
+.lego-flight-card[data-status="grounded"] {
+  border-color: #deb2a8;
+  background: #fcf1ee;
+}
+
+.lego-flight-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.lego-flight-badge {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border: 1px solid rgba(36, 44, 38, 0.14);
+  color: #2c5e3b;
+}
+
+.lego-flight-card[data-status="warn"] .lego-flight-badge {
+  color: #9e4c17;
+}
+
+.lego-flight-card[data-status="grounded"] .lego-flight-badge {
+  color: #a62b22;
+}
+
+.lego-flight-head h3 {
+  margin: 0;
+  font: 660 15px/1.25 var(--font);
+  letter-spacing: -0.02em;
+  color: #1d251e;
+}
+
+.lego-flight-head p {
+  margin: 4px 0 0;
+  font: 460 12.5px/1.45 var(--font);
+  color: #364338;
+}
+
+.lego-flight-checks {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0 0;
+  border-top: 1px solid rgba(36, 44, 38, 0.1);
+  display: grid;
+  gap: 5px;
+}
+
+.lego-flight-checks li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+  font: 500 12px/1.35 var(--font);
+  color: #2f3b31;
+}
+
+.lego-check-mark {
+  display: grid;
+  place-items: center;
+  color: #2b6b3f;
+}
+
+.lego-flight-checks li[data-ok="false"] .lego-check-mark {
+  color: #b4471b;
+}
+
+.lego-check-val {
+  font: 600 12px/1.2 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: #1f2820;
+}
+
+.lego-flight-checks li[data-ok="false"] .lego-check-val {
+  color: #933616;
+}
+
+/* ---- Задания сборки ---- */
+.lego-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.lego-section-head h3 {
+  margin: 0;
+  font: 650 14px/1.25 var(--font);
+  letter-spacing: -0.02em;
+  color: #202821;
+}
+
+.lego-section-head span {
+  font: 550 11.5px/1.2 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: #556156;
+}
+
+.lego-mission-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.lego-mission-tabs button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 48px;
+  padding: 7px 9px;
+  border: 1px solid var(--line, #dcded6);
+  border-radius: 8px;
+  background: #fff;
+  color: #283329;
+  text-align: left;
+  cursor: pointer;
+}
+
+.lego-mission-tabs button:hover {
+  background: #f3f4ed;
+  border-color: #b9c1b5;
+}
+
+.lego-mission-tabs button[aria-pressed="true"] {
+  background: #242c26;
+  border-color: #242c26;
+  color: #fff;
+}
+
+.lego-m-title {
+  font: 600 12px/1.25 var(--font);
+}
+
+.lego-m-count {
+  font: 550 11px/1 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: #5b675c;
+}
+
+.lego-mission-tabs button[aria-pressed="true"] .lego-m-count {
+  color: #d7e2d8;
+}
+
+.lego-mission-tabs button[data-done="true"]:not([aria-pressed="true"]) {
+  border-color: #a9c7a8;
+  background: #f1f7ef;
+}
+
+.lego-mission-tabs button[data-done="true"]:not([aria-pressed="true"]) .lego-m-count {
+  color: #2b673c;
+}
+
+.lego-mission-card {
+  padding: 10px 11px;
+  border: 1px solid var(--line, #dcded6);
+  border-radius: 8px;
+  background: #fafaf5;
+}
+
+.lego-mission-card[data-done="true"] {
+  border-color: #b7cfb4;
+  background: #eff6ec;
+}
+
+.lego-mission-goal {
+  margin: 0 0 8px;
+  font: 500 12px/1.4 var(--font);
+  color: #465348;
+}
+
+.lego-mission-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 5px;
+}
+
+.lego-mission-steps li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font: 500 12px/1.35 var(--font);
+  color: #3a463c;
+}
+
+.lego-mission-steps li[data-done="true"] {
+  color: #23492e;
+}
+
+.lego-step-dot {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid #b6c0b3;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+
+.lego-mission-steps li[data-done="true"] .lego-step-dot {
+  border-color: #2f6e42;
+  background: #2f6e42;
+}
+
+/* ---- Палитра блоков-деталей ---- */
+.lego-palette {
+  display: grid;
+  gap: 8px;
+}
+
+.lego-block {
+  border: 1px solid #d5d8ce;
+  border-radius: 10px;
+  background: #fff;
+  padding: 8px 10px;
+  display: grid;
+  gap: 8px;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.lego-block:hover {
+  border-color: #aeb7aa;
+}
+
+.lego-block[data-selected="true"] {
+  border-color: #E8590C;
+  background: #fdf6f0;
+}
+
+.lego-block[draggable="true"] {
+  cursor: grab;
+}
+
+.lego-block[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+.lego-block-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lego-block-select {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 2px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+
+.lego-block-icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: #f2f2ea;
+  color: #2d382e;
+}
+
+.lego-block[data-installed="true"] .lego-block-icon {
+  background: #e8efe4;
+  color: #223b29;
+}
+
+.lego-block[data-selected="true"] .lego-block-icon {
+  background: #fbe4d5;
+  color: #a84210;
+}
+
+.lego-block-info {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.lego-block-name {
+  font: 610 13px/1.25 var(--font);
+  color: #1f2720;
+  overflow-wrap: anywhere;
+}
+
+.lego-block-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.lego-status {
+  padding: 1px 6px;
+  border-radius: 999px;
+  font: 550 11px/1.35 var(--font);
+  background: #eff0e8;
+  color: #525d52;
+}
+
+.lego-status[data-on="true"] {
+  background: #e2efe1;
+  color: #215230;
+}
+
+.lego-mass {
+  font: 550 11.5px/1.2 var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: #536054;
+}
+
+.lego-block-actions {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.lego-drag-tip {
+  color: #7c867b;
+  display: grid;
+  place-items: center;
+}
+
+.lego-toggle-btn {
+  min-height: 34px;
+  min-width: 82px;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid #242c26;
+  background: #242c26;
+  color: #fff;
+  font: 580 12px/1.15 var(--font);
+  cursor: pointer;
+}
+
+.lego-toggle-btn:hover {
+  background: #38483c;
+  border-color: #38483c;
+}
+
+.lego-toggle-btn[aria-pressed="true"] {
+  background: #fff;
+  color: #242c26;
+  border-color: #c2c8bd;
+}
+
+.lego-toggle-btn[aria-pressed="true"]:hover {
+  background: #f5ebe6;
+  border-color: #c9866d;
+  color: #8f3514;
+}
+
+.lego-skin-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.lego-skin-pills button {
+  min-height: 30px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #c7ccc1;
+  background: #fff;
+  color: #2b362c;
+  font: 550 11.5px/1.1 var(--font);
+  cursor: pointer;
+}
+
+.lego-skin-pills button[aria-pressed="true"] {
+  background: #242c26;
+  border-color: #242c26;
+  color: #fff;
+}
+
+.lego-ballast-tune {
+  display: grid;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #e5e7de;
+}
+
+.lego-ballast-presets {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.lego-ballast-presets button {
+  min-height: 30px;
+  border-radius: 6px;
+  border: 1px solid #c7ccc1;
+  background: #fff;
+  color: #283329;
+  font: 600 12px/1 var(--mono);
+  cursor: pointer;
+}
+
+.lego-ballast-presets button[aria-pressed="true"] {
+  background: #242c26;
+  border-color: #242c26;
+  color: #fff;
+}
+
+.lego-ballast-pos {
+  display: grid;
+  gap: 4px;
+  font: 500 12px/1.3 var(--font);
+  color: #3d493e;
+}
+
+.lego-ballast-pos b {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.lego-custom-btn {
+  margin-top: 10px;
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px dashed #9da89a;
+  border-radius: 8px;
+  background: #fafaf5;
+  color: #242c26;
+  font: 600 13px/1.2 var(--font);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.lego-custom-btn span:nth-child(2) {
+  margin-right: auto;
+}
+
+.lego-custom-btn:hover {
+  background: #f0f2ea;
+  border-color: #242c26;
+  border-style: solid;
+}
+
+@media (pointer: coarse), (max-width: 760px) {
+  .lego-sound-btn,
+  .lego-toggle-btn,
+  .lego-skin-pills button,
+  .lego-ballast-presets button,
+  .lego-custom-btn {
+    min-height: 42px;
+  }
+  .lego-mission-tabs button {
+    min-height: 52px;
+  }
+  .lego-drag-tip {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lego-block {
+    transition: none;
+  }
+}

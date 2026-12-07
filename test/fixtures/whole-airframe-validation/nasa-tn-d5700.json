@@ -1,0 +1,447 @@
+{
+  "source": {
+    "report": "NASA TN D-5700",
+    "title": "Full-Scale Wind-Tunnel Investigation of the Static Longitudinal and Lateral Characteristics of a Light Single-Engine Airplane",
+    "authors": [
+      "Marvin P. Fink",
+      "Delma C. Freeman, Jr.",
+      "H. Douglas Greer"
+    ],
+    "year": 1970,
+    "recordUrl": "https://ntrs.nasa.gov/citations/19700013310",
+    "pdfUrl": "https://ntrs.nasa.gov/api/citations/19700013310/downloads/19700013310.pdf",
+    "pdfSha256": "26e4b9c768296ec49c572582603a82e0b57a15a307127b04185b2252c29edd6b"
+  },
+  "geometry": {
+    "airfoil": "modified NACA 64₂A215, trailing-edge cusp faired out",
+    "spanFt": 35.98,
+    "areaFt2": 178,
+    "macFt": 5,
+    "aspectRatio": 7.3,
+    "macConstruction": "outboard wing leading edge projected through fuselage",
+    "wingTipChordFt": 3.25,
+    "wingIncidenceDeg": 2,
+    "wingDihedralDeg": 5,
+    "leftTipIncidenceRelativeRootDeg": 1,
+    "rightTipIncidenceRelativeRootDeg": null,
+    "wingRootChordFt": null,
+    "tailSpanFt": 12.5,
+    "tailRootChordFt": 3.4,
+    "tailTipChordFt": 1.75,
+    "tailType": "all-moving horizontal tail with geared trailing-edge tab",
+    "tabToTailDeflectionRatio": 1.5,
+    "tailAirfoil": null,
+    "tailAreaFt2": null,
+    "tailAerodynamicCenter": null,
+    "lengthFt": 25.28,
+    "maximumTakeoffWeightLbf": 3100,
+    "propellerDiameterFt": 6.42,
+    "thrustAxisDownDeg": 2.75,
+    "thrustAxisRightDeg": 3,
+    "momentCenter": {
+      "station": 85,
+      "aftOfStationZeroFt": 7.08,
+      "belowReferenceLineFt": 1,
+      "macFraction": 0.1,
+      "aftOfProjectedMacLEFt": 0.5
+    },
+    "figure2": {
+      "printedPage": 11,
+      "pdfPage": 13,
+      "pageSizePx": [
+        1531,
+        1916
+      ],
+      "renderDpi": 180,
+      "pageSha256": "b18b2d86c3c23d6fcb6b76902882a92ddf1835b539f7e886c38ee4abbc138be4",
+      "planPx": {
+        "momentCenter": [
+          650.5,
+          655.5
+        ],
+        "tailRootLE": [
+          995,
+          658
+        ],
+        "tailRootTE": [
+          1084,
+          658
+        ],
+        "tailTipLE": [
+          1030,
+          816
+        ],
+        "tailTipTE": [
+          1076,
+          816
+        ]
+      },
+      "sidePx": {
+        "nose": [
+          439.5,
+          1491
+        ],
+        "aftLimit": [
+          1095.5,
+          1349
+        ],
+        "stationZero": [
+          468.5,
+          1491
+        ],
+        "momentCenter": [
+          651.5,
+          1517.5
+        ],
+        "referenceLine": [
+          650,
+          1491.5
+        ],
+        "wingRootLE": [
+          607,
+          1524
+        ],
+        "wingRootTE": [
+          792,
+          1531
+        ],
+        "tailLE": [
+          998,
+          1475
+        ],
+        "tailTE": [
+          1081,
+          1474
+        ]
+      },
+      "estimatedReadingHalfWidthPx": 3,
+      "note": "Scaled drawing estimates. Root/tip planform x coordinates follow the dimension extension lines. The tip is rounded. The side-view wing root silhouette includes the inboard glove. Edge midpoints, apparent section angles and buried root geometry are approximate."
+    }
+  },
+  "conditions": {
+    "facility": "Langley full-scale tunnel",
+    "configuration": "full-scale light single-engine low-wing monoplane; wing, fuselage and empennage installed",
+    "flapDeg": 0,
+    "landingGear": "up",
+    "propeller": "removed",
+    "velocityFtS": 93,
+    "velocityApproximate": true,
+    "reynolds": 2960000,
+    "reynoldsApproximate": true,
+    "alphaBasis": "angle of attack of the fuselage reference line, degrees",
+    "sideslipDeg": null,
+    "sideslipNote": "The longitudinal series is interpreted in the symmetry plane; Figure 4 does not label a numerical sideslip.",
+    "tailIncidenceDeg": null,
+    "tabDeflectionDeg": null,
+    "trimState": null,
+    "aileronDeflectionDeg": null,
+    "rudderDeflectionDeg": null,
+    "densityKgM3": null,
+    "dynamicPressurePa": null,
+    "temperatureK": null,
+    "surfaceTransition": null,
+    "instrumentUncertainty": null,
+    "flightMassKg": null,
+    "flightCg": null,
+    "corrections": [
+      "airstream misalignment",
+      "horizontal buoyancy",
+      "mounting strut tares",
+      "jet boundary"
+    ]
+  },
+  "digitization": {
+    "figure": 4,
+    "pdfPage": 15,
+    "printedPage": 13,
+    "renderDpi": 180,
+    "pageSizePx": [
+      1551,
+      1987
+    ],
+    "pageSha256": "8ac0c5cdac5d3a6cf6667a47489970954ba12056274d02bcb7f3b7722ff65f8c",
+    "marker": "open circle, zero flap",
+    "pixels": "zero-based pixel centers from the upper-left of the unrotated full page, x positive right, y positive down",
+    "cornerOrder": [
+      "topLeft",
+      "topRight",
+      "bottomLeft",
+      "bottomRight"
+    ],
+    "calibration": "inverse bilinear interpolation over calibrated major grid intersections",
+    "plots": {
+      "forces": {
+        "coefficients": [
+          "cl",
+          "cd"
+        ],
+        "alphaRangeDeg": [
+          -5,
+          10
+        ],
+        "coefficientRange": [
+          -0.2,
+          1.6
+        ],
+        "cornersPx": [
+          [
+            211.63,
+            535.28
+          ],
+          [
+            524.39,
+            534.97
+          ],
+          [
+            214.96,
+            1468.4
+          ],
+          [
+            527.14,
+            1468.52
+          ]
+        ]
+      },
+      "moment": {
+        "coefficients": [
+          "cm"
+        ],
+        "alphaRangeDeg": [
+          -5,
+          10
+        ],
+        "coefficientRange": [
+          -0.5,
+          0.5
+        ],
+        "cornersPx": [
+          [
+            210,
+            224.25
+          ],
+          [
+            522.74,
+            224.12
+          ],
+          [
+            210.79,
+            431
+          ],
+          [
+            523.54,
+            430.91
+          ]
+        ]
+      }
+    },
+    "ordinateDefinition": {
+      "cl": "lift / (q S), positive upward in stability axes",
+      "cd": "drag / (q S), positive aft in stability axes",
+      "cm": "pitching moment / (q S MAC), positive nose-up, about the published moment center"
+    },
+    "markerCenterMethod": "Open ring center from local radial intensity contrast; independent x/y center for each coefficient. Retain centers to 0.01 pixel as calculation inputs.",
+    "rounding": {
+      "alphaDeg": 0.01,
+      "coefficient": 0.0001
+    },
+    "readingHalfWidthPx": 3,
+    "readingHalfWidth": {
+      "alphaDeg": 0.15,
+      "cl": 0.006,
+      "cd": 0.006,
+      "cm": 0.015
+    },
+    "readingHalfWidthMeaning": "Conservative graph-reading allowance for marker centers, line thickness, scan deformation and output rounding. Instrument and wind-tunnel uncertainty were not quantified for these data."
+  },
+  "points": [
+    {
+      "nominalAlphaDeg": -4,
+      "cl": {
+        "alphaDeg": -4.01,
+        "value": -0.0701,
+        "pixel": [
+          235.36,
+          1401.07
+        ]
+      },
+      "cd": {
+        "alphaDeg": -4.0,
+        "value": 0.0304,
+        "pixel": [
+          235.35,
+          1348.95
+        ]
+      },
+      "cm": {
+        "alphaDeg": -4.01,
+        "value": 0.0898,
+        "pixel": [
+          230.9,
+          309.06
+        ]
+      }
+    },
+    {
+      "nominalAlphaDeg": -2,
+      "cl": {
+        "alphaDeg": -1.97,
+        "value": 0.0976,
+        "pixel": [
+          277.44,
+          1314.15
+        ]
+      },
+      "cd": {
+        "alphaDeg": -2.0,
+        "value": 0.0265,
+        "pixel": [
+          277.07,
+          1350.99
+        ]
+      },
+      "cm": {
+        "alphaDeg": -1.96,
+        "value": 0.0419,
+        "pixel": [
+          273.78,
+          318.93
+        ]
+      }
+    },
+    {
+      "nominalAlphaDeg": 0,
+      "cl": {
+        "alphaDeg": 0.03,
+        "value": 0.2623,
+        "pixel": [
+          318.83,
+          1228.75
+        ]
+      },
+      "cd": {
+        "alphaDeg": -0.03,
+        "value": 0.0288,
+        "pixel": [
+          318.04,
+          1349.79
+        ]
+      },
+      "cm": {
+        "alphaDeg": 0.04,
+        "value": 0.0087,
+        "pixel": [
+          315.55,
+          325.79
+        ]
+      }
+    },
+    {
+      "nominalAlphaDeg": 2,
+      "cl": {
+        "alphaDeg": 2.03,
+        "value": 0.4232,
+        "pixel": [
+          360.21,
+          1145.34
+        ]
+      },
+      "cd": {
+        "alphaDeg": 1.98,
+        "value": 0.0358,
+        "pixel": [
+          359.83,
+          1346.17
+        ]
+      },
+      "cm": {
+        "alphaDeg": 2.03,
+        "value": -0.0378,
+        "pixel": [
+          357,
+          335.38
+        ]
+      }
+    },
+    {
+      "nominalAlphaDeg": 4,
+      "cl": {
+        "alphaDeg": 4.05,
+        "value": 0.5776,
+        "pixel": [
+          401.98,
+          1065.26
+        ]
+      },
+      "cd": {
+        "alphaDeg": 3.98,
+        "value": 0.0419,
+        "pixel": [
+          401.45,
+          1343.06
+        ]
+      },
+      "cm": {
+        "alphaDeg": 3.99,
+        "value": -0.0817,
+        "pixel": [
+          397.86,
+          344.46
+        ]
+      }
+    },
+    {
+      "nominalAlphaDeg": 6,
+      "cl": {
+        "alphaDeg": 5.99,
+        "value": 0.7398,
+        "pixel": [
+          442.17,
+          981.11
+        ]
+      },
+      "cd": {
+        "alphaDeg": 6.01,
+        "value": 0.0569,
+        "pixel": [
+          443.64,
+          1335.28
+        ]
+      },
+      "cm": {
+        "alphaDeg": 5.99,
+        "value": -0.1278,
+        "pixel": [
+          439.66,
+          353.97
+        ]
+      }
+    },
+    {
+      "nominalAlphaDeg": 8,
+      "cl": {
+        "alphaDeg": 8.01,
+        "value": 0.8821,
+        "pixel": [
+          484.03,
+          907.32
+        ]
+      },
+      "cd": {
+        "alphaDeg": 8.04,
+        "value": 0.0688,
+        "pixel": [
+          485.93,
+          1329.09
+        ]
+      },
+      "cm": {
+        "alphaDeg": 8.0,
+        "value": -0.1746,
+        "pixel": [
+          481.51,
+          363.64
+        ]
+      }
+    }
+  ]
+}

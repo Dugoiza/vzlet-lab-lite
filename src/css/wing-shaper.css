@@ -1,0 +1,210 @@
+/* ============================================================
+   ВЗЛЁТ LAB · СТИЛИ МАСТЕРА КРЫЛА И КАПЛИ В РАЗРЕЗЕ
+   ============================================================ */
+.ws-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--rule, #dcded8);
+  background: var(--sheet, #ffffff);
+  color: var(--ink, #141923);
+}
+.ws-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ws-head h3 {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--ink, #141923);
+}
+.ws-head p {
+  margin: 2px 0 0;
+  font-size: 11.5px;
+  color: var(--ink-3, #687385);
+}
+.ws-tier {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--paper-2, #eaece6);
+  border: 1px solid var(--rule, #dcded8);
+  flex: none;
+}
+.ws-tier button {
+  border: 0;
+  background: transparent;
+  color: var(--ink-2, #4b5563);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.ws-tier button[aria-pressed="true"] {
+  background: var(--blue, #195dd8);
+  color: #ffffff;
+}
+.ws-canvas-wrap {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--rule, #dcded8);
+}
+.ws-canvas {
+  display: block;
+  width: 100%;
+  height: 126px;
+  touch-action: none;
+}
+.ws-explain {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--paper, #f4f5f0);
+  font-size: 11.5px;
+  line-height: 1.42;
+  color: var(--ink-2, #374151);
+}
+.ws-explain span {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--ink-3, #6b7280);
+}
+.ws-explain b {
+  font-family: var(--mono);
+  color: var(--ink, #111827);
+}
+.ws-presets {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.ws-preset {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 7px 8px;
+  text-align: left;
+  border-radius: 9px;
+  border: 1px solid var(--rule, #dcded8);
+  background: var(--paper, #f7f8f5);
+  color: var(--ink, #141923);
+  cursor: pointer;
+  transition: border-color 0.14s, transform 0.12s;
+}
+.ws-preset:hover {
+  border-color: var(--blue, #195dd8);
+  transform: translateY(-1px);
+}
+.ws-preset.is-on {
+  border-color: var(--blue, #195dd8);
+  background: var(--blue-t, #e8f0fe);
+}
+.ws-preset-svg {
+  color: var(--blue, #195dd8);
+  display: inline-flex;
+}
+.ws-preset b {
+  font-size: 11.5px;
+  font-weight: 620;
+  line-height: 1.2;
+}
+.ws-preset small {
+  font-size: 10.5px;
+  color: var(--ink-3, #64748b);
+  line-height: 1.2;
+}
+.ws-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.ws-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11.5px;
+  color: var(--ink-2, #374151);
+}
+.ws-row > span {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+.ws-row > span b {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink, #111827);
+}
+.ws-select-row select {
+  width: 100%;
+  height: 30px;
+  border-radius: 7px;
+  border: 1px solid var(--rule-2, #cbd5e1);
+  background: var(--sheet, #ffffff);
+  color: var(--ink, #111827);
+  font-size: 12px;
+  padding: 0 8px;
+}
+.ws-telemetry {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  padding-top: 2px;
+}
+.ws-telemetry > div {
+  padding: 5px 6px;
+  border-radius: 7px;
+  background: var(--paper, #f3f4f6);
+  border: 1px solid var(--rule, #e5e7eb);
+  text-align: center;
+}
+.ws-telemetry small {
+  display: block;
+  font-size: 10px;
+  color: var(--ink-3, #6b7280);
+}
+.ws-telemetry b {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--ink, #111827);
+}
+.ws-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 4px;
+  border-top: 1px solid var(--rule, #e5e7eb);
+}
+.ws-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--ink-2, #374151);
+  cursor: pointer;
+}
+.ws-contour-btn {
+  border: 1px solid var(--rule-2, #cbd5e1);
+  background: var(--paper, #f8fafc);
+  color: var(--ink, #111827);
+  border-radius: 7px;
+  padding: 5px 9px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ws-contour-btn:hover {
+  border-color: var(--blue, #195dd8);
+  color: var(--blue, #195dd8);
+}

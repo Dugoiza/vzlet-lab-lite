@@ -1,0 +1,82 @@
+{
+  "schema": "vzlet-lab-desktop-source-archive-v1",
+  "historicalReviewManifest": "SOURCE-REVIEW-MANIFEST.json",
+  "historicalReviewManifestSha256": "4ff63c45d43d602a972d7f205c97ea84cc66ca387e73680a123513520d5caa1b",
+  "browserSourceBaseline": "8d13b64da8f7df2f7187af5a9a9ad88343f2e13c",
+  "archiveFiles": 353,
+  "restoredFromHistoricalExclusions": [
+    {
+      "path": "assets/vendor/licenses/replicad-MIT.txt",
+      "bytes": 1063,
+      "sha256": "7a3c098c1cf5d8de05efa0b930e7c8398c221da2a59032b617057fb7f122cf70"
+    },
+    {
+      "path": "assets/vendor/licenses/replicad-opencascadejs-LGPL-2.1.txt",
+      "bytes": 26526,
+      "sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331"
+    },
+    {
+      "path": "assets/vendor/licenses/replicad-threejs-helper-MIT.txt",
+      "bytes": 1063,
+      "sha256": "7a3c098c1cf5d8de05efa0b930e7c8398c221da2a59032b617057fb7f122cf70"
+    },
+    {
+      "path": "src/vendor/drawing-font/GOST2.304-81TypeA-Regular.ttf",
+      "bytes": 119532,
+      "sha256": "8cfa1e84e0c51ecbb4b8b4074c419110dc8c0c27bdc11cbee222f2eecfe2eea5"
+    },
+    {
+      "path": "assets/vendor/neuralfoil-LICENSE.txt",
+      "bytes": 1095,
+      "sha256": "beba2a70d75db46e39423a6bb7051bbf1e59d47e2b320c38da615ecef72955f6"
+    }
+  ],
+  "remainingHistoricalExclusions": 165,
+  "newDesktopIcon": {
+    "path": "src-tauri/icons/source.ico",
+    "bytes": 503,
+    "sha256": "bda24d28a87f08134fd71b1dc41af0e0676efdd9d07d3c4cde72a0a8fb2a1a59",
+    "source": "Lucide plane glyph retained in src/vendor/lucide/icons.json",
+    "licenseNotice": "src/vendor/lucide/LICENSE"
+  },
+  "bundledNativeExecutables": 0,
+  "bundledOptionalWasmEngines": 0,
+  "publicDistributionApproved": false,
+  "liteDatasetBase": "9d7cf3611819af6412bd91bf16b86dae3b0a5c02",
+  "liteDatasetExcludedPaths": [
+    "src/app-airfoil-data.js",
+    "src/app-field-airfield.js",
+    "src/app-field-school86.js",
+    "src/app-polar-data.js",
+    "test/airfoil-reference.test.cjs",
+    "test/field-airfield.test.cjs",
+    "test/fixtures/airfoil-validation/E387C.DRG",
+    "test/fixtures/airfoil-validation/E387C.LFT",
+    "test/fixtures/airfoil-validation/GPL.TXT",
+    "test/fixtures/airfoil-validation/MANIFEST.TXT",
+    "test/fixtures/airfoil-validation/NOTICE.md",
+    "test/fixtures/airfoil-validation/REFERENCE.md",
+    "test/fixtures/airfoil-validation/clark-y-b/CLARKYB.DRG",
+    "test/fixtures/airfoil-validation/clark-y-b/CLARKYB.LFT",
+    "test/fixtures/airfoil-validation/clark-y-b/clarkyb.dap",
+    "test/fixtures/airfoil-validation/clark-y-b/section.json",
+    "test/fixtures/airfoil-validation/e387c.dap",
+    "test/fixtures/airfoil-validation/fit.py",
+    "test/fixtures/airfoil-validation/protocol.json",
+    "test/fixtures/airfoil-validation/readme.TXT",
+    "test/fixtures/airfoil-validation/s1223/S1223.DRG",
+    "test/fixtures/airfoil-validation/s1223/S1223.LFT",
+    "test/fixtures/airfoil-validation/s1223/s1223.dap",
+    "test/fixtures/airfoil-validation/s1223/section.json",
+    "test/fixtures/airfoil-validation/section.json",
+    "test/fixtures/legacy-heightfield.json",
+    "test/neuralfoil.test.cjs",
+    "tools/airfoil-reference-plot.cjs",
+    "tools/airfoil-reference.cjs",
+    "tools/validate-airfoil-reference.cjs"
+  ],
+  "liteReplacements": [
+    "test/fixtures/synthetic-heightfield.cjs",
+    "analytic sections in src/app-panel.js and src/app-render3d.js"
+  ]
+}

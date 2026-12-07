@@ -1,0 +1,136 @@
+@media screen and (min-width: 981px) {
+  html[data-classroom-style] #scr-breakdown.on {
+    grid-template-columns: clamp(265px, 24vw, 350px) minmax(0, 1fr);
+  }
+
+  html[data-classroom-style] #scr-breakdown .bd-list {
+    background: var(--desk-paper);
+    padding: clamp(14px, 1.5vw, 24px);
+  }
+  html[data-classroom-style] #scr-breakdown .bd-row {
+    background: var(--desk-sheet);
+    border-color: var(--desk-rule);
+  }
+  html[data-classroom-style] #scr-breakdown .bd-row:is(:hover, .on) {
+    background: var(--desk-highlight);
+    border-color: var(--desk-accent);
+  }
+
+  html[data-classroom-style] :is(#scr-flight, #scr-breakdown) .hud {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    width: max-content;
+    max-width: calc(100% - 28px);
+    padding: 0;
+    gap: 0;
+    background: var(--desk-sheet);
+    border: 1px solid var(--desk-rule);
+    border-radius: var(--u-radius);
+  }
+  html[data-classroom-style] :is(#scr-flight, #scr-breakdown) .hudcell {
+    padding: 8px 12px;
+    background: transparent;
+    border-color: var(--desk-rule);
+  }
+  html[data-classroom-style] :is(#scr-flight, #scr-breakdown) .hudcell span {
+    color: var(--desk-muted);
+    font: 500 12px/1.4 var(--font);
+  }
+  html[data-classroom-style] :is(#scr-flight, #scr-breakdown) .stage-bottom,
+  html[data-classroom-style] #scr-draw .stage-bottom {
+    background: var(--desk-sheet);
+    border: 1px solid var(--desk-rule);
+  }
+  html[data-classroom-style] #scr-breakdown .labmain {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+  html[data-classroom-style] #scr-breakdown .hud {
+    position: static;
+    width: 100%;
+    max-width: none;
+    border-radius: 0;
+    border-width: 0 0 1px;
+  }
+  html[data-classroom-style] #scr-breakdown .cvfill { position: relative; }
+  html[data-classroom-style] #scr-breakdown .stage-bottom {
+    position: static !important; /* The shell positions this toolbar inline for other layouts. */
+    padding: 8px 12px;
+    border-width: 1px 0 0;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  html[data-classroom-style] :is(#scr-flight, #scr-breakdown, #scr-draw) .stage-bottom .hint {
+    color: var(--desk-muted);
+    font: 500 12px/1.4 var(--font);
+  }
+
+  html[data-classroom-style] #scr-draw.on.embedded,
+  html[data-classroom-style] #scr-draw.on.embedded > .draw-scene {
+    background: var(--desk-paper);
+    border-color: var(--desk-rule);
+  }
+  html[data-classroom-style] #scr-draw .draw-return {
+    background: var(--desk-rail);
+    border-color: var(--desk-rail);
+    color: white;
+  }
+  html[data-classroom-style] #scr-draw .draw-return span { color: #ffffffdf; }
+  html[data-classroom-style] #scr-draw .draw-return button { border-color: #ffffff68; }
+  html[data-classroom-style] #scr-draw .draw-return button:is(:hover, [aria-pressed="true"]) {
+    background: var(--desk-sheet);
+    color: var(--desk-rail);
+  }
+  html[data-classroom-style] #scr-draw .draw-scene figcaption {
+    background: var(--desk-sheet);
+    color: var(--desk-muted);
+    font-size: 12px;
+  }
+
+  html[data-classroom-style] :is(.flight-journey, .drawing-journey) { border-color: var(--desk-rule); }
+  html[data-classroom-style] :is(.flight-journey, .drawing-journey) button {
+    background: var(--desk-highlight);
+    color: var(--desk-ink);
+  }
+  html[data-classroom-style] .flight-journey button:last-child {
+    background: var(--desk-rail);
+    color: white;
+  }
+  html[data-classroom-style] #scr-uch-dere .field-panel-heading {
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--desk-rule);
+  }
+  html[data-classroom-style] #scr-uch-dere .field-panel-heading a {
+    color: var(--desk-accent);
+    font-size: 13px;
+  }
+
+  html[data-classroom-style] #scr-aircraft .air-head {
+    background-color: var(--desk-sheet) !important; /* The fullscreen viewer supplies an inline header colour. */
+    border-color: var(--desk-rule);
+  }
+  html[data-classroom-style] :is(#scr-aircraft, #scr-hangar) .vz-pbr-bar-group {
+    background: var(--desk-rail);
+  }
+  html[data-classroom-style] :is(#scr-aircraft, #scr-hangar) .vz-pbr-scenebtn { color: white; }
+  html[data-classroom-style] :is(#scr-aircraft, #scr-hangar) .vz-pbr-scenebtn[aria-pressed="true"] {
+    background: var(--desk-sheet);
+    color: var(--desk-rail);
+  }
+
+  html[data-classroom-style] :is(#scr-class .edu-tabs [aria-current="true"],
+    #scr-paper-planes .pp-tab[aria-selected="true"]) {
+    background: var(--desk-accent);
+    color: white;
+  }
+  html[data-classroom-style] #scr-lessons .lesson-list {
+    background: var(--desk-paper);
+    border-color: var(--desk-rule);
+  }
+  html[data-classroom-style] #scr-lessons .lesson-btn[aria-current="true"] {
+    background: var(--desk-highlight);
+    color: var(--desk-rail);
+    border-color: var(--desk-accent);
+  }
+}

@@ -1,0 +1,387 @@
+/* The shell and controls share dimensions across the workspaces. Diagram paper
+   stays light for on-screen inspection and printing. */
+html[data-theme="bench"] {
+  color-scheme: light;
+  --desk-paper: #eaf0f2;
+  --desk-sheet: #f8fafb;
+  --desk-rule: #bfcdd3;
+  --desk-ink: #182a33;
+  --desk-muted: #45606c;
+  --desk-field: #152631;
+  --desk-transit: #1d323e;
+  --desk-grid: #29404c;
+  --desk-stage-ink: #edf6f7;
+  --desk-rail: #101b23;
+  --desk-accent: var(--accent);
+  --desk-highlight: var(--action-wash);
+}
+
+html[data-classroom-style] {
+  --workbench-radius: var(--r);
+  --workbench-space: 12px;
+  --workbench-control: 36px;
+  --workbench-chrome: var(--desk-rail);
+  --workbench-border: color-mix(in srgb, var(--workbench-chrome) 78%, white);
+  --workbench-active: color-mix(in srgb, var(--workbench-chrome) 80%, white);
+  --workbench-glow: #95ead5;
+}
+html[data-theme="bench"] {
+  --workbench-active: #203d40;
+  --workbench-glow: #76e7cb;
+}
+
+html[data-classroom-style] body .topbar {
+  background: var(--workbench-chrome);
+  border-color: var(--workbench-border);
+}
+html[data-classroom-style] body .topbar #tabs {
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  padding-inline: 8px;
+}
+html[data-classroom-style] body .topbar #tabs .tab {
+  flex: none;
+  min-height: var(--workbench-control);
+  height: var(--workbench-control);
+  gap: 6px;
+  border: 1px solid transparent;
+  border-radius: var(--workbench-radius);
+}
+html[data-classroom-style] body .topbar #tabs .tab:is(:hover, [aria-selected="true"]) {
+  color: #fff;
+  background: var(--workbench-active);
+  border-color: var(--workbench-border);
+  box-shadow: none;
+}
+html[data-classroom-style] body .topbar #tabs .tab[aria-selected="true"] {
+  color: var(--workbench-glow);
+  border-color: currentColor;
+}
+html[data-classroom-style] body:has(#scr-builder.on,#scr-lab.on) .topbar #tabs .tab[aria-selected="true"] {
+  box-shadow: none;
+}
+html[data-classroom-style] body .topbar .topright {
+  padding-inline: 10px;
+}
+html[data-classroom-style] body .topbar :is(#section-menu, #grade-picker) {
+  min-height: var(--workbench-control);
+  border-color: var(--workbench-border);
+  border-radius: var(--workbench-radius);
+}
+html[data-classroom-style] .topbar #levels { display: none; }
+html[data-classroom-style] .topbar #grade-picker {
+  display: block;
+  max-width: none;
+  width: 102px;
+  padding-inline: 8px;
+  color-scheme: dark;
+}
+html[data-classroom-style] .topbar #savetext {
+  display: inline;
+  font: 500 12px/1.2 var(--font);
+  letter-spacing: 0;
+  text-transform: none;
+}
+html[data-classroom-style] .topbar #savechip {
+  max-width: 100px;
+  white-space: normal;
+}
+html[data-classroom-style] .topbar #savechip[data-state="saved"] .d {
+  background: var(--workbench-glow);
+}
+html[data-classroom-style] .topbar #savechip[data-state="error"] {
+  color: #ffd0a9;
+  cursor: pointer;
+}
+
+html[data-classroom-style] :is(button, input, select, summary, a, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+html[data-classroom-style] :is(.topbar, .studio-tools, .sf-layer-bar) :focus-visible {
+  outline-color: var(--workbench-glow);
+  outline-offset: -2px;
+}
+html[data-classroom-style] #scr-builder #builder-canvas:focus-visible {
+  outline-color: var(--desk-stage-ink);
+  outline-offset: -3px;
+}
+html[data-classroom-style] :is(#section-dialog, #library-dialog, .screen) .btn {
+  border-radius: var(--workbench-radius);
+  min-height: var(--workbench-control);
+  font-family: var(--font);
+  letter-spacing: 0;
+  text-transform: none;
+}
+html[data-classroom-style] :is(#section-dialog, #library-dialog, .screen) button[aria-invalid="true"],
+html[data-classroom-style] .screen :is(input, select)[aria-invalid="true"] {
+  border-color: var(--bad);
+}
+
+html[data-classroom-style] #scr-builder.on { background: var(--desk-paper); }
+html[data-classroom-style] #scr-builder :is(.studio-tree header, .studio-inspector-title) {
+  padding: 13px var(--workbench-space);
+}
+html[data-classroom-style] #scr-builder :is(.studio-tree, .inspector) h2 {
+  font: 670 19px/1.25 var(--font);
+  letter-spacing: -.02em;
+}
+html[data-classroom-style] #scr-builder .tree-group {
+  padding-block: 12px 4px;
+  font: 620 11px/1.4 var(--font);
+}
+html[data-classroom-style] #scr-builder .studio-tree-row {
+  margin-inline: 6px;
+  border-radius: var(--workbench-radius);
+}
+html[data-classroom-style] #scr-builder .tree-item {
+  border-radius: var(--workbench-radius);
+}
+html[data-classroom-style] #scr-builder .studio-tree-row:hover {
+  background: var(--desk-paper);
+}
+html[data-classroom-style] #scr-builder .studio-tree-row .studio-tree-eye {
+  color: var(--desk-muted);
+  background: var(--desk-paper);
+}
+html[data-classroom-style] #scr-builder .studio-tree-eye:hover {
+  color: var(--desk-accent);
+  background: var(--desk-highlight);
+}
+html[data-classroom-style] #scr-builder #studio-tree-empty {
+  padding: 8px var(--workbench-space);
+  color: var(--desk-muted);
+  font-size: 13px;
+}
+html[data-classroom-style] #scr-builder.on .studio-title {
+  top: 54px;
+  left: var(--workbench-space);
+  max-width: calc(100% - 162px);
+}
+html[data-classroom-style] #scr-builder .studio-title h1 {
+  font-weight: 690;
+  line-height: 1.18;
+}
+html[data-classroom-style] #scr-builder #studio-geometry-engine {
+  margin-top: 3px;
+  color: var(--desk-stage-ink);
+  font: 500 12px/1.4 var(--font);
+}
+html[data-theme="bench"] #scr-builder #builder-bg {
+  background-image: linear-gradient(var(--desk-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--desk-grid) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 55%, var(--desk-transit), var(--desk-field));
+  background-size: 32px 32px, 32px 32px, 100% 100%;
+}
+html[data-theme="bench"] #scr-builder #builder-bg.plain { background-image: none; }
+html[data-classroom-style] #scr-builder:has(#builder-pbr-toggle) .sf-layer-bar {
+  left: var(--workbench-space);
+  right: auto;
+  max-width: calc(100% - 64px);
+  width: max-content;
+  border-radius: var(--workbench-radius);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  backdrop-filter: none;
+}
+html[data-classroom-style] #scr-builder .sf-layer-bar button {
+  min-height: 28px;
+  flex: none;
+  border-radius: 4px;
+  font-family: var(--font);
+}
+html[data-classroom-style] #scr-builder :is(.studio-tools, .sf-layer-bar) {
+  background: var(--workbench-chrome);
+  border-color: var(--workbench-border);
+  box-shadow: none;
+}
+html[data-classroom-style] #scr-builder :is(.studio-tools, .sf-layer-bar) button {
+  color: #dce9ed;
+}
+html[data-classroom-style] #scr-builder :is(.studio-tools, .sf-layer-bar, .studio-tools #viewseg) button:is(:hover, [aria-pressed="true"]) {
+  color: var(--workbench-glow);
+  background: var(--workbench-active);
+}
+html[data-classroom-style] #scr-builder .studio-tools .studio-tool-group {
+  border-color: var(--workbench-border);
+}
+html[data-classroom-style] #scr-builder .studio-tools {
+  max-width: calc(100% - 16px);
+  border-radius: var(--workbench-radius);
+}
+html[data-classroom-style] #scr-builder .studio-tools #studio-shape {
+  padding-inline: 8px;
+  color: #dce9ed;
+}
+html[data-classroom-style] #scr-builder .studio-tools #studio-shape:hover {
+  color: var(--workbench-glow);
+  background: var(--workbench-active);
+}
+html[data-classroom-style] #scr-builder #builder-pbr-toggle {
+  background: var(--workbench-chrome);
+  color: #dce9ed;
+  border-color: var(--workbench-border);
+}
+html[data-classroom-style] #scr-builder .studio-readout {
+  padding-block: 10px;
+  border-color: var(--desk-rule);
+}
+html[data-classroom-style] #scr-builder .studio-readout dd,
+html[data-classroom-style] :is(.hudcell b, .edu-metric strong, .field-readout b) {
+  font-variant-numeric: tabular-nums;
+}
+html[data-classroom-style] #scr-builder .studio-actions {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 8px var(--workbench-space) var(--workbench-space);
+}
+html[data-classroom-style] #scr-builder .studio-actions button {
+  justify-content: center;
+  min-height: 40px;
+  padding-inline: 6px;
+  border: 1px solid var(--desk-rule);
+  border-radius: var(--workbench-radius);
+  text-align: center;
+}
+html[data-classroom-style] #scr-builder .studio-actions svg {
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+}
+html[data-classroom-style] #scr-builder .studio-actions #cad-open {
+  grid-column: 1 / -1;
+  justify-content: space-between;
+  min-height: 32px;
+  padding-inline: 8px;
+  color: var(--desk-muted);
+}
+html[data-classroom-style] #scr-builder .studio-actions button:hover {
+  border-color: var(--desk-accent);
+}
+html[data-classroom-style] #scr-builder :is(.studio-history button, .insp-tabs button) {
+  min-height: 32px;
+}
+html[data-classroom-style] #scr-builder .studio-history {
+  gap: 4px;
+  padding: 6px var(--workbench-space);
+}
+html[data-classroom-style] #scr-builder .studio-next [data-sn="install"] {
+  align-items: center;
+  justify-content: center;
+}
+html[data-classroom-style] #scr-builder .studio-history :is(#studio-undo, #studio-redo) {
+  min-width: var(--workbench-control);
+}
+html[data-classroom-style] #scr-builder .studio-history :is(#studio-undo, #studio-redo) span {
+  display: none;
+}
+html[data-classroom-style] #scr-builder :is(.insp-body, .insp-tabs) {
+  padding-inline: var(--workbench-space);
+}
+html[data-classroom-style] #scr-builder :is(.insp-tabs, .build-mode) button:is([aria-selected="true"], [aria-pressed="true"]) {
+  font-weight: 650;
+}
+
+html[data-classroom-style] :is(.tunnel-header, .airflow-task, .field-panel-heading, .section-heading,
+    .hangar-side, .lesson-list, .edu-head, .drawing-journey, .flight-journey) {
+  border-color: var(--desk-rule);
+}
+html[data-classroom-style] :is(#scr-lab, #scr-flight) :is(.labside, .hud),
+html[data-classroom-style] :is(#scr-hangar .hangar-side, #scr-class .edu-tabs) {
+  background-color: var(--desk-sheet);
+  color: var(--desk-ink);
+}
+#versions-list .project-version {
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 10px;
+  text-align: left;
+  background: var(--sheet);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: var(--workbench-radius, 6px);
+  cursor: pointer;
+}
+#versions-list .project-version:hover {
+  border-color: var(--blue);
+  background: var(--paper-2);
+}
+.drawing-exports {
+  margin-top: var(--workbench-space);
+  padding: 0 var(--workbench-space);
+  border: 1px solid var(--rule);
+  border-radius: var(--r);
+  background: var(--sheet);
+}
+.drawing-exports > summary {
+  padding-block: 10px;
+  font-weight: 640;
+  cursor: pointer;
+}
+.drawing-export-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-bottom: var(--workbench-space);
+}
+html[data-theme="bench"] #scr-lab .tunnel-header {
+  background: var(--workbench-chrome);
+  color: var(--desk-stage-ink);
+  border-color: var(--workbench-border);
+}
+html[data-theme="bench"][data-classroom-style] #scr-lab .tunnel-header :is(p, #tunnel-state) {
+  color: #b8ccd5;
+}
+html[data-theme="bench"] #scr-lab .airflow-tools #airflow-play[aria-pressed="false"] {
+  background: var(--desk-accent);
+  color: white;
+  border-color: var(--desk-accent);
+}
+html[data-classroom-style] #scr-lab :is(.airflow-tools button, .airflow-tools select, .airflow-tools summary),
+html[data-classroom-style] #scr-drawing :is(.orthocard, .drawing-journey button),
+html[data-classroom-style] #scr-uch-dere .field-bottom button {
+  border-radius: var(--workbench-radius);
+}
+
+@media (min-width: 761px) {
+  html[data-classroom-style] #scr-builder.on:not(.part-contour-mode, .placing-part) .inspector {
+    display: flex;
+    overflow: hidden;
+  }
+  html[data-classroom-style] #scr-builder.on .inspector .insp-body {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  html[data-classroom-style] #scr-builder .inspector > :not(.insp-body) { flex-shrink: 0; }
+  html[data-classroom-style] #scr-builder .inspector > .studio-reference[open] {
+    max-height: 24%;
+    overflow: auto;
+  }
+}
+
+@media (min-width: 1101px) {
+  html[data-classroom-style] body .topbar:has(#sf-workflow-pill) {
+    grid-template-columns: auto minmax(0, 1fr) auto !important;
+  }
+}
+@media (max-width: 1100px) {
+  html[data-classroom-style] { --workbench-control: 40px; }
+  html[data-classroom-style] body .topbar #tabs .tab { min-height: 40px; }
+  html[data-classroom-style] .topbar #savetext { display: none; }
+  html[data-classroom-style] .topbar #savechip[data-state="error"] #savetext { display: inline; }
+}
+@media (max-width: 760px) {
+  html[data-classroom-style] #scr-builder.on .studio-title { top: 94px; }
+  html[data-classroom-style] .topbar #grade-picker { width: 92px; }
+  html[data-classroom-style] #scr-builder .studio-actions #cad-open { min-height: 44px; }
+  html[data-classroom-style] #scr-builder .studio-history button { min-height: 44px; }
+}
+@media (pointer: coarse) {
+  html[data-classroom-style] { --workbench-control: 44px; }
+  html[data-classroom-style] body .topbar #tabs .tab,
+  html[data-classroom-style] #scr-builder :is(.sf-layer-bar, .studio-history, .studio-actions, .insp-tabs) button {
+    min-height: 44px;
+  }
+}

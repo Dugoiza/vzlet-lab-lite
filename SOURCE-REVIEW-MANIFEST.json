@@ -1,0 +1,864 @@
+{
+  "appRevision": "1d34aaf37eae978a370bf7b2a37d7f8184848a1d",
+  "nativeExeSha256": "9267550b2e653257142aca55c096f14a4e9b9b092d4663b60aeffed9532b9174",
+  "archiveSha256": "39b8e819db24db66f5dd9a8a7ccb2019d20895abd8df2f25459126733a665477",
+  "archiveBytes": 68271595,
+  "localArchive": "VZLET-LAB-Private-Full-Source-1d34aaf-Verified.zip",
+  "approvedForPublicDistribution": false,
+  "retained": 364,
+  "excluded": 170,
+  "excludedFiles": [
+    {
+      "path": "assets/airfoils/ag25.dat",
+      "bytes": 4467,
+      "sha256": "d4e6476cb1cefe236e778e9b0bb1f321131a6d01f361fd6635cc8af0c3a6153a"
+    },
+    {
+      "path": "assets/airfoils/clarky.dat",
+      "bytes": 2730,
+      "sha256": "bd1822f02d71bf66357774ec58279ff26f75f911414cded2fb34cafd15935f13"
+    },
+    {
+      "path": "assets/airfoils/dae11.dat",
+      "bytes": 1846,
+      "sha256": "a46cca5dbae46d33e3b4280db0be12af82f4098ed1f86d46e22980f445bd6b97"
+    },
+    {
+      "path": "assets/airfoils/e214.dat",
+      "bytes": 1312,
+      "sha256": "2a9b239daaaf716466eb9cbca40c0981bc786cd1de8a777f804a764cfeb0e0b2"
+    },
+    {
+      "path": "assets/airfoils/e387.dat",
+      "bytes": 1287,
+      "sha256": "98aa8a4076edbfd1c52e3a2d0cf17b1ef1cbc51ae5da3ab8e5361047b89ee523"
+    },
+    {
+      "path": "assets/airfoils/fx63137.dat",
+      "bytes": 2210,
+      "sha256": "8c3a70fa1639885a72bb1394ff6666db637efc4971d3594f1a3882c1b9f18c5d"
+    },
+    {
+      "path": "assets/airfoils/mh32.dat",
+      "bytes": 1782,
+      "sha256": "b65ba066249b936bf80e0f427e2f10bc95c81cac9cff67c9af34b4c0386acaaa"
+    },
+    {
+      "path": "assets/airfoils/naca2412.dat",
+      "bytes": 693,
+      "sha256": "dce4261b15ef4177ce80563d5980891178c8ec8cbb1e270f0708a18f28d8bf56"
+    },
+    {
+      "path": "assets/airfoils/naca4412.dat",
+      "bytes": 693,
+      "sha256": "5c86886f667266f29a5f3a0a48505b9b25ea10539d8a112486c62bf3a5bbd6ad"
+    },
+    {
+      "path": "assets/airfoils/s1223.dat",
+      "bytes": 1872,
+      "sha256": "f2e06d165d6244d2fc1c7dde9e46c46c4d42a70b183620ea02fd693fbfa5cf53"
+    },
+    {
+      "path": "assets/airfoils/sg6043.dat",
+      "bytes": 1952,
+      "sha256": "38adfafa2e0caf496c3618bf89bb29e3cf9e21d69e2a29debc245276ca61a02f"
+    },
+    {
+      "path": "assets/field/kloofendal-sky.hdr",
+      "bytes": 5110976,
+      "sha256": "3d62f7b5636593c30ac12a5aeba3b39d293c413a40b18f5e8b9ee75c6ee2ce19"
+    },
+    {
+      "path": "assets/field/schematic.json",
+      "bytes": 103575,
+      "sha256": "350eba2fb2785c370fc3aa3545a6f75735b4d22e5407f4bf4e2bde757f9aa353"
+    },
+    {
+      "path": "assets/fonts/inter-OFL.txt",
+      "bytes": 4377,
+      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+    },
+    {
+      "path": "assets/fonts/inter-cyrillic.woff2",
+      "bytes": 18748,
+      "sha256": "71d5ee93cc1e9f1d520a3a8b66456de18c7879d8df09d57fcd2eaff75fef0075"
+    },
+    {
+      "path": "assets/fonts/inter-latin.woff2",
+      "bytes": 48256,
+      "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62"
+    },
+    {
+      "path": "assets/fonts/jetbrainsmono-OFL.txt",
+      "bytes": 4399,
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d"
+    },
+    {
+      "path": "assets/fonts/mono-cyrillic.woff2",
+      "bytes": 12108,
+      "sha256": "d274604c40757f98f07df623a8b8fb5194508a6fa4f5413a7a107f09e3b7452a"
+    },
+    {
+      "path": "assets/fonts/mono-latin.woff2",
+      "bytes": 40404,
+      "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e"
+    },
+    {
+      "path": "assets/lessons/assembly.mp4",
+      "bytes": 38122,
+      "sha256": "2b72ec5da13702147eb74bb1c52a282c0863ac7ccc11e0f8d4fcb08a18a699d4"
+    },
+    {
+      "path": "assets/lessons/balance.mp4",
+      "bytes": 47148,
+      "sha256": "0e0ad484d241ff0e1ff0663985c61ca0733666af23850feb9f4761128b7ee355"
+    },
+    {
+      "path": "assets/lessons/blender-davinci.mp4",
+      "bytes": 98170,
+      "sha256": "d6df1d9f58924e5054ac4aa527334096055c4d2a349da27448da740d8b7ae243"
+    },
+    {
+      "path": "assets/lessons/blender-icarus.mp4",
+      "bytes": 174879,
+      "sha256": "21b7e699fb468cb4f836f3aadd1768ad4f72192038c76fa506443aea0c389151"
+    },
+    {
+      "path": "assets/lessons/blender-montgolfier.mp4",
+      "bytes": 79569,
+      "sha256": "0e486bf0ee15c0f25920131b32d81bc3e98aa99f79a5146b78cff549f964cfb3"
+    },
+    {
+      "path": "assets/lessons/blender-supersonic9.mp4",
+      "bytes": 240517,
+      "sha256": "65885e37e8b32a8c059e3e21f08b72195d3e08af41b1d3341c95d0437d4b1d0f"
+    },
+    {
+      "path": "assets/lessons/blender-turbofan8.mp4",
+      "bytes": 484947,
+      "sha256": "c6ba23100575f294ee840300fea73f5d3a60a4dbcc0f650034ace811f2da0058"
+    },
+    {
+      "path": "assets/lessons/blender-wing7.mp4",
+      "bytes": 180251,
+      "sha256": "9bb2afd87b9b8a4a54c7509dce7ef56fba514f35a13c162b83685312f939b902"
+    },
+    {
+      "path": "assets/lessons/drawing.mp4",
+      "bytes": 28605,
+      "sha256": "b24198c2aa6b0b5dddef40208a6c30b4753994201a551ad90e96a5a42ee45495"
+    },
+    {
+      "path": "assets/lessons/flight.mp4",
+      "bytes": 39597,
+      "sha256": "7912c8a2495ca0668924804ca56cf7f3f99d4ddb8e70cb690e6016cf230e40f6"
+    },
+    {
+      "path": "assets/lessons/flow.mp4",
+      "bytes": 92044,
+      "sha256": "28f538b227e207cf52fc1f0398f0d210631e105d07f06826d5da901cfb07aa09"
+    },
+    {
+      "path": "assets/lessons/forces.mp4",
+      "bytes": 33072,
+      "sha256": "c26c83e84feb815b5197f2980c523ff7f7349c17884e8313ec6917ca01682c33"
+    },
+    {
+      "path": "assets/lessons/geometry.mp4",
+      "bytes": 39376,
+      "sha256": "b51c8bfd1b2407e82272b073699eb43f0e09ee15a2bc7bf88863465211687499"
+    },
+    {
+      "path": "assets/lessons/parts.mp4",
+      "bytes": 32651,
+      "sha256": "29f10d048d92f5482bfa8f371e5867eac318f0060f8a899f7fdac42faeb0689e"
+    },
+    {
+      "path": "assets/lessons/project.mp4",
+      "bytes": 27896,
+      "sha256": "0563218d585bf10279079a9929ca8b9ac31c7df7cf7989c0d936025b93024f6c"
+    },
+    {
+      "path": "assets/lessons/test.mp4",
+      "bytes": 29838,
+      "sha256": "399452b4756546115ad1448a3c32708338033339fd011e98a4a0a93ade3fdbf5"
+    },
+    {
+      "path": "assets/models/c172p/ATTRIBUTION.txt",
+      "bytes": 954,
+      "sha256": "54d127f6f54049f51b207ed77e970d12f8bd9b32db3d0fefa400afb8a4c10a14"
+    },
+    {
+      "path": "assets/models/c172p/c172-common.ac",
+      "bytes": 3202165,
+      "sha256": "2026d777964edf0efd41db950392d19eccd503bf9f14288e1c6930a84072239b"
+    },
+    {
+      "path": "assets/models/c172p/compact.glb",
+      "bytes": 50644,
+      "sha256": "4f657c5b3e1e6e16fe4f838c4018561ea88828221833e9b2b604cce8d4b425a4"
+    },
+    {
+      "path": "assets/models/c172p/fuselage.png",
+      "bytes": 1567201,
+      "sha256": "0abd235787aff3875e4925dbdea66548ab4ebf777817f2f6440861555586a004"
+    },
+    {
+      "path": "assets/models/c172p/museum.glb",
+      "bytes": 152592,
+      "sha256": "470d6050ba8a44770917d4b62c3fb05743873059b2528f0e51c4d045e1a08561"
+    },
+    {
+      "path": "assets/models/c172p/source-gpl2.zip",
+      "bytes": 3866799,
+      "sha256": "d2ac2d1f39f227c2c735dcd5f4a640b041544067b14f2cbb6eaefa2154688982"
+    },
+    {
+      "path": "assets/models/c172p/tail.png",
+      "bytes": 882373,
+      "sha256": "2248e1fb506af432dd06904e79e6b2d42d228642226b1261ad982b1bae17f0ac"
+    },
+    {
+      "path": "assets/models/c172p/upstream-readme.md",
+      "bytes": 3188,
+      "sha256": "3f66140aaeb26fc29f8633676efae9e278f106a1dc95b384f01db8fe965c3707"
+    },
+    {
+      "path": "assets/models/c172p/wing.png",
+      "bytes": 836854,
+      "sha256": "bac29254864db96988d8f4917df04d04e0a9915e5b0de52d9b9bd75a32553950"
+    },
+    {
+      "path": "assets/models/hangar-study/ASK21/ASK21_v9/Models/ask21.xml",
+      "bytes": 29136,
+      "sha256": "4ccd935f695ddeb7b28730915d4c9de15415805852c887cc63c8ef6b5063160f"
+    },
+    {
+      "path": "assets/models/hangar-study/ASK21/ASK21_v9/README.md",
+      "bytes": 1512,
+      "sha256": "9b1c2c40b68c2ab3a15e15e31596d41b6960a0522c456482d84dacd6f8014ae5"
+    },
+    {
+      "path": "assets/models/hangar-study/ASK21/README.md",
+      "bytes": 18696,
+      "sha256": "4f4f1580a1022f58fbc878c9dd2cec31e94fc70fa5a3dc36d204da240bf7e213"
+    },
+    {
+      "path": "assets/models/hangar-study/c152/Models/c152.xml",
+      "bytes": 80375,
+      "sha256": "6f486ff98a9a19481a38929e006a2766444bff1471b94199e9c196064637d688"
+    },
+    {
+      "path": "assets/models/hangar-study/c152/README.md",
+      "bytes": 465,
+      "sha256": "0e3a9b9ad67783f4a5fd9a69eaf6ed639081aed282f96b43f4c393dc1422658f"
+    },
+    {
+      "path": "assets/models/hangar-study/c152/c152.xml",
+      "bytes": 40282,
+      "sha256": "a7336a735ad0d3d5d7c0fb6b24eae8bafaf29618346ba612c8341c5b0aef4f6c"
+    },
+    {
+      "path": "assets/models/hangar-study/pa22/Models/pa22.xml",
+      "bytes": 102525,
+      "sha256": "a4548dacaadf7e16bef9580f7c52061088a01ae9da46f4044ac5d75eea7c20b8"
+    },
+    {
+      "path": "assets/models/hangar-study/pa22/README",
+      "bytes": 2288,
+      "sha256": "7b08ec74bc3e26a9bc69241cf76535a2a67e720e0476370e1940a57ceb3c4a3e"
+    },
+    {
+      "path": "assets/models/hangar-study/pa22/pa22-160-set.xml",
+      "bytes": 14916,
+      "sha256": "99a7f2df07fb46873b5aefd0718e70fbd39fed1ac3a36bc464ad736491abb6f9"
+    },
+    {
+      "path": "assets/models/hangar-study/pa22/pa22-160-yasim.xml",
+      "bytes": 5791,
+      "sha256": "673f51f0374ceba8ca4a80bc1ec52ab926059bae7b295aff8c3aa3b778f409fb"
+    },
+    {
+      "path": "assets/models/pbr/WRIGHT-FLYER-SOURCE.txt",
+      "bytes": 1015,
+      "sha256": "16c9d037024443f05fa2df563fcfe9628fe24c9e094fa51d5e4d6a362f051ffc"
+    },
+    {
+      "path": "assets/models/pbr/airbus-a320-shell.glb",
+      "bytes": 250472,
+      "sha256": "08cc60caafe3d0937f3e12e72c28bcb96dfdb39763ac124bcd4da8adaea11ab9"
+    },
+    {
+      "path": "assets/models/pbr/aircraft_workshop_01_1k.hdr",
+      "bytes": 1771415,
+      "sha256": "056899b97c20ab6ddcaa598a266b4aae651fa2dab3c0e2a02f349f08e0e1f2d1"
+    },
+    {
+      "path": "assets/models/pbr/cesium-twin-prop.glb",
+      "bytes": 584712,
+      "sha256": "5e94e6683783c34e46454112003dcd1d7e388375fb7b91d82a12df2c3b55119b"
+    },
+    {
+      "path": "assets/models/pbr/evtol-shell.glb",
+      "bytes": 188348,
+      "sha256": "5709e70ca87e41798c9b4e3ef7e23ccd1f3e6bf06a1636ede1a9fb8bc0500d99"
+    },
+    {
+      "path": "assets/models/pbr/nasa-global-hawk.glb",
+      "bytes": 2092204,
+      "sha256": "9b123314bee6050029154a74ca4b7077e0b556bb162e96dd4f32a3703ff93dd7"
+    },
+    {
+      "path": "assets/models/pbr/nasa-ingenuity.glb",
+      "bytes": 2018516,
+      "sha256": "6e62f2572ff8418ef95938af67cf18a6d93123beb7fc1ab562d999e581f45e3b"
+    },
+    {
+      "path": "assets/models/pbr/smithsonian-wright-engine.glb",
+      "bytes": 7251144,
+      "sha256": "101efad413a59116be8bb432786fa5ec71d90cdd53fde5aba0bd56ff14c568e3"
+    },
+    {
+      "path": "assets/models/pbr/smithsonian-wright-flyer.glb",
+      "bytes": 1792476,
+      "sha256": "71b610be5db5906f29461eed8f39f1e712f818cda361bff223f38b056645a453"
+    },
+    {
+      "path": "assets/models/pbr/turbofan-pd14.glb",
+      "bytes": 6853944,
+      "sha256": "ce199c5b5dd70c524592bae01cadd59a34974b1493b5bd1f25e28b0945c8c5a1"
+    },
+    {
+      "path": "assets/photos/archive/an225-mriya.webp",
+      "bytes": 12770,
+      "sha256": "f490ce71fe253741105b48b0c305144ff2fa7019d08a49d2d9a425658d5b237c"
+    },
+    {
+      "path": "assets/photos/archive/buran.webp",
+      "bytes": 28908,
+      "sha256": "4c4deefc777c8b97b278efcfed8a2dbf7e33f166210fe0764296e52dc6b59753"
+    },
+    {
+      "path": "assets/photos/archive/concorde.webp",
+      "bytes": 53848,
+      "sha256": "ab8c01ec3e73ea32cf55cae72ac9ae6e0b7b61269381bcf938eca77fc9a6e996"
+    },
+    {
+      "path": "assets/photos/archive/davinci-ornithopter.webp",
+      "bytes": 116740,
+      "sha256": "3575ea3e2a7f5ac9fc0e48fc1d83a88f327f163f5325ccb502f410ec23859106"
+    },
+    {
+      "path": "assets/photos/archive/dc10-sioux.webp",
+      "bytes": 24986,
+      "sha256": "93f525619b59352b255aa055374dd33cab91fa4dc1e1c89e35f24eb34a8fccf9"
+    },
+    {
+      "path": "assets/photos/archive/ekranoplan-lun.webp",
+      "bytes": 48294,
+      "sha256": "0eff592e4ec4698e12f36fc5758fea94feb29030b23c9507b8b941801587127d"
+    },
+    {
+      "path": "assets/photos/archive/eng-cfm56-cutaway.webp",
+      "bytes": 103414,
+      "sha256": "806e62e5d2bd7842f6c52d0f9f4023f9b95e38e5512f508b1a07f4a59dbcd77f"
+    },
+    {
+      "path": "assets/photos/archive/eng-j58-sr71.webp",
+      "bytes": 63686,
+      "sha256": "d7a619cbca950f5f41384f96348962c25581b637764a8e5e20c180c34dbe411e"
+    },
+    {
+      "path": "assets/photos/archive/eng-radial-cutaway.webp",
+      "bytes": 43158,
+      "sha256": "c7a4d03a37a615caa67f82e3e1655486662ac02574d6a2d4e910f4e2becaccff"
+    },
+    {
+      "path": "assets/photos/archive/eng-schlieren-nasa.webp",
+      "bytes": 10958,
+      "sha256": "c9ae9ddc3948fa37d30a10f3caf595f189e6d5af954d037eb735606171626104"
+    },
+    {
+      "path": "assets/photos/archive/gander-atc.webp",
+      "bytes": 49674,
+      "sha256": "db59ad0e7c6156ec228d88bd9f19095b5b6bc3e676c2d40f914f10ce0c484ca0"
+    },
+    {
+      "path": "assets/photos/archive/gimli-767.webp",
+      "bytes": 46186,
+      "sha256": "031f704b0d0a274884338c97b889af7160ae76b63a424d22ba6a63b7e8654e4e"
+    },
+    {
+      "path": "assets/photos/archive/hudson-1549.webp",
+      "bytes": 30890,
+      "sha256": "c66d82046112d3d0e2da0c3a497d735bc37ca7d6bfd34fd64e67e931d1962eae"
+    },
+    {
+      "path": "assets/photos/archive/icarus-flight.webp",
+      "bytes": 189372,
+      "sha256": "11be70b9b8afe272d38e87b37f06b468b061fe300007e914ee0a97643a7abc54"
+    },
+    {
+      "path": "assets/photos/archive/lilienthal-1895.webp",
+      "bytes": 122850,
+      "sha256": "bae5aa4573a946caed3866789653e74a5bb058a2bc6fac966bda071326974fcd"
+    },
+    {
+      "path": "assets/photos/archive/manifest.json",
+      "bytes": 14414,
+      "sha256": "53cccc04bcb3165a98c35cf951439df7720adb21cee629d710df05865f38a2a6"
+    },
+    {
+      "path": "assets/photos/archive/mig25.webp",
+      "bytes": 27014,
+      "sha256": "a32e0b25bdf6f93018d89b40631a0e8b5281cc505065eae4142a04e6b4339272"
+    },
+    {
+      "path": "assets/photos/archive/montgolfier-1783.webp",
+      "bytes": 154968,
+      "sha256": "8752cc862c51428eaad18a020c081a965df59d099344de874e2083c007da6eff"
+    },
+    {
+      "path": "assets/photos/archive/mozhaysky-1882.webp",
+      "bytes": 85772,
+      "sha256": "9d337abfcccd3c7653a47409f14a27bf7e4006bdb5a85b1ac07e2e074805662f"
+    },
+    {
+      "path": "assets/photos/archive/sat-lake-winnipeg.webp",
+      "bytes": 160272,
+      "sha256": "40d5cd6368249883e06c8abfa947fb0a64b4297f7a1b51a5890e9c6181156cce"
+    },
+    {
+      "path": "assets/photos/archive/sat-nyc-hudson.webp",
+      "bytes": 528496,
+      "sha256": "0f772fdf3cc7bfb626d1c1b3647b1cf162bc532922729784ee770e93e4e1c082"
+    },
+    {
+      "path": "assets/photos/archive/sat-river-taiga.webp",
+      "bytes": 220064,
+      "sha256": "996db8e224f452222b5e4c20f399bf743964d9571a868072001d7338708d0662"
+    },
+    {
+      "path": "assets/photos/archive/sat-sioux-missouri.webp",
+      "bytes": 79568,
+      "sha256": "3ae128554a21b166e8c67824ab6d3e42b388d33642cdcbd788d949ce3f2aecb5"
+    },
+    {
+      "path": "assets/photos/archive/sat-terceira-azores.webp",
+      "bytes": 82566,
+      "sha256": "d9798da9b2c9cc9a15daf6123b9f386a9e4311472908328d42a722dc8e45f60b"
+    },
+    {
+      "path": "assets/photos/archive/sikorsky-muromets.webp",
+      "bytes": 78866,
+      "sha256": "567aabb711ca2f0fd6f601f3a99288f07b4429ec7e8bb1c61d0ada642ae2abca"
+    },
+    {
+      "path": "assets/photos/archive/sr71-nasa.webp",
+      "bytes": 105144,
+      "sha256": "ac43a3cf2316e733fb3a099a7b6bc5ca7b7aba7925fc558b9a36d78ee97d7a78"
+    },
+    {
+      "path": "assets/photos/archive/transat-a330.webp",
+      "bytes": 29946,
+      "sha256": "724c3770af385d1599f2e07c4936a3d0f5164808ab6c95d6adae290a157b841b"
+    },
+    {
+      "path": "assets/photos/archive/tu144-nasa.webp",
+      "bytes": 17684,
+      "sha256": "32c17080a6d5bc21b5533cc4ed98f36835649d90586a8d62081a815c29e7eda6"
+    },
+    {
+      "path": "assets/photos/archive/tu154-izhma.webp",
+      "bytes": 51490,
+      "sha256": "4859216f242a924cf0aa3df97d7abd75a361dece64996ab976b0b8d284201b85"
+    },
+    {
+      "path": "assets/photos/archive/wright-1903.webp",
+      "bytes": 29410,
+      "sha256": "ccce4604c1cebd21e9aba0b17c428650425ed4b7f42fae24edd3de145b6cfb67"
+    },
+    {
+      "path": "assets/photos/archive/x15-nasa.webp",
+      "bytes": 51072,
+      "sha256": "abbfe62b440682370d895ef03b8fcb8d84d544faaa86abf25a7ba9377efc3325"
+    },
+    {
+      "path": "assets/photos/blender/blender-davinci.webp",
+      "bytes": 16436,
+      "sha256": "44c6ab85b04fbed3f099aecd572ca14d43fd80c2adc5d183ac1e3726130aa453"
+    },
+    {
+      "path": "assets/photos/blender/blender-icarus.webp",
+      "bytes": 19816,
+      "sha256": "02413b54900657f28bc83f1d4f4fb4603511a849f7a893d2306b7d9b9f0a16c9"
+    },
+    {
+      "path": "assets/photos/blender/blender-montgolfier.webp",
+      "bytes": 14226,
+      "sha256": "9c6280c231ba35a3f061d60bdc2cc5641b6ffad9159d09c1260ef854ace02ab4"
+    },
+    {
+      "path": "assets/photos/blender/blender-supersonic9.webp",
+      "bytes": 58272,
+      "sha256": "0b0f39c6253fe50eb2f297c8fcedfad58fc9583e10de60c98a510ea5e244c9f6"
+    },
+    {
+      "path": "assets/photos/blender/blender-turbofan8.webp",
+      "bytes": 62764,
+      "sha256": "10e9e379e783baf2ada4462adc9ebba1e0fac788595210afa77079c2c56c40b9"
+    },
+    {
+      "path": "assets/photos/blender/blender-wing7.webp",
+      "bytes": 38206,
+      "sha256": "016a6c9c2aa06adb3e157072b70b07bf094c03910edd8051cf88b3bc8bfded97"
+    },
+    {
+      "path": "assets/photos/builder-preview.webp",
+      "bytes": 3776,
+      "sha256": "83db553c443f1004216dca75acacb998c805e0c6b70c483649b6377460cfbf32"
+    },
+    {
+      "path": "assets/photos/catalog/14bis.webp",
+      "bytes": 5906,
+      "sha256": "f08b9506ab700fc8e425acba3020e318ee2fb33cb291fdba3af32b2190f847ab"
+    },
+    {
+      "path": "assets/photos/catalog/737-300.webp",
+      "bytes": 5590,
+      "sha256": "e764dab55fef994c2845d87918ee366ae58119042f6c8fb1cf778d8cd41f5b74"
+    },
+    {
+      "path": "assets/photos/catalog/767-300.webp",
+      "bytes": 6264,
+      "sha256": "87797860dc434445c9e5c4aa63c8957185d381e4280a499888ff08bad2c43dbf"
+    },
+    {
+      "path": "assets/photos/catalog/787-8.webp",
+      "bytes": 6630,
+      "sha256": "f865385a9b07dc286b89d09ed95bfb586c3ed88e863ca9fc3503b0c731e4e36f"
+    },
+    {
+      "path": "assets/photos/catalog/ASK21.webp",
+      "bytes": 5352,
+      "sha256": "ea9fb487cf72d739b5f57bd19f415b105d3925662e8e11f73b5e19f8d7413589"
+    },
+    {
+      "path": "assets/photos/catalog/Cessna337.webp",
+      "bytes": 7264,
+      "sha256": "526342af191275d91ba1b4c5423223c135574a3b9497f366d10d1dd647f0f119"
+    },
+    {
+      "path": "assets/photos/catalog/TU-114.webp",
+      "bytes": 5616,
+      "sha256": "681daf88330a5091866d43b8322971e1f79fc993ef03d9c57276334432761328"
+    },
+    {
+      "path": "assets/photos/catalog/Tu-134.webp",
+      "bytes": 5324,
+      "sha256": "99da8f718fc7b7d805eb75a73d5d813fc20753696bec742b5dec03c91090f235"
+    },
+    {
+      "path": "assets/photos/catalog/bleriot-XI.webp",
+      "bytes": 7574,
+      "sha256": "a7995886a0145a137b57b68d425b6248b92e66cd241d0d1c41528a888dc3087b"
+    },
+    {
+      "path": "assets/photos/catalog/c152.webp",
+      "bytes": 6576,
+      "sha256": "225d2744b1f7784a1fa180ae5d588bb88f05875b0fa6b51f4f51743391d3d228"
+    },
+    {
+      "path": "assets/photos/catalog/c170b.webp",
+      "bytes": 5848,
+      "sha256": "a6119eff93b4936b46b833f5b83880ba935835921c1e17ea0eee6ed34bae17f9"
+    },
+    {
+      "path": "assets/photos/catalog/pa22.webp",
+      "bytes": 6594,
+      "sha256": "2c6f732e6bc1d442370a26ee1fbce01642b8cd57e95119291c216f33d944bab3"
+    },
+    {
+      "path": "assets/photos/catalog/sources.json",
+      "bytes": 4600,
+      "sha256": "30bed6d16d4e6aaf539b38267aa282eb3a4b118c305fea74c8d88f5e9fe93fc1"
+    },
+    {
+      "path": "assets/photos/exhibits/README.txt",
+      "bytes": 263,
+      "sha256": "28af3546d3a00655bece33e1241aafe11a0736a83aa7c1b7ef2f0a7bb88b3d7a"
+    },
+    {
+      "path": "assets/photos/exhibits/an2-1947.webp",
+      "bytes": 55990,
+      "sha256": "5d96e3a388fbbdbaa80412aec1aba370f9ebe86e5b4bf8a35069226e66c190f0"
+    },
+    {
+      "path": "assets/photos/exhibits/da40.webp",
+      "bytes": 110394,
+      "sha256": "18881c289b02ef07c03e48a907882678ede01e8259911ec0187a11385e37ebd6"
+    },
+    {
+      "path": "assets/photos/exhibits/ekranoplan-km-1966.webp",
+      "bytes": 23330,
+      "sha256": "14e27e8313a2f718c6c2d9ea9087118f4ee21592e978c4f68e79f30e90be7a23"
+    },
+    {
+      "path": "assets/photos/exhibits/i16-1937.webp",
+      "bytes": 80002,
+      "sha256": "d0a659f1ebef4b40397ecb96799979a44991f7ea7fa2929e5dd78da61db10c8d"
+    },
+    {
+      "path": "assets/photos/exhibits/skyhawk-1956.webp",
+      "bytes": 122714,
+      "sha256": "08d837cd4f035a5d672c67004124e9e660cdeedf6a14d3c988e24aad0ce3927a"
+    },
+    {
+      "path": "assets/photos/exhibits/sopwith-1917.webp",
+      "bytes": 43866,
+      "sha256": "d599fdd2815ec447cb76c630fc9a212ad5084ffa5568c9bf7171af707546d7be"
+    },
+    {
+      "path": "assets/photos/exhibits/sources.json",
+      "bytes": 3260,
+      "sha256": "fd649d4e6e9f7c5b3932cbb5f3df929411383a8c680ea9d7783d2fe94ad0bd19"
+    },
+    {
+      "path": "assets/photos/exhibits/u2-1928.webp",
+      "bytes": 54494,
+      "sha256": "98ad95edb22cee81199701a1e43a377165915c216bcc85f88a9b4f0b9ca0c399"
+    },
+    {
+      "path": "assets/photos/pik-20.webp",
+      "bytes": 110854,
+      "sha256": "cf435dc59933cbd9cb625fa527c8fae2df859c13949deae76b22f0623459b7d3"
+    },
+    {
+      "path": "assets/photos/tunnel-preview.webp",
+      "bytes": 9360,
+      "sha256": "ba5d95580071d827b2849cee35d931fbce0782a00bc3963a86848498a5b538a8"
+    },
+    {
+      "path": "assets/photos/workshop-preview.webp",
+      "bytes": 5376,
+      "sha256": "40da6ffc5c41ded5d784e140f8e863725f38f4fe637aa8e14be5ad0aa017673d"
+    },
+    {
+      "path": "assets/teacher-videos/airflow.jpg",
+      "bytes": 56382,
+      "sha256": "67efecbb64c76f00062aa91bb4f95aa8a25a375a86e0eb931169a4cc54e8546b"
+    },
+    {
+      "path": "assets/teacher-videos/airflow.mp4",
+      "bytes": 13842772,
+      "sha256": "8751d10babffdcd75e727ca99b354dfb149154e0f90d4d37d597a725919a97db"
+    },
+    {
+      "path": "assets/teacher-videos/airflow.vtt",
+      "bytes": 5043,
+      "sha256": "0a75f3fac47c18d2c5a91a8d51a3de12137dd9c888087aca33f10a6631bb1d51"
+    },
+    {
+      "path": "assets/teacher-videos/assembly.jpg",
+      "bytes": 40653,
+      "sha256": "9b0b03879d2f1444bb886422bc195dfa90418ef523ea11b867ccfe411314f06b"
+    },
+    {
+      "path": "assets/teacher-videos/assembly.mp4",
+      "bytes": 2447358,
+      "sha256": "25d0eb757e2a69425ca747333247d98527602e0bea7c287fe8f5b9d70a987df6"
+    },
+    {
+      "path": "assets/teacher-videos/assembly.vtt",
+      "bytes": 4989,
+      "sha256": "769fec8f9927399cd58f782135ec689ea1e7dce62e64aab8964e1064669f6422"
+    },
+    {
+      "path": "assets/teacher-videos/course.js",
+      "bytes": 56019,
+      "sha256": "922746084f202ed4173b55f143f76c820a92d21486dd0cb29b049a810ffb1df3"
+    },
+    {
+      "path": "assets/teacher-videos/planning.jpg",
+      "bytes": 33542,
+      "sha256": "958295376de2fbec5c1d7f5bc6c03664055b9f0f6038083993d93aff357d66c8"
+    },
+    {
+      "path": "assets/teacher-videos/planning.mp4",
+      "bytes": 2021737,
+      "sha256": "84a5498aa6532f612463ba7d29cf2a5218ba2371c43922e00f2b0c467d4d09b5"
+    },
+    {
+      "path": "assets/teacher-videos/planning.vtt",
+      "bytes": 4681,
+      "sha256": "b7db99f681d478e82fa811550663fc06eaa304e35fb668a3bd696db402d4abe8"
+    },
+    {
+      "path": "assets/teacher-videos/review.jpg",
+      "bytes": 35940,
+      "sha256": "8c88e479dbfadf37a595c8b814c9eb7ec7d59b99166a24573282d36552c7c443"
+    },
+    {
+      "path": "assets/teacher-videos/review.mp4",
+      "bytes": 2031106,
+      "sha256": "140bb0264e800ed66ed6ac040dcb4047aaa5c17c0d59cc2f0dafce85a7f66ffd"
+    },
+    {
+      "path": "assets/teacher-videos/review.vtt",
+      "bytes": 4882,
+      "sha256": "046b995be9d73604a616a0abe982bb182f91e0f6626bbfe7d14986d95627b590"
+    },
+    {
+      "path": "assets/teacher-videos/workshop.jpg",
+      "bytes": 38001,
+      "sha256": "385309181ae12877e563780890fe0336c250b1b9a76547fc25c10114a1bb8291"
+    },
+    {
+      "path": "assets/teacher-videos/workshop.mp4",
+      "bytes": 2167462,
+      "sha256": "faa83286b2c94d3af25e1a2d4e8f45bcecac28ebbfa658e94029f1125d415743"
+    },
+    {
+      "path": "assets/teacher-videos/workshop.vtt",
+      "bytes": 4947,
+      "sha256": "7c806afbe160f385541fa4acff256ddab53fdfca60b6771a8d1ff939bc1e218b"
+    },
+    {
+      "path": "assets/vendor/THIRD_PARTY.json",
+      "bytes": 3055,
+      "sha256": "5e7ba6f3247efc71d54f372b93574759e6ed8af75f940509feaff07944765774"
+    },
+    {
+      "path": "assets/vendor/aeolus-LICENSE.txt",
+      "bytes": 1084,
+      "sha256": "ec24a0db3c8d6001add92d89e7a78e4d885e06615b7ddac9b4d2e9bd851c526b"
+    },
+    {
+      "path": "assets/vendor/aeolus-section.js",
+      "bytes": 20606,
+      "sha256": "59f35a54d942474cbc6cbaafe76185ea8fc5c0db12609de9b8457eab84a000b6"
+    },
+    {
+      "path": "assets/vendor/dockview-LICENSE.txt",
+      "bytes": 1084,
+      "sha256": "9edb89dcc313b1f897ba5a769e91ad6aaa0edc7abbda400612b11caa033e8388"
+    },
+    {
+      "path": "assets/vendor/dockview-core.min.js",
+      "bytes": 565279,
+      "sha256": "a8c057a60498c907e765ff05f120eff7bdf48002e6cdaf43ddd0b4594e83513b"
+    },
+    {
+      "path": "assets/vendor/jsbsim/engine.mjs",
+      "bytes": 122471,
+      "sha256": "1652f81718a69bb6ec22a786be5495ee3f9b5f6ca5c5c67487948f918495d55a"
+    },
+    {
+      "path": "assets/vendor/jsbsim/engine.wasm",
+      "bytes": 1588236,
+      "sha256": "2c79b90ff12c7cd94b36a9af8db07e0bde19ffe4e2716816dc6cea8ad4f8de92"
+    },
+    {
+      "path": "assets/vendor/jsbsim/sdk.mjs",
+      "bytes": 27044,
+      "sha256": "d54a8be7dcdaec9f4f70aed2580797d67e6e18aff60b1bf5bbfd2df915ac5bc7"
+    },
+    {
+      "path": "assets/vendor/licenses/replicad-MIT.txt",
+      "bytes": 1063,
+      "sha256": "7a3c098c1cf5d8de05efa0b930e7c8398c221da2a59032b617057fb7f122cf70"
+    },
+    {
+      "path": "assets/vendor/licenses/replicad-opencascadejs-LGPL-2.1.txt",
+      "bytes": 26526,
+      "sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331"
+    },
+    {
+      "path": "assets/vendor/licenses/replicad-threejs-helper-MIT.txt",
+      "bytes": 1063,
+      "sha256": "7a3c098c1cf5d8de05efa0b930e7c8398c221da2a59032b617057fb7f122cf70"
+    },
+    {
+      "path": "assets/vendor/maker-LICENSE.txt",
+      "bytes": 15615,
+      "sha256": "7b641aee4664a506898aceb952dd4d91c3b68a2858e47c5e71f4480573266b7b"
+    },
+    {
+      "path": "assets/vendor/maker.js",
+      "bytes": 470573,
+      "sha256": "bc8d1a213a64954e6909d18aeb2bffbdc93079903f71573087520d360338ebf3"
+    },
+    {
+      "path": "assets/vendor/neuralfoil-LICENSE.txt",
+      "bytes": 1095,
+      "sha256": "beba2a70d75db46e39423a6bb7051bbf1e59d47e2b320c38da615ecef72955f6"
+    },
+    {
+      "path": "assets/vendor/neuralfoil-xsmall.json",
+      "bytes": 338542,
+      "sha256": "917a5e767c2a64db0c4f43aabe327d9b1ef8076cbef072141d559ee1d045d621"
+    },
+    {
+      "path": "assets/vendor/replicad-cad-worker.js",
+      "bytes": 456175,
+      "sha256": "da5b178a3a10dcf25a5fe774390dc0fb7da8eb6712da7717f42452c09c55122b"
+    },
+    {
+      "path": "assets/vendor/replicad_single.wasm",
+      "bytes": 22942327,
+      "sha256": "a9335919fa64bfeaee3e241d3139ad134022682429c6688e20d8ca12093d33d9"
+    },
+    {
+      "path": "assets/vendor/three-LICENSE.txt",
+      "bytes": 1081,
+      "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+    },
+    {
+      "path": "assets/vendor/toubkal/SketchEdit2D.mjs",
+      "bytes": 31687,
+      "sha256": "0a43b444b5915da7d2e9230f240c3cd70206dcf43e9c784136e37c48b0eda98f"
+    },
+    {
+      "path": "assets/vendor/uch-dere-three.js",
+      "bytes": 732542,
+      "sha256": "396d67f2aefc6c4141ccc7a69fabbf52e8f1f905b42b8374a309c367945379c0"
+    },
+    {
+      "path": "assets/vendor/webvsp/webvsp_wasm.mjs",
+      "bytes": 18138,
+      "sha256": "7f67adf9d71252e4135ef96298e924740f3398bbc9aadc2552bf988a6602b7f8"
+    },
+    {
+      "path": "assets/vendor/webvsp/webvsp_wasm_bg.wasm",
+      "bytes": 403204,
+      "sha256": "65e5aca68bf252beebcd95d2db538b5999284c14588279e64b0e1d2c23c0d10c"
+    },
+    {
+      "path": "platform/icon-192.png",
+      "bytes": 3254,
+      "sha256": "e468f866a5817311c8f5470d101d180c09f82e04ec6af048150d8e8eeb9bb1f2"
+    },
+    {
+      "path": "platform/icon-512.png",
+      "bytes": 3643,
+      "sha256": "33ed2c1df0b8900dc4fcae2953981066b73d94481d6836f5866af34683d46350"
+    },
+    {
+      "path": "src-tauri/icons/icon.ico",
+      "bytes": 13939,
+      "sha256": "903ecfca57b571bbc4794d318b9e270080e24c49d724525b9e7a542aee131964"
+    },
+    {
+      "path": "src/app-museum-data.js",
+      "bytes": 5426909,
+      "sha256": "b39ec5b74dbabe411c727b83e9cd19e6c6b31e197a6acc59eff6e2f9dab7e46f"
+    },
+    {
+      "path": "src/vendor/drawing-font/GOST2.304-81TypeA-Regular.ttf",
+      "bytes": 119532,
+      "sha256": "8cfa1e84e0c51ecbb4b8b4074c419110dc8c0c27bdc11cbee222f2eecfe2eea5"
+    }
+  ],
+  "cleanOfflineTests": 448,
+  "nativeStageResources": 186
+}

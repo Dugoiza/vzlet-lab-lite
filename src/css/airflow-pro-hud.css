@@ -1,0 +1,124 @@
+/* ============================================================
+   ВЗЛЁТ LAB · ПРОФЕССИОНАЛЬНЫЙ HUD АЭРОТРУБЫ (5–11 кл. / ВУЗ)
+   ============================================================ */
+.airflow-pro-hud {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line, #dce0d5);
+}
+.pro-hud-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--rule, #d4dad2);
+  border-radius: 7px;
+  background: var(--paper-2, #eef0e8);
+}
+.pro-hud-tiers button {
+  min-height: 29px;
+  padding: 3px 5px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink-2, #4b554d);
+  font: 600 11px/1.15 var(--font);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.pro-hud-tiers button[aria-pressed="true"] {
+  background: var(--studio-panel, #242c26);
+  color: #ffffff;
+}
+.pro-hud-verdict {
+  display: grid;
+  gap: 6px;
+  padding: 9px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  font: 12px/1.35 var(--font);
+}
+.pro-hud-verdict strong { font-weight: 650; }
+.pro-hud-ok { background: #eff8f2; border-color: #9ad1b0; color: #164e2e; }
+.pro-hud-warn { background: #fff7e8; border-color: #ebc27a; color: #7a4508; }
+.pro-hud-info { background: #eff5fc; border-color: #b4cdf0; color: #1a3f75; }
+.pro-hud-vec-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 550 11.5px var(--font);
+  cursor: pointer;
+  opacity: 0.92;
+}
+.pro-hud-vec-toggle input { width: 14px; height: 14px; min-height: 14px; margin: 0; accent-color: var(--blue); }
+
+.pro-hud-bars { display: grid; gap: 7px; }
+.pro-bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 8px;
+  font: 550 11.5px/1.2 var(--font);
+}
+.pro-bar b { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.pro-bar i {
+  grid-column: 1 / -1;
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  transition: width 0.16s ease;
+}
+
+.pro-hud-chart-box {
+  padding: 8px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 7px;
+  background: var(--sheet, #ffffff);
+  color: var(--ink);
+}
+.pro-hud-chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  margin-bottom: 4px;
+  font: 600 11.5px/1.25 var(--font);
+}
+.pro-hud-chart-head b { font: 600 11px var(--mono); color: var(--blue); font-variant-numeric: tabular-nums; }
+.pro-hud-svg { display: block; width: 100%; height: auto; color: var(--ink); }
+
+.pro-hud-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  margin: 0;
+}
+.pro-hud-grid > div {
+  padding: 6px 7px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--sheet, #ffffff);
+}
+.pro-hud-grid dt { font: 500 10px/1.2 var(--font); color: var(--ink-2); }
+.pro-hud-grid dd { margin: 2px 0 0; font: 650 12px/1.2 var(--mono); color: var(--ink); font-variant-numeric: tabular-nums; }
+.pro-hud-grid > div[data-status="warn"] { border-color: #eab308; }
+.pro-hud-grid > div[data-status="ok"] dd { color: var(--ok, #17845B); }
+
+html[data-theme="blueprint"] .pro-hud-ok,
+html[data-theme="cockpit"] .pro-hud-ok,
+html[data-theme="techno"] .pro-hud-ok { background: #0e3329; border-color: #10b981; color: #d1fae5; }
+html[data-theme="blueprint"] .pro-hud-warn,
+html[data-theme="cockpit"] .pro-hud-warn,
+html[data-theme="techno"] .pro-hud-warn { background: #36260d; border-color: #f59e0b; color: #fef3c7; }
+html[data-theme="blueprint"] .pro-hud-info,
+html[data-theme="cockpit"] .pro-hud-info,
+html[data-theme="techno"] .pro-hud-info { background: #122d52; border-color: #38bdf8; color: #e0f2fe; }
+html[data-theme="blueprint"] .pro-hud-tiers,
+html[data-theme="cockpit"] .pro-hud-tiers,
+html[data-theme="techno"] .pro-hud-tiers { background: #0c131d; border-color: #273a54; }
+html[data-theme="blueprint"] .pro-hud-tiers button,
+html[data-theme="cockpit"] .pro-hud-tiers button,
+html[data-theme="techno"] .pro-hud-tiers button { color: #b8cde3; }
+html[data-theme="techno"] .pro-hud-tiers button[aria-pressed="true"] { background: #00d4f0; color: #051018; }
+html[data-theme="cockpit"] .pro-hud-tiers button[aria-pressed="true"] { background: #d97706; color: #0b0e11; }

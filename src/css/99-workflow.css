@@ -1,0 +1,111 @@
+/* One continuous model workflow. Secondary tools stay in the section menu. */
+#screens{position:relative}
+#scr-builder .studio-tools #studio-shape{width:auto;min-width:0;padding:0 10px;
+  font:600 11px/1 var(--font);white-space:nowrap;color:#253128;border-left:1px solid #c9cec5;border-radius:0}
+#scr-builder .studio-tools #studio-shape:hover{background:#e7ede5}
+#scr-draw.on.embedded{position:absolute;inset:12px;z-index:20;display:grid;
+  grid-template-columns:minmax(320px,1fr) minmax(320px,.85fr) 300px;
+  grid-template-rows:50px minmax(0,1fr);
+  border:1px solid #aab5ad;background:#f8faf7;box-shadow:0 14px 48px #19282145;
+  overflow:hidden}
+#scr-draw .draw-return{grid-column:1/-1;display:flex;align-items:center;gap:14px;
+  padding:0 15px;background:#202924;color:#f8faf7;border-bottom:1px solid #49564d}
+.draw-return button{border:1px solid #708176;background:transparent;color:inherit;border-radius:3px;
+  padding:6px 11px;font:600 12px var(--font);cursor:pointer}
+.draw-return button:hover{background:#37473e}
+.draw-return strong{font:650 17px var(--font)}
+.draw-return span{font:500 12px var(--font);color:#bac9bd;margin-left:auto}
+#draw-mobile-preview{display:none}
+#draw-view-toggle{white-space:nowrap}
+#scr-draw.on.embedded>.stagewrap{grid-column:1;grid-row:2;min-height:0}
+#scr-draw.on.embedded>.draw-scene{grid-column:2;grid-row:2;min-height:0;
+  height:auto;margin:0;border:0;border-inline:1px solid #b8c8ba;background:#eff2e9}
+#scr-draw.on.embedded>.labside{grid-column:3;grid-row:2;min-height:0;overflow:auto}
+#scr-draw .draw-points{margin-bottom:18px}
+#scr-draw .stage-tools{top:12px}
+#scr-draw .stage-bottom{left:0;right:0;bottom:0;padding:8px 12px;
+  background:#f8faf7f2;border-top:1px solid #d1dcd3}
+#scr-draw #draw-hint{font:500 11px/1.4 var(--font);color:#4b5c52}
+.draw-preview{margin:0 0 14px;border:1px solid #cbd4cc;background:#f3f5f0;
+  position:relative;height:150px;overflow:hidden}
+.draw-preview canvas{width:100%;height:100%;display:block}
+.draw-preview figcaption{position:absolute;left:8px;bottom:6px;padding:3px 5px;
+  background:#ffffffe0;color:#415348;font:600 10px var(--font)}
+
+/* The tunnel starts with one aircraft, two input controls and one legend. */
+#scr-lab .airflow-tools{gap:7px}
+.airflow-more{position:relative;z-index:12}
+.airflow-more summary{list-style:none;cursor:pointer;min-height:34px;padding:6px 10px;
+  border:1px solid #bdc7c7;background:#fff;font:600 12px var(--font);display:flex;align-items:center}
+.airflow-more summary::after{content:"⌄";margin-left:10px}
+.airflow-more summary::-webkit-details-marker{display:none}
+.airflow-more[open]>div{position:absolute;top:38px;left:0;min-width:208px;
+  padding:5px;background:#fff;border:1px solid #bdc7c7;box-shadow:0 10px 24px #22352d2e}
+.airflow-more button{display:block;width:100%;text-align:left;border:0;background:#fff;padding:8px 10px}
+.airflow-more button:hover{background:#ebf0ed}
+.tunnel-pin{width:100%;margin:3px 0 10px}
+.tunnel-hint{font:500 12px/1.4 var(--font);color:#586760;margin:0 0 10px}
+.tunnel-edit{width:100%;margin:8px 0 14px}
+.tunnel-flight{width:100%;display:flex;align-items:center;justify-content:space-between;margin:0 0 14px;background:#202d2b;color:#fff;text-align:left}
+.tunnel-flight:hover{background:#32443e}
+.flight-journey,.drawing-journey{display:grid;gap:6px;margin:9px 0 16px;padding:11px 0;border-block:1px solid #d2d9d1}
+.flight-journey{grid-template-columns:1fr 1fr}
+.flight-journey button,.drawing-journey button{border:0;background:#f1f4ee;color:#293c31;min-height:36px;padding:7px 9px;cursor:pointer;font:600 12px/1.3 var(--font);text-align:left}
+.flight-journey button:last-child{background:#26332d;color:#fff}
+.drawing-journey button:hover,.flight-journey button:hover{filter:brightness(.94)}
+.drawing-journey{grid-template-columns:1fr 1fr}
+.tunnel-compare{border:1px solid #b9c9bf;background:#f1f6f2;padding:12px 13px;color:#26372d}
+:is(.tunnel-compare,#lab-saved-comparison) strong{display:block;font:650 14px/1.3 var(--font)}
+:is(.tunnel-compare,#lab-saved-comparison) :is(p,small){display:block;font:500 12px/1.45 var(--font);margin:5px 0 0;color:#52645a;overflow-wrap:anywhere}
+.tunnel-comparison-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:9px 0 0}
+.tunnel-comparison-summary div{border-top:1px solid #b9c9bf;padding:5px 1px;overflow-wrap:anywhere}
+.tunnel-comparison-summary dt{font:500 11px/1.3 var(--font);color:#52645a}
+.tunnel-comparison-summary dd{margin:3px 0 0;font:650 12px/1.35 var(--mono)}
+:is(.tunnel-compare,#lab-saved-comparison) details{margin:8px 0;border-block:1px solid #cedbd0;padding:7px 0}
+:is(.tunnel-compare,#lab-saved-comparison) summary{font:650 12px/1.35 var(--font);cursor:pointer}
+:is(.tunnel-compare,#lab-saved-comparison) table{width:100%;margin-top:7px;border-collapse:collapse;table-layout:fixed}
+:is(.tunnel-compare,#lab-saved-comparison) tr>*{padding:6px 2px;border-bottom:1px solid #dae5dc;text-align:right;overflow-wrap:anywhere;font:600 12px/1.3 var(--mono)}
+:is(.tunnel-compare,#lab-saved-comparison) tr>:first-child{width:39%;text-align:left;font-family:var(--font)}
+.tunnel-comparison-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tunnel-comparison-actions button{min-height:36px;text-align:left}
+#lab-saved-comparison{width:min(560px,94vw);max-height:88dvh;overflow:auto;border:1px solid #52645a;background:#f1f6f2;color:#26372d;padding:16px}
+#lab-saved-comparison header{position:sticky;top:-16px;z-index:1;background:#f1f6f2;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:-16px -16px 10px;padding:12px 16px;border-bottom:1px solid #cedbd0}
+#lab-saved-comparison h2{margin:0;font:650 21px/1.2 var(--font)}
+#lab-saved-comparison header button{min-height:40px}
+#lab-saved-comparison::backdrop{background:#15262d87}
+@media(max-width:600px){.tunnel-comparison-actions button,#lab-saved-comparison header button{min-height:44px}}
+.tunnel-advanced{border-top:1px solid #cad4ce;padding-top:10px;margin-top:4px}
+.tunnel-advanced>summary{font:600 12px var(--font);cursor:pointer;color:#33483c;padding:5px 0}
+.tunnel-advanced[open]>summary{margin-bottom:12px}
+.tunnel-explain{margin-top:11px;border-top:1px solid #cad4ce;padding-top:7px}
+.tunnel-explain>summary{font:600 12px var(--font);cursor:pointer;color:#485b50;padding:5px 0}
+.tunnel-explain .note{margin:5px 0 0}
+#scr-lab .airflow-caption{justify-content:space-between}
+#scr-lab #pressure-colorbar:not([hidden]),#scr-lab #airflow-colorbar:not([hidden]){width:min(50%,410px)}
+@media(max-width:740px){
+  #scr-lab #pressure-colorbar:not([hidden]),#scr-lab #airflow-colorbar:not([hidden]){width:100%;max-width:410px}
+}
+@media(min-width:761px) and (max-width:1080px){
+  #scr-draw.on.embedded{grid-template-columns:minmax(0,1fr) 300px}
+  #scr-draw.on.embedded>.draw-scene{grid-column:2;grid-row:2;height:180px;border:0;border-bottom:1px solid #b8c8ba}
+  #scr-draw.on.embedded>.labside{grid-column:2;grid-row:2;margin-top:180px}
+}
+@media(max-width:760px){
+  .airflow-more[open]>div{left:auto;right:0}
+}
+@media(max-width:760px){
+  #scr-draw.on.embedded{inset:0;display:flex;flex-direction:column;overflow:auto}
+  #scr-draw .draw-return{position:sticky;top:0;z-index:4;min-height:54px;flex:none;gap:6px;padding:0 7px}
+  #scr-draw .draw-return strong{font-size:14px;white-space:nowrap}
+  #scr-draw .draw-return button{font-size:10px;padding:6px 7px}
+  #scr-draw .draw-return span{display:none}
+  #draw-view-toggle{margin-left:auto}
+  #draw-mobile-preview{display:block}
+  #scr-draw.on.embedded>.stagewrap{height:min(54svh,540px);min-height:360px;flex:none}
+  #scr-draw.on.embedded>.draw-scene{display:none;height:min(54svh,540px);min-height:360px;flex:none;border:0;border-block:1px solid #b8c8ba;order:1}
+  #scr-draw.on.embedded.preview-mode>.draw-scene{display:block}
+  #scr-draw.on.embedded.preview-mode>.stagewrap{display:none}
+  #scr-draw.on.embedded>.labside{flex:none;overflow:visible;order:2}
+  #scr-draw .draw-points .pr input{min-height:39px}
+  #scr-builder .studio-tools #studio-shape{font-size:10px;padding-inline:5px}
+}

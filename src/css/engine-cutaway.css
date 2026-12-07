@@ -1,0 +1,63 @@
+/* ============================================================
+   ВЗЛЁТ LAB · СТИЛИ 3D МОТОРНОГО СТЕНДА (ДВИГАТЕЛИ В РАЗРЕЗЕ)
+   ============================================================ */
+.ec-page{max-width:1160px;display:grid;gap:20px;color:var(--ink)}
+.ec-page *{box-sizing:border-box}
+.ec-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,0.85fr);gap:18px;align-items:center;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.ec-hero-copy{display:grid;gap:8px}
+.ec-hero-copy h1{font-size:clamp(22px,2.8vw,36px);line-height:1.1;letter-spacing:-0.03em}
+.ec-lead{font-size:14.5px;color:var(--ink-2)}
+.ec-ref-photo{margin:0;border:1px solid var(--rule-2);border-radius:12px;overflow:hidden;background:#09111d}
+.ec-ref-photo img{display:block;width:100%;height:190px;object-fit:cover}
+.ec-ref-photo figcaption{padding:7px 10px;font-size:11.5px;line-height:1.35;color:var(--ink-2);background:var(--sheet)}
+
+.ec-bench{border:1px solid var(--rule-2);border-radius:14px;background:var(--sheet);overflow:hidden;display:grid}
+.ec-top-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px 16px;padding:12px 16px;background:var(--paper);border-bottom:1px solid var(--rule)}
+.ec-ctl{display:grid;gap:4px;font-size:12px;color:var(--ink-2)}
+.ec-ctl span{display:flex;justify-content:space-between;gap:6px}
+.ec-ctl output{font:700 12.5px var(--mono);color:var(--blue)}
+.ec-ctl input{width:100%;accent-color:var(--blue)}
+
+.ec-stage-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(270px,0.85fr)}
+.ec-webgl-wrap{display:grid;background:#09111d}
+.ec-webgl{width:100%;height:410px;display:block;cursor:grab;touch-action:none}
+.ec-webgl:active{cursor:grabbing}
+.ec-hud-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:#1e293b;border-top:1px solid #1e293b}
+.ec-kpi{background:#0f172a;padding:9px 12px;display:grid;gap:2px}
+.ec-kpi span{font-size:11px;color:#94a3b8}
+.ec-kpi b{font:700 14.5px var(--mono);color:#f8fafc}
+.ec-kpi.is-hot b{color:#ff5533}
+.ec-canvas-hint{padding:7px 12px;font-size:11.5px;color:#94a3b8;background:#070d17;border-top:1px solid #1e293b}
+
+.ec-inspector{border-left:1px solid var(--rule);padding:14px;display:grid;gap:12px;align-content:start;background:var(--sheet)}
+.ec-part-pills{display:grid;gap:5px}
+.ec-part-btn{text-align:left;padding:7px 10px;border:1px solid var(--rule);border-radius:7px;background:var(--paper);color:var(--ink);font:550 12.5px/1.25 var(--font);cursor:pointer}
+.ec-part-btn[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.ec-part-card{display:grid;gap:8px;padding-top:10px;border-top:1px solid var(--rule)}
+.ec-part-card h3{font-size:15.5px;color:var(--ink)}
+.ec-mat{font-size:12px;color:var(--ink-2)}
+.ec-mat b{color:var(--ink)}
+.ec-part-card p{font-size:13.5px;line-height:1.5;color:var(--ink-2)}
+
+.ec-stations-wrap{padding:12px 16px;border-top:1px solid var(--rule);background:var(--paper);display:grid;gap:8px}
+.ec-stations-title{font:600 12px var(--mono);color:var(--ink-2)}
+.ec-stations{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.ec-st-cell{padding:8px 10px;border:1px solid var(--rule-2);border-radius:8px;background:var(--sheet);display:grid;gap:2px}
+.ec-st-code{font:600 11px var(--mono);color:var(--blue)}
+.ec-st-cell strong{font:700 13px var(--mono);color:var(--ink)}
+.ec-st-cell small{font-size:11.5px;color:var(--ink-3)}
+
+.ec-faults-bar{padding:14px 16px;border-top:1px solid var(--rule);display:grid;gap:10px}
+.ec-fault-btns{display:flex;flex-wrap:wrap;gap:8px}
+.ec-fault-btn{min-height:36px;padding:6px 12px;border:1px solid var(--rule-2);border-radius:8px;background:var(--paper);color:var(--ink);font:550 12.5px var(--font);cursor:pointer}
+.ec-fault-btn[aria-pressed="true"]{background:var(--orange);border-color:var(--orange);color:#fff}
+.ec-status{padding:11px 14px;border-radius:9px;font-size:13.5px;font-weight:550;line-height:1.45}
+.ec-status.is-ok{background:var(--green-t);border:1px solid var(--green);color:var(--ink)}
+.ec-status.is-danger{background:var(--red-t);border:1px solid var(--red);color:var(--ink)}
+
+@media(max-width:920px){
+  .ec-hero,.ec-stage-grid{grid-template-columns:1fr}
+  .ec-inspector{border-left:0;border-top:1px solid var(--rule)}
+  .ec-hud-strip{grid-template-columns:1fr 1fr}
+  .ec-webgl{height:310px}
+}

@@ -1,0 +1,415 @@
+/* ============================================================
+   ВЗЛЁТ LAB · СТУДИЯ 3D (режим в духе Blender)
+   ============================================================ */
+
+.bl-shelf {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 5px;
+  border: 1px solid var(--studio-stroke, var(--rule-2));
+  border-radius: 8px;
+  background: var(--studio-sheet, var(--sheet));
+  box-shadow: 0 8px 24px rgba(15, 23, 30, 0.14);
+}
+.bl-shelf[hidden] { display: none; }
+.bl-shelf button {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  align-items: center;
+  gap: 7px;
+  min-height: 30px;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--ink-2);
+  font: 550 11.5px/1.1 var(--font);
+  text-align: left;
+  cursor: pointer;
+}
+.bl-shelf button:hover {
+  background: var(--paper-2, #eaece4);
+  color: var(--ink);
+}
+.bl-shelf button[aria-pressed="true"] {
+  background: var(--studio-panel, #242c26);
+  color: #ffffff;
+}
+
+.bl-modal-bar {
+  position: absolute;
+  top: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 7px 12px;
+  border: 1px solid var(--ink);
+  border-radius: 6px;
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: 0 10px 26px rgba(15, 23, 30, 0.18);
+  font: 500 12px/1.3 var(--font);
+}
+.bl-modal-bar[hidden] { display: none; }
+.bl-modal-bar code {
+  font: 700 13px var(--mono);
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--paper-2);
+}
+.bl-ax {
+  padding: 2px 7px;
+  border-radius: 4px;
+  font: 650 11px var(--mono);
+  color: #fff;
+  background: #475569;
+}
+.bl-ax-x { background: #e04f33; }
+.bl-ax-y { background: #2d8a56; }
+.bl-ax-z { background: #2563eb; }
+.bl-modal-bar .bl-hint { color: var(--ink-2); font-size: 11px; }
+
+.bl-add-menu {
+  position: absolute;
+  top: 68px;
+  left: 84px;
+  z-index: 12;
+  width: min(680px, calc(100% - 104px));
+  max-height: calc(100% - 92px);
+  overflow: auto;
+  padding: 14px;
+  border: 1px solid var(--rule-2);
+  border-radius: 8px;
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: 0 18px 46px rgba(15, 23, 30, 0.24);
+}
+.bl-add-menu[hidden] { display: none; }
+.bl-add-menu header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.bl-add-menu header button {
+  border: 1px solid var(--rule-2);
+  background: transparent;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.bl-add-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.bl-add-cols h4 {
+  margin: 0 0 10px;
+  font: 650 12.5px/1.3 var(--font);
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.bl-add-group {
+  margin-bottom: 10px;
+}
+.bl-add-group:last-child { margin-bottom: 0; }
+.bl-add-group h5 {
+  margin: 0 0 5px;
+  font: 600 11px/1.25 var(--font);
+  color: var(--ink-3);
+}
+.bl-add-cols button {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  margin-bottom: 5px;
+  padding: 7px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+.bl-add-cols button:hover {
+  border-color: var(--blue);
+  background: var(--sheet);
+}
+.bl-add-cols b { font: 600 12.5px/1.25 var(--font); }
+.bl-add-cols small { font: 11px/1.3 var(--font); color: var(--ink-2); }
+
+.bl-inspector { display: grid; gap: 10px; }
+.bl-box {
+  padding: 10px 11px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+}
+.bl-box h3 {
+  margin: 0 0 8px;
+  font: 650 13px/1.3 var(--font);
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.bl-asm-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 8px;
+}
+.bl-asm-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 550 12px/1.2 var(--font);
+  color: var(--ink);
+  cursor: pointer;
+}
+.bl-asm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px 8px;
+}
+.bl-asm-field {
+  display: grid;
+  gap: 3px;
+  font: 550 11px/1.2 var(--font);
+  color: var(--ink-2);
+}
+.bl-asm-field.bl-asm-wide { grid-column: 1 / -1; }
+.bl-asm-field input,
+.bl-asm-field select {
+  height: 30px;
+  min-height: 0;
+  padding: 2px 7px;
+  font: 500 12px var(--font);
+  font-variant-numeric: tabular-nums;
+}
+.bl-asm-field input { text-align: right; }
+.bl-quick-adds {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+/* Визуальные 3D SVG-карточки авиадеталей (в меню Shift+A и инспекторе) */
+.bl-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+.bl-add-cols .bl-part-card,
+.bl-quick-adds .bl-part-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  margin-bottom: 0;
+  padding: 7px 6px 6px;
+  border: 1px solid var(--rule-2);
+  border-radius: 7px;
+  background: var(--sheet);
+  color: var(--ink);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.14s ease, transform 0.12s ease, box-shadow 0.14s ease;
+}
+.bl-add-cols .bl-part-card:hover,
+.bl-quick-adds .bl-part-card:hover {
+  border-color: var(--blue);
+  background: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(25, 93, 216, 0.10);
+}
+.bl-part-thumb {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 44px;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #faf8f4, #f1ece2);
+  border: 1px solid rgba(120, 95, 65, 0.14);
+}
+.bl-part-thumb svg {
+  display: block;
+  width: 60px;
+  height: 40px;
+}
+.bl-part-card b {
+  font: 650 11.5px/1.2 var(--font);
+  color: var(--ink);
+}
+.bl-part-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--paper-2, #eaece4);
+  color: var(--ink-2);
+  font: 600 9.5px/1.35 var(--mono);
+  white-space: nowrap;
+}
+
+/* Селектор вшивки мотора (моторама в нос / в крыло / на пилон) */
+.bl-mount-block {
+  margin: 0 0 9px;
+}
+.bl-mount-label {
+  display: block;
+  margin-bottom: 5px;
+  font: 600 11px/1.25 var(--font);
+  color: var(--ink-2);
+}
+.bl-mount-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5px;
+}
+.bl-mount-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 31px;
+  padding: 5px 9px;
+  border: 1px solid var(--rule-2);
+  border-radius: 6px;
+  background: var(--sheet);
+  color: var(--ink);
+  font: 600 11.5px/1.2 var(--font);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+.bl-mount-btn:hover {
+  border-color: #b4691e;
+  background: #fdf8ef;
+}
+.bl-mount-btn.is-active,
+.bl-mount-btn[aria-pressed="true"] {
+  border-color: #9c6a30;
+  background: linear-gradient(180deg, #e7c28e, #d4a66a);
+  color: #2f1b06;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.bl-advisor-host {
+  display: block;
+}
+.bl-quick-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.bl-quick-row .btn-sm {
+  text-transform: none;
+  font-family: var(--font);
+  letter-spacing: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.bl-quick-row:last-child { margin-bottom: 0; }
+.bl-flight {
+  display: grid;
+  gap: 3px;
+  padding: 9px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font: 12px/1.35 var(--font);
+}
+.bl-flight-ok { background: var(--green-t, #f1faf5); border-color: #9ed4b8; }
+.bl-flight-warn { background: #fff8eb; border-color: #ebc27a; }
+.bl-flight-bad { background: var(--red-t, #fef3f0); border-color: #e6a194; }
+
+.bl-vec { margin-bottom: 8px; }
+.bl-vec > span { display: block; margin-bottom: 4px; font: 550 11.5px var(--font); color: var(--ink-2); }
+.bl-vec > div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+.bl-vec label { display: grid; grid-template-columns: 12px minmax(0, 1fr); align-items: center; gap: 3px; }
+.bl-vec b { font: 700 10.5px var(--font); color: var(--ink-2); text-align: center; }
+.bl-vec input { height: 30px; min-height: 0; padding: 2px 6px; font: 500 12px var(--font); font-variant-numeric: tabular-nums; text-align: right; }
+
+.bl-snap-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 8px 0;
+  font: 550 11.5px var(--font);
+  color: var(--ink-2);
+}
+.bl-snap-row select { margin-top: 3px; min-height: 30px; font-size: 12px; }
+
+.bl-op-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 6px;
+}
+.bl-op-grid button {
+  min-height: 32px;
+  padding: 5px 7px;
+  border: 1px solid var(--rule-2);
+  border-radius: 4px;
+  background: var(--sheet);
+  color: var(--ink);
+  font: 550 11.5px/1.2 var(--font);
+  cursor: pointer;
+}
+.bl-op-grid button:hover { border-color: var(--blue); }
+.bl-op-grid button.danger { color: var(--bad); }
+
+.bl-muted { font: 12px/1.45 var(--font); color: var(--ink-2); margin-bottom: 8px; }
+.bl-keys summary { cursor: pointer; font: 600 12px var(--font); color: var(--ink-2); padding: 4px 0; }
+.bl-keys ul { margin: 6px 0 0; padding-left: 16px; font: 11.5px/1.45 var(--font); color: var(--ink-2); }
+.bl-keys kbd { font: 600 10.5px var(--mono); padding: 1px 4px; border: 1px solid var(--rule-2); border-radius: 3px; background: var(--sheet); color: var(--ink); }
+
+/* Глазок видимости в дереве сцены (Outliner) */
+.studio-tree-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+}
+.studio-tree-eye {
+  border: 0;
+  background: transparent;
+  color: var(--ink-3);
+  width: 28px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  border-radius: 4px;
+  margin-right: 4px;
+}
+.studio-tree-eye:hover { background: rgba(0, 0, 0, 0.06); color: var(--ink); }
+.studio-tree-eye[aria-pressed="false"] { color: var(--orange); }
+
+@media (max-width: 760px) {
+  .bl-shelf {
+    left: 8px;
+    top: auto;
+    bottom: 54px;
+    transform: none;
+    flex-direction: row;
+    max-width: calc(100% - 16px);
+    overflow-x: auto;
+  }
+  .bl-shelf button { grid-template-columns: 18px; padding: 6px; }
+  .bl-shelf button span { display: none; }
+  .bl-add-menu { left: 10px; width: calc(100% - 20px); top: 10px; }
+  .bl-add-cols { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,628 @@
+/* ВЗЛЁТ LAB · Стили интерактивных историй авиации */
+
+.st-mode-switch{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:4px;
+  padding:4px;
+  margin-bottom:10px;
+  border:1px solid var(--rule-2);
+  border-radius:var(--r-lg);
+  background:var(--paper);
+}
+.st-mode-switch button{
+  border:0;
+  background:transparent;
+  color:var(--ink-2);
+  min-height:40px;
+  padding:6px 8px;
+  border-radius:var(--r);
+  font-size:12px;
+  font-weight:550;
+  line-height:1.25;
+  cursor:pointer;
+  transition:background .12s,color .12s;
+}
+.st-mode-switch button:hover:not([aria-selected="true"]){
+  color:var(--ink);
+  background:rgba(255,255,255,.7);
+}
+.st-mode-switch button[aria-selected="true"]{
+  background:var(--sheet);
+  color:var(--blue);
+  box-shadow:0 1px 2px rgba(23,33,43,.08);
+}
+
+.st-nav-list{display:grid;gap:4px}
+.st-story-btn{min-height:48px}
+.st-nav-meta{font-family:var(--mono);font-size:11px;color:var(--ink-3)}
+
+/* Мост из обычного урока к историческому сюжету */
+.st-lesson-bridge{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  margin:12px 0 4px;
+  padding:10px 12px;
+  border:1px solid var(--rule);
+  border-radius:var(--r-lg);
+  background:var(--paper);
+  font-size:12.5px;
+  color:var(--ink-2);
+}
+
+.st-chip-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  min-height:36px;
+  padding:5px 10px;
+  border:1px solid var(--rule-2);
+  border-radius:var(--r);
+  background:var(--sheet);
+  color:var(--blue);
+  font-size:12.5px;
+  font-weight:520;
+  cursor:pointer;
+  transition:border-color .12s,background .12s;
+}
+.st-chip-btn:hover{
+  border-color:var(--blue);
+  background:var(--blue-t);
+}
+
+/* Основная статья истории */
+.st-article{
+  max-width:1020px;
+  display:grid;
+  gap:24px;
+  color:var(--ink);
+}
+.st-article *{box-sizing:border-box}
+.st-hero{
+  display:grid;
+  gap:10px;
+  padding-bottom:18px;
+  border-bottom:1px solid var(--rule);
+}
+.st-hero h1{
+  font-size:clamp(24px,3.1vw,38px);
+  line-height:1.12;
+  letter-spacing:-.03em;
+  color:var(--ink);
+}
+.st-lead{
+  font-size:clamp(15px,1.5vw,17.5px);
+  color:var(--ink-2);
+  max-width:68ch;
+  line-height:1.5;
+}
+.st-summary{
+  font-size:14.5px;
+  color:var(--ink);
+  max-width:72ch;
+  line-height:1.6;
+}
+.st-meta-bar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+}
+.st-curriculum-links{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  margin-top:4px;
+  font-size:12.5px;
+  color:var(--ink-2);
+}
+
+.st-section{
+  display:grid;
+  gap:12px;
+}
+.st-section h2{
+  font-size:clamp(19px,2vw,24px);
+  line-height:1.2;
+  letter-spacing:-.025em;
+}
+.st-section-sub{
+  font-size:13.5px;
+  color:var(--ink-2);
+  max-width:68ch;
+}
+
+/* Главы и хронология */
+.st-timeline{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));
+  gap:8px;
+}
+.st-tl-btn{
+  display:grid;
+  gap:3px;
+  text-align:left;
+  min-height:48px;
+  padding:10px 12px;
+  border:1px solid var(--rule-2);
+  border-radius:10px;
+  background:var(--sheet);
+  color:var(--ink-2);
+  cursor:pointer;
+  transition:border-color .12s,background .12s;
+}
+.st-tl-btn:hover:not([aria-selected="true"]){
+  border-color:var(--ink-3);
+  color:var(--ink);
+}
+.st-tl-btn[aria-selected="true"]{
+  border-color:var(--blue);
+  background:var(--blue-t);
+  color:var(--ink);
+}
+.st-tl-year{
+  font-family:var(--mono);
+  font-size:11.5px;
+  font-variant-numeric:tabular-nums;
+  color:var(--blue);
+  font-weight:600;
+}
+.st-tl-btn b{
+  font-size:13px;
+  font-weight:580;
+  line-height:1.3;
+}
+.st-chapter-body{
+  display:grid;
+  gap:12px;
+  padding:18px;
+  border:1px solid var(--rule);
+  border-radius:12px;
+  background:var(--sheet);
+}
+.st-ch-lead{
+  font-size:15px;
+  font-weight:520;
+  color:var(--ink);
+  max-width:68ch;
+}
+.st-chapter-body > p{
+  font-size:14.5px;
+  line-height:1.65;
+  color:var(--ink-2);
+  max-width:72ch;
+}
+.st-facts-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));
+  gap:10px;
+  margin-top:4px;
+}
+.st-fact-cell{
+  display:grid;
+  gap:4px;
+  padding:10px 12px;
+  border:1px solid var(--rule);
+  border-radius:8px;
+  background:var(--paper);
+}
+.st-fact-cell > span{
+  font-size:12px;
+  color:var(--ink-2);
+}
+.st-fact-cell > strong{
+  font-family:var(--mono);
+  font-size:15px;
+  font-variant-numeric:tabular-nums;
+  color:var(--ink);
+}
+.st-ch-nav{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding-top:8px;
+  border-top:1px solid var(--rule);
+  flex-wrap:wrap;
+}
+.st-ch-nav .btn{min-height:40px}
+.st-ch-counter{
+  font-family:var(--mono);
+  font-size:12px;
+  color:var(--ink-2);
+  font-variant-numeric:tabular-nums;
+}
+
+/* Симулятор / интерактивная схема */
+.st-sim{
+  padding:18px;
+  border:1px solid var(--rule-2);
+  border-radius:12px;
+  background:var(--sheet);
+}
+.st-sim-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.st-sim-head h3{
+  font-size:16px;
+  letter-spacing:-.02em;
+}
+.st-sim-head .seg{flex-wrap:wrap}
+.st-sim-head .seg button{min-height:38px;padding:0 12px}
+.st-stage{
+  border:1px solid var(--rule);
+  border-radius:8px;
+  background-color:var(--paper);
+  background-image:radial-gradient(circle at 1px 1px,var(--rule-2) 1px,transparent 1.1px);
+  background-size:20px 20px;
+  overflow:hidden;
+}
+.st-svg{
+  display:block;
+  width:100%;
+  height:auto;
+}
+.st-svg-title{
+  font-family:var(--font);
+  font-size:12.5px;
+  font-weight:600;
+  fill:var(--ink);
+}
+.st-svg-label{
+  font-family:var(--font);
+  font-size:12px;
+  font-weight:600;
+  fill:var(--ink);
+}
+.st-svg-sub,.st-svg-cap{
+  font-family:var(--mono);
+  font-size:10.5px;
+  fill:var(--ink-2);
+}
+.st-controls{
+  display:grid;
+  gap:12px;
+  padding:8px 0 2px;
+}
+.st-controls-grid{
+  grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));
+  align-items:end;
+}
+.st-select-label{
+  display:grid;
+  gap:4px;
+  font-size:12.5px;
+  color:var(--ink-2);
+}
+.st-select-label select{min-height:40px}
+.st-readouts{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));
+  gap:8px;
+}
+.st-readouts > div{
+  display:grid;
+  gap:2px;
+  padding:10px 12px;
+  border:1px solid var(--rule);
+  border-radius:8px;
+  background:var(--paper);
+}
+.st-readouts span{font-size:11.5px;color:var(--ink-2)}
+.st-readouts strong{
+  font-family:var(--mono);
+  font-size:14.5px;
+  font-variant-numeric:tabular-nums;
+  color:var(--ink);
+}
+.st-part-detail{
+  padding:10px 12px;
+  border:1px solid var(--rule);
+  border-radius:8px;
+  background:var(--blue-t);
+  font-size:13px;
+  line-height:1.5;
+}
+.st-part-detail strong{display:block;margin-bottom:2px;color:var(--blue-d)}
+.st-sim-actions,.st-practice-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.st-sim-actions .btn,.st-practice-actions .btn{min-height:40px}
+.st-sim-note{
+  font-size:12px;
+  color:var(--ink-2);
+  line-height:1.5;
+  max-width:74ch;
+}
+
+/* Таблица сравнения */
+.st-table-wrap{
+  overflow-x:auto;
+  border:1px solid var(--rule);
+  border-radius:10px;
+  background:var(--sheet);
+}
+.st-table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:13.5px;
+}
+.st-table th,.st-table td{
+  padding:10px 12px;
+  border-bottom:1px solid var(--rule);
+  text-align:left;
+  vertical-align:top;
+}
+.st-table thead th{
+  background:var(--paper);
+  font-weight:600;
+  color:var(--ink);
+}
+.st-table tbody td{
+  font-family:var(--mono);
+  font-size:13px;
+  font-variant-numeric:tabular-nums;
+}
+.st-table tbody tr:last-child th,.st-table tbody tr:last-child td{border-bottom:0}
+
+/* Миф или факт */
+.st-myths-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));
+  gap:12px;
+}
+.st-myth-card{
+  display:grid;
+  gap:10px;
+  align-content:start;
+  padding:14px;
+  border:1px solid var(--rule-2);
+  border-radius:12px;
+  background:var(--sheet);
+}
+.st-myth-stmt{
+  font-size:14px;
+  font-weight:520;
+  line-height:1.5;
+  color:var(--ink);
+}
+.st-myth-btns{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.st-myth-btns .btn{min-height:40px}
+.st-myth-btns .btn[aria-pressed="true"]{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:#fff;
+}
+.st-myth-verdict{
+  display:grid;
+  gap:6px;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid var(--rule-2);
+  font-size:13px;
+  line-height:1.5;
+}
+.st-myth-verdict[data-tone="ok"]{
+  background:var(--green-t);
+  border-color:#BFE3D2;
+}
+.st-myth-verdict[data-tone="warn"]{
+  background:var(--orange-t);
+  border-color:#F2D6BE;
+}
+.st-verdict-head{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+}
+.st-verdict-head span{
+  margin-left:auto;
+  font-family:var(--mono);
+  font-size:11.5px;
+  color:var(--ink-2);
+}
+
+.st-src-link{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  color:var(--blue-d);
+  font-size:12px;
+  text-decoration:underline;
+  text-underline-offset:2px;
+  word-break:break-word;
+}
+.st-src-link:hover{color:var(--blue)}
+
+/* Практика */
+.st-practice{
+  padding:18px;
+  border:1px solid var(--rule);
+  border-radius:12px;
+  background:var(--sheet);
+}
+.st-steps{
+  margin:0;
+  padding-left:20px;
+  display:grid;
+  gap:6px;
+  font-size:14px;
+  color:var(--ink-2);
+  line-height:1.6;
+}
+
+/* Мини-проверка */
+.st-quiz-sec{
+  padding:18px;
+  border:1px solid var(--rule-2);
+  border-radius:12px;
+  background:var(--sheet);
+}
+#st-quiz-form{display:grid;gap:14px}
+.st-q-block{
+  margin:0;
+  padding:12px 14px;
+  border:1px solid var(--rule);
+  border-radius:10px;
+  background:var(--paper);
+  display:grid;
+  gap:8px;
+}
+.st-q-block legend{
+  font-size:14px;
+  font-weight:600;
+  color:var(--ink);
+  padding:0 4px;
+}
+.st-q-opts{display:grid;gap:6px}
+.st-q-opt{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-height:42px;
+  padding:8px 10px;
+  border:1px solid var(--rule-2);
+  border-radius:8px;
+  background:var(--sheet);
+  font-size:13.5px;
+  cursor:pointer;
+}
+.st-q-opt:hover{border-color:var(--blue)}
+.st-q-opt input{
+  width:18px;
+  height:18px;
+  flex:none;
+  accent-color:var(--blue);
+}
+.st-q-fb{
+  display:flex;
+  align-items:flex-start;
+  gap:7px;
+  padding:8px 10px;
+  border-radius:8px;
+  border:1px solid var(--rule);
+  font-size:13px;
+  line-height:1.45;
+}
+.st-q-fb[data-tone="ok"]{
+  background:var(--green-t);
+  border-color:#BFE3D2;
+  color:var(--ink);
+}
+.st-q-fb[data-tone="bad"]{
+  background:var(--red-t);
+  border-color:#F3C9BC;
+  color:var(--ink);
+}
+.st-quiz-actions{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.st-quiz-actions .btn{min-height:42px}
+.st-quiz-status{
+  font-family:var(--mono);
+  font-size:13px;
+  font-weight:600;
+  color:var(--ink);
+}
+
+/* Источники */
+.st-sources{
+  padding:16px 18px;
+  border:1px solid var(--rule);
+  border-radius:12px;
+  background:var(--paper);
+}
+.st-source-list{
+  margin:0;
+  padding:0;
+  list-style:none;
+  display:grid;
+  gap:10px;
+}
+.st-source-list li{
+  display:grid;
+  gap:2px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--rule);
+}
+.st-source-list li:last-child{border-bottom:0;padding-bottom:0}
+.st-source-list a{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  color:var(--blue-d);
+  font-size:13.5px;
+  text-decoration:underline;
+  text-underline-offset:2px;
+  flex-wrap:wrap;
+}
+.st-source-list > li > span{
+  font-size:12.5px;
+  color:var(--ink-2);
+}
+.st-host{
+  font-family:var(--mono);
+  font-size:11.5px;
+  color:var(--ink-2);
+}
+
+@media (max-width:760px){
+  #scr-lessons .lesson-list:has(.st-mode-switch){
+    display:block;
+    overflow:visible;
+    max-height:none;
+    padding:8px;
+  }
+  #scr-lessons .st-nav-list{
+    display:flex;
+    overflow-x:auto;
+    gap:6px;
+    padding-top:4px;
+  }
+  #scr-lessons .st-story-btn{
+    flex:0 0 220px;
+    min-width:200px;
+  }
+  .st-mode-switch button{min-height:44px}
+  .st-sim,.st-chapter-body,.st-practice,.st-quiz-sec{padding:14px}
+  .st-timeline{grid-template-columns:1fr 1fr}
+}
+
+/* Архивные фотографии NASA / СССР / США в секретных досье */
+.st-photo-strip{display:grid;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr));gap:12px;margin:8px 0}
+.st-photo-card{margin:0;border:1px solid var(--rule-2);border-radius:12px;overflow:hidden;background:var(--sheet)}
+.st-photo-card img{display:block;width:100%;height:clamp(190px,26vw,270px);object-fit:cover;background:#0f172a}
+.st-photo-card figcaption{padding:10px 12px;display:grid;gap:3px;font-size:12.5px;line-height:1.4;color:var(--ink)}
+.st-photo-card figcaption span{font:11px var(--mono);color:var(--ink-3)}
+@media(max-width:760px){.st-photo-strip{grid-template-columns:1fr}}
+
+/* Стили для теплового и орбитального интерактивных симуляторов в досье */
+.st-sim-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.st-seg{display:inline-flex;border:1px solid var(--rule-2);border-radius:8px;overflow:hidden;background:var(--sheet)}
+.st-seg button{min-height:36px;padding:0 12px;border:0;border-right:1px solid var(--rule);background:transparent;color:var(--ink-2);font:550 12.5px/1 var(--font);cursor:pointer}
+.st-seg button:last-child{border-right:0}
+.st-seg button[aria-pressed="true"]{background:var(--ink);color:var(--sheet)}
+.st-range-field{display:grid;gap:4px;min-width:210px;flex:1 1 220px;font-size:12.5px;color:var(--ink-2)}
+.st-range-field input{width:100%;accent-color:var(--blue)}
+.st-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-top:12px}
+.st-kpi{background:var(--sheet);padding:10px 12px;display:grid;gap:3px}
+.st-kpi span{font-size:11px;color:var(--ink-3)}
+.st-kpi b{font:700 14px/1.25 var(--mono);color:var(--ink)}
+@media(max-width:760px){.st-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

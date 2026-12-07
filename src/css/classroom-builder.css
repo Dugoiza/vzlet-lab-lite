@@ -1,0 +1,67 @@
+#scr-builder .classroom-task {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 12px;
+  align-items: center;
+  flex: none;
+  width: 100%;
+  padding: 12px 18px;
+  text-align: left;
+  font: 600 14px/1.35 var(--font);
+  color: var(--desk-ink, var(--ink));
+  background: var(--desk-highlight, var(--paper));
+  border: 0;
+  border-bottom: 1px solid var(--desk-rule, var(--rule));
+  cursor: pointer;
+}
+#classroom-task-grade {
+  grid-column: 1;
+  color: var(--desk-muted, var(--ink-2));
+  font: 550 12px/1.4 var(--font);
+}
+#classroom-task-label {grid-column: 1}
+#classroom-task span[aria-hidden] {grid-column: 2; grid-row: 1 / 3; font-size: 19px}
+#scr-builder .classroom-task[hidden],
+#scr-builder:is(.adding-part,.group-selecting) .classroom-task {display: none}
+#scr-builder .classroom-task:hover strong {text-decoration: underline; text-underline-offset: 3px}
+#scr-builder #classroom-mode-reset {min-height: 32px; background: none; color: var(--ink-2); border: 0; font: 12px var(--font); cursor: pointer}
+#scr-builder #classroom-mode-reset:hover {text-decoration: underline}
+#scr-builder .studio-history {flex-wrap: wrap}
+#scr-builder:has(.studio-actions [data-go="lab"]) .studio-next [data-sn="install"] {display: inline-flex}
+
+@media (min-width: 761px) {
+  #scr-builder.on .inspector {display: block; overflow-y: auto; overscroll-behavior: contain}
+  #scr-builder.on .inspector .insp-body {overflow: visible; height: auto}
+  #scr-builder.part-contour-mode .inspector {display: none}
+}
+@media (max-width: 760px) {
+  #scr-builder.on .studio-actions {position: static; box-shadow: none}
+  #scr-builder.on:not(.adding-part) .inspector {max-height: none; height: auto; overflow: visible}
+  #scr-builder.on:not(.adding-part) :is(.insp-body,.insp-tabs) {flex: none}
+  #scr-builder .studio-work {grid-template-rows: clamp(330px, 45svh, 450px) auto}
+  #scr-builder .studio-tools {
+    width: max-content;
+    max-width: calc(100% - 16px);
+    overflow-x: auto;
+    scrollbar-width: thin;
+    bottom: 8px;
+    padding: 3px;
+  }
+  #scr-builder .studio-tools > * {flex: none}
+  #scr-builder .studio-tools button {min-width: 44px; height: 44px}
+  #scr-builder .studio-tools #studio-shape {width: auto}
+  #scr-builder .studio-help {left: 8px; bottom: 66px}
+  #scr-builder .studio-tree-toggle, #scr-builder .studio-mobile-add {min-height: 44px}
+  #scr-builder .studio-tree-toggle {left: 58px !important}
+  #scr-builder .studio-mobile-add {left: 192px !important}
+  #scr-builder .studio-tree-toggle, #scr-builder .studio-mobile-add {font-size: 12px}
+  html[data-theme] #scr-builder .build-mode button,
+  html[data-theme] #scr-builder .insp-tabs button {min-height: 44px}
+  #scr-builder.tree-open .studio-tree {top: 12px; bottom: auto; max-height: min(61svh, 480px)}
+  #scr-builder .studio-readout > div {padding-inline: 10px}
+}
+@media (max-width: 360px) {
+  #scr-builder .classroom-wide-label {display: none}
+  #scr-builder .studio-mobile-add {left: 130px !important; right: auto}
+  #scr-builder .studio-tree-toggle {left: 55px !important}
+}

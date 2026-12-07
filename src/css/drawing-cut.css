@@ -1,0 +1,89 @@
+#dr-assembly-cut {
+  margin: 14px 0;
+  border-block: 1px solid var(--rule);
+}
+#dr-assembly-cut summary {
+  padding-block: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dr-cut-body {
+  display: grid;
+  gap: 6px;
+  padding-block: 2px 14px;
+}
+.dr-cut-body label {
+  font: 550 12px/1.4 var(--font);
+  color: var(--ink-2);
+}
+#dr-cut-part {
+  min-width: 0;
+  margin-bottom: 6px;
+  padding-right: 26px;
+  font-family: inherit;
+  text-overflow: ellipsis;
+}
+.dr-cut-coordinate {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+}
+#dr-cut-range { width: 100%; margin: 0; }
+#dr-cut-preview {
+  margin: 5px 0 0;
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+}
+#dr-cut-preview svg { display: block; width: 100%; height: 160px; }
+#dr-cut-preview .dr-cut-selected path[fill="none"] { stroke: var(--orange); }
+#dr-cut-status {
+  margin: 4px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+#dr-cut-parts {
+  margin: 0;
+  padding-left: 2.2em;
+  font-size: 12px;
+}
+#dr-cut-parts li {
+  border-top: 1px solid var(--rule);
+  padding-block: 5px;
+  overflow-wrap: anywhere;
+}
+#dr-cut-parts li > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 6px;
+}
+#dr-cut-parts li[aria-current="true"] { font-weight: 650; }
+#dr-cut-parts li::marker, .dr-cut-size {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+}
+.dr-cut-size {
+  white-space: nowrap;
+  text-align: right;
+}
+#dr-cut-csv { justify-self: start; margin-top: 3px; }
+#dr-assembly-cut :focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+@media (max-width: 740px) {
+  #dr-assembly-cut :is(input, select, button, summary) { min-height: 44px; }
+  #dr-mono { min-height: 44px; }
+}
+#dr-mono[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--sheet);
+  border-color: var(--ink);
+}
+#dr-mono:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}

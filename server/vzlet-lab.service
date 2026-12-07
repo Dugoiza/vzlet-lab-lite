@@ -1,0 +1,29 @@
+[Unit]
+Description=VZLET LAB local project sync and learning materials
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=vzlet-lab
+StateDirectoryMode=0700
+WorkingDirectory=/opt/vzlet-lab
+ExecStart=/usr/bin/node server/server.cjs
+Environment=VZLET_DATA=/var/lib/vzlet-lab
+Environment=VZLET_PORT=4876
+Restart=on-failure
+RestartSec=10s
+MemoryHigh=192M
+MemoryMax=256M
+CPUQuota=20%
+CPUWeight=10
+IOWeight=10
+Nice=10
+TasksMax=32
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,25 @@
+{
+  "name": "vzlet-lab-site",
+  "version": "1.1.0",
+  "private": true,
+  "description": "ВЗЛЁТ LAB — однофайловый офлайн-сайт. Сборка: node build.cjs",
+  "scripts": {
+    "build": "node build.cjs",
+    "build:cad-worker": "node scripts/build-cad-assets.cjs",
+    "build:field-engine": "esbuild src/uch-dere-three.mjs --bundle --minify --format=iife --global-name=VZField3D --outfile=assets/vendor/uch-dere-three.js",
+    "test": "npm run test:public-source",
+    "build:public-source": "node build.cjs --public-source",
+    "serve:public-source": "node platform/serve-source-preview.cjs",
+    "test:public-source": "node --test test/a3-assembly-section.test.cjs test/part-geometry.test.cjs test/fabrication.test.cjs test/project-packet.test.cjs test/lesson-assessment.test.cjs test/lesson-labs.test.cjs test/constructor-icons.test.cjs test/wing-span-sections.test.cjs test/linked-flight.test.cjs test/upper-wing.test.cjs test/flight-controls.test.cjs test/finite-wing-reference.test.cjs test/source-preview.test.cjs test/field-recording.test.cjs test/gear-assembly.test.cjs test/wing-shaper-dotmatrix.test.cjs test/lite-data.test.cjs",
+    "stage:desktop-source": "node platform/prepare-desktop-source.cjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/geologica": "^5.3.0",
+    "@fontsource-variable/golos-text": "^5.3.0",
+    "esbuild": "^0.25.12",
+    "replicad": "1.2.1",
+    "replicad-opencascadejs": "1.2.1",
+    "replicad-threejs-helper": "1.2.0",
+    "three": "^0.180.0"
+  }
+}
